@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renovation house</title>     
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        h1, h2, .serif { font-family: 'Playfair Display', serif; }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="text-2xl font-bold serif tracking-tight text-stone-900">
+                Aura<span class="text-amber-600">Glow</span>
+            </a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-stone-600">
+                <a href="#treatments" class="hover:text-amber-600 transition">Treatments</a>
+                <a href="#reviews" class="hover:text-amber-600 transition">Patient Stories</a>
+                <a href="#faq" class="hover:text-amber-600 transition">FAQ</a>
+                <a href="#location" class="hover:text-amber-600 transition">Location</a>
+            </div>
+            <a href="https://wa.me." target="_blank" class="bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-sm transition">
+                Book Consultation
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative bg-white overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="inline-block bg-amber-50 text-amber-700 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider mb-4 border border-amber-200">
+                    LCP-Certified Aesthetic Doctors • PJ & Bangsar
+                </span>
+                <h1 class="text-4xl sm:text-5xl font-bold text-stone-900 leading-tight mb-6">
+                    Clearer, Glass-Skin Confidence in Just 3 Sessions.
+                </h1>
+                <p class="text-lg text-stone-600 mb-8 leading-relaxed">
+                    Safe, non-invasive laser & acne scar treatments tailored specifically for Asian skin. Zero hard-selling—just honest medical advice.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="https://wa.me." target="_blank" class="inline-flex justify-center items-center bg-amber-600 hover:bg-amber-700 text-white font-semibold px-7 py-4 rounded-full shadow-md transition">
+                        Claim RM199 First-Trial (WhatsApp)
+                    </a>
+                    <a href="#treatments" class="inline-flex justify-center items-center bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold px-7 py-4 rounded-full transition">
+                        Explore Treatments
+                    </a>
+                </div>
+            </div>
+            <div class="relative">
+                <img src="https://unsplash.com" alt="Aesthetic Facial Treatment" class="rounded-2xl shadow-xl object-cover w-full h-[440px]">
+                <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg border border-stone-100 hidden sm:block">
+                    <p class="text-sm font-bold text-stone-900">4.9 ★ Google Rating</p>
+                    <p class="text-xs text-stone-500">Based on 320+ verified patient reviews</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <section class="bg-stone-900 text-stone-200 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+            <div class="flex items-center justify-center space-x-3">
+                <span class="text-amber-400 text-xl">✓</span>
+                <span class="font-medium">MOH Registered Medical Clinic</span>
+            </div>
+            <div class="flex items-center justify-center space-x-3">
+                <span class="text-amber-400 text-xl">✓</span>
+                <span class="font-medium">100% US FDA-Approved Lasers</span>
+            </div>
+            <div class="flex items-center justify-center space-x-3">
+                <span class="text-amber-400 text-xl">✓</span>
+                <span class="font-medium">Transparent Pricing • No Packages Forced</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature Treatments -->
+    <section id="treatments" class="py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <h2 class="text-3xl sm:text-4xl font-bold text-stone-900 mb-4">Signature Medical Treatments</h2>
+            <p class="text-stone-600">Customized treatment plans performed strictly by certified aesthetic physicians.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-200 flex flex-col">
+                <img src="https://unsplash.com" alt="Pico Laser" class="h-52 w-full object-cover">
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-amber-600 uppercase">Pigmentation & Dullness</span>
+                        <h3 class="text-xl font-bold text-stone-900 mt-1 mb-2">Pico Laser Toning</h3>
+                        <p class="text-sm text-stone-600 mb-4">Targets stubborn melasma, sunspots, and uneven skin tone with minimal redness.</p>
+                    </div>
+                    <div class="pt-4 border-t border-stone-100 flex items-center justify-between">
+                        <span class="font-bold text-stone-900">From RM299/session</span>
+                        <a href="https://wa.me." target="_blank" class="text-sm font-semibold text-amber-600 hover:underline">Inquire →</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-200 flex flex-col">
+                <img src="https://unsplash.com" alt="Acne Scar Subcision" class="h-52 w-full object-cover">
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-amber-600 uppercase">Texture & Scars</span>
+                        <h3 class="text-xl font-bold text-stone-900 mt-1 mb-2">Acne Scar Subcision + RF</h3>
+                        <p class="text-sm text-stone-600 mb-4">Breaks down tethered boxcar and rolling scars while stimulating deep collagen.</p>
+                    </div>
+                    <div class="pt-4 border-t border-stone-100 flex items-center justify-between">
+                        <span class="font-bold text-stone-900">Doctor Assessment</span>
+                        <a href="https://wa.me." target="_blank" class="text-sm font-semibold text-amber-600 hover:underline">Inquire →</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-200 flex flex-col">
+                <img src="https://unsplash.com" alt="HydraFacial" class="h-52 w-full object-cover">
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-amber-600 uppercase">Instant Hydration</span>
+                        <h3 class="text-xl font-bold text-stone-900 mt-1 mb-2">Medical HydraFacial Glow</h3>
+                        <p class="text-sm text-stone-600 mb-4">Zero-downtime vortex extraction and peptide infusion for congested pores.</p>
+                    </div>
+                    <div class="pt-4 border-t border-stone-100 flex items-center justify-between">
+                        <span class="font-bold text-stone-900">First Trial RM188</span>
+                        <a href="https://wa.me." target="_blank" class="text-sm font-semibold text-amber-600 hover:underline">Inquire →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patient Reviews -->
+    <section id="reviews" class="bg-amber-50/60 py-20 border-y border-amber-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-stone-900 mb-12">What Our Patients Say</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                    <div class="text-amber-500 mb-3">★★★★★</div>
