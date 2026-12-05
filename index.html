@@ -1,143 +1,891 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>[Your Name] — High-Converting Landing Pages for Malaysian SMEs</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LeadForge MY | Turn FB, IG & TikTok Ad Clicks Into WhatsApp Leads</title>
+<meta name="description" content="LeadForge MY builds fast-loading, mobile-first landing pages for Malaysian SMEs in 4 days. Custom-coded for speed. Zero bloated monthly retainers. Turn ad clicks into WhatsApp leads." />
+
+<!-- Tailwind CSS v4 Browser CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<style type="text/tailwindcss">
+  @theme {
+    /* Electric magenta/purple brand */
+    --color-brand-50:  #fdf2ff;
+    --color-brand-100: #f9e0ff;
+    --color-brand-200: #f3c2ff;
+    --color-brand-300: #ec94ff;
+    --color-brand-400: #e055ff;
+    --color-brand-500: #d426ff;
+    --color-brand-600: #b800e6;
+    --color-brand-700: #9300b8;
+    --color-brand-800: #72008f;
+    --color-brand-900: #2a0036;
+
+    /* Electric cyan accent */
+    --color-cyan-400: #22d3ee;
+    --color-cyan-500: #06b6d4;
+
+    /* Deep ink base */
+    --color-ink-50:  #f5f7fa;
+    --color-ink-100: #e9edf2;
+    --color-ink-200: #cfd7e3;
+    --color-ink-300: #a8b6c9;
+    --color-ink-400: #7a8ca6;
+    --color-ink-500: #5a6b84;
+    --color-ink-600: #455469;
+    --color-ink-700: #364253;
+    --color-ink-800: #1f2836;
+    --color-ink-900: #131824;
+    --color-ink-950: #090c12;
+
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+    --animate-float: float 5s ease-in-out infinite;
+    --animate-pulse-ring: pulseRing 1.8s ease-out infinite;
+    --animate-marquee: marquee 20s linear infinite;
+    --animate-glow: glow 2.4s ease-in-out infinite;
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-14px); }
+    }
+    @keyframes pulseRing {
+      0%   { transform: scale(1);   opacity: .6; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(212,38,255,.35); }
+      50%      { box-shadow: 0 0 48px rgba(212,38,255,.75); }
+    }
+  }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .faq-content { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+  html { font-size: clamp(17px, 0.35vw + 15.5px, 22px); }
+  .slot-ui { display: none; }
+  body.edit .slot-ui { display: flex; }
+  body.edit .media-slot { outline: 3px dashed #d426ff; outline-offset: -3px; }
+  .glass { background: rgba(9,12,18,.75); backdrop-filter: blur(12px); }
+  .blob { filter: blur(64px); }
+  ::selection { background:#d426ff; color:#fff; }
+  .grid-lines { background-image: linear-gradient(rgba(212,38,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(212,38,255,.06) 1px, transparent 1px); background-size: 40px 40px; }
+  .neon-text { text-shadow: 0 0 18px rgba(212,38,255,.65), 0 0 40px rgba(212,38,255,.35); }
+  .pkg-pop { transform: scale(1.03); }
+  .ticker-strip { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .code-card { font-variant-ligatures: none; }
+</style>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
+<body class="font-sans text-ink-200 bg-ink-950 antialiased overflow-x-hidden">
 
-    <!-- Navbar -->
-    <nav class="sticky top-0 z-50 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <a href="#" class="text-xl font-extrabold tracking-tight text-white">
-                [Your Name]<span class="text-indigo-400">.dev</span>
-            </a>
-            <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-400">
-                <a href="#work" class="hover:text-white transition">Live Demos</a>
-                <a href="#why-me" class="hover:text-white transition">Why Landing Pages</a>
-                <a href="#pricing" class="hover:text-white transition">Packages</a>
-                <a href="#process" class="hover:text-white transition">How It Works</a>
-            </div>
-            <a href="https://wa.me." target="_blank" class="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-lg shadow-indigo-500/20 transition">
-                Chat on WhatsApp
-            </a>
+<!-- Scroll progress -->
+<div id="progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-brand-500 to-cyan-400 z-[100] w-0"></div>
+
+<!-- ===== URGENCY BANNER ===== -->
+<div class="bg-brand-500 text-white text-center font-bold text-sm md:text-base tracking-wide py-2 px-4 relative z-40">
+  <span class="inline-flex items-center gap-2">
+    ⚡ <span class="hidden sm:inline">ONLY 3 BUILD SLOTS LEFT THIS MONTH —</span>
+    <span id="countdown" class="tabular-nums">71:59:59</span> TO LOCK 4-DAY DELIVERY
+  </span>
+</div>
+
+<!-- Top info bar -->
+<div class="hidden md:block bg-ink-900 text-ink-300 text-sm border-b border-ink-800">
+  <div class="max-w-[110rem] mx-auto px-6 py-2 flex justify-between">
+    <div class="flex gap-6">
+      <span>📍 Remote build studio — serving all of Malaysia</span>
+      <span>🕘 Mon–Sat: 10:00am – 7:00pm (MYT)</span>
+    </div>
+    <div class="flex gap-6">
+      <a href="tel:+60123456789" class="hover:text-brand-300 transition">📞 +60 12-345 6789</a>
+      <a href="mailto:hello@leadforge.my" class="hover:text-brand-300 transition">✉️ hello@leadforge.my</a>
+    </div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<header id="navbar" class="sticky top-0 z-50 transition-all duration-300 bg-ink-950/80 backdrop-blur-md border-b border-ink-800">
+  <nav class="max-w-[110rem] mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#home" class="flex items-center gap-2 group">
+      <span class="w-10 h-10 rounded-xl bg-brand-500 text-white grid place-items-center text-xl font-black shadow-lg shadow-brand-500/30 group-hover:rotate-12 transition">L</span>
+      <span class="text-xl font-extrabold text-white">LeadForge<span class="text-brand-400"> MY</span></span>
+    </a>
+    <ul class="hidden xl:flex items-center gap-7 font-medium text-ink-200">
+      <li><a href="#home" class="nav-link hover:text-brand-400 transition">Home</a></li>
+      <li><a href="#packages" class="nav-link hover:text-brand-400 transition">Packages</a></li>
+      <li><a href="#why" class="nav-link hover:text-brand-400 transition">Why Us</a></li>
+      <li><a href="#process" class="nav-link hover:text-brand-400 transition">Process</a></li>
+      <li><a href="#results" class="nav-link hover:text-brand-400 transition">Results</a></li>
+      <li><a href="#testimonials" class="nav-link hover:text-brand-400 transition">Reviews</a></li>
+      <li><a href="#faq" class="nav-link hover:text-brand-400 transition">FAQ</a></li>
+      <li><a href="#booking" class="nav-link hover:text-brand-400 transition">Book</a></li>
+    </ul>
+    <div class="flex items-center gap-3">
+      <a data-wa="Hi LeadForge, I want to turn my ad clicks into WhatsApp leads. Please share slots & pricing." href="#" target="_blank" rel="noopener"
+         class="hidden sm:inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] text-white font-bold px-5 py-2.5 rounded-full shadow-lg shadow-green-500/30 hover:-translate-y-0.5 hover:shadow-xl transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1c-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5-.7-1.7-.9-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+        Claim Slot
+      </a>
+      <button id="menuBtn" aria-label="Menu" class="xl:hidden w-11 h-11 grid place-items-center rounded-xl bg-ink-800 text-brand-400 hover:bg-ink-700 transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mobileMenu" class="xl:hidden hidden border-t border-ink-800 bg-ink-950">
+    <div class="px-6 py-4 flex flex-col gap-1 font-medium text-ink-200">
+      <a href="#home" class="mnav py-3 hover:text-brand-400">Home</a>
+      <a href="#packages" class="mnav py-3 hover:text-brand-400">Packages</a>
+      <a href="#why" class="mnav py-3 hover:text-brand-400">Why Us</a>
+      <a href="#process" class="mnav py-3 hover:text-brand-400">Process</a>
+      <a href="#results" class="mnav py-3 hover:text-brand-400">Results</a>
+      <a href="#testimonials" class="mnav py-3 hover:text-brand-400">Reviews</a>
+      <a href="#faq" class="mnav py-3 hover:text-brand-400">FAQ</a>
+      <a href="#booking" class="mnav py-3 hover:text-brand-400">Book</a>
+      <a data-wa="Hi LeadForge, I want to turn my ad clicks into WhatsApp leads. Please share slots & pricing." href="#" target="_blank" rel="noopener" class="mt-2 text-center bg-[#25D366] text-white font-bold py-3 rounded-full">Claim Slot</a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section id="home" class="relative overflow-hidden min-h-screen flex items-center bg-gradient-to-br from-ink-950 via-ink-900 to-ink-950">
+  <div class="absolute inset-0 grid-lines"></div>
+  <div class="media-slot absolute inset-0 z-0" data-key="hero-bg-video" data-type="video" data-opacity="opacity-20"></div>
+  <div class="blob absolute -top-20 -left-20 w-96 h-96 bg-brand-500/20 rounded-full"></div>
+  <div class="blob absolute bottom-0 right-0 w-96 h-96 bg-cyan-500/20 rounded-full"></div>
+  <div class="relative w-full max-w-[110rem] mx-auto px-6 lg:px-12 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
+    <div class="reveal">
+      <span class="inline-flex items-center gap-2 bg-ink-900 border border-brand-500/40 shadow-lg shadow-brand-500/10 px-4 py-2 rounded-full text-sm font-semibold text-brand-300">
+        <span class="relative flex h-2.5 w-2.5"><span class="absolute inline-flex h-full w-full rounded-full bg-brand-400 animate-pulse-ring"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-400"></span></span>
+        🎯 Built for Malaysian SMEs · 4-day delivery
+      </span>
+      <h1 class="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.05]">
+        Turn your FB, IG &amp; TikTok ad clicks into <span class="text-brand-400 neon-text">serious WhatsApp leads.</span>
+      </h1>
+      <p class="mt-6 text-lg text-ink-300 max-w-xl">I build fast-loading, mobile-first landing pages for Malaysian SMEs in 4 days — custom-coded for speed with <span class="text-brand-300 font-bold">zero bloated monthly agency retainers.</span></p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="#booking" class="group inline-flex items-center gap-2 bg-brand-500 text-white font-extrabold px-8 py-4 rounded-full shadow-xl shadow-brand-500/30 hover:shadow-2xl hover:-translate-y-1 transition animate-glow">
+          Get My 4-Day Landing Page <span class="group-hover:translate-x-1 transition">→</span>
+        </a>
+        <a data-wa="Hi LeadForge, I'd like a free teardown of my current ad funnel. Here's my page:" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-ink-900 border border-ink-700 text-white font-semibold px-8 py-4 rounded-full shadow-lg hover:bg-[#25D366] hover:text-white hover:-translate-y-1 transition">
+          💬 Free Funnel Teardown
+        </a>
+      </div>
+      <div class="mt-10 flex items-center gap-4">
+        <div class="flex -space-x-3">
+          <span class="w-11 h-11 rounded-full bg-brand-500 border-2 border-ink-950 grid place-items-center text-white font-bold">A</span>
+          <span class="w-11 h-11 rounded-full bg-cyan-500 border-2 border-ink-950 grid place-items-center text-white font-bold">B</span>
+          <span class="w-11 h-11 rounded-full bg-emerald-500 border-2 border-ink-950 grid place-items-center text-white font-bold">C</span>
+          <span class="w-11 h-11 rounded-full bg-amber-400 border-2 border-ink-950 grid place-items-center text-ink-950 font-bold">D</span>
         </div>
-    </nav>
+        <div class="text-sm"><div class="text-brand-400 text-base">★★★★★</div><span class="font-semibold text-white">4.9/5</span> from 120+ Malaysian SME owners</div>
+      </div>
+    </div>
 
-    <!-- Hero Section -->
-    <section class="relative pt-16 pb-20 lg:pt-24 lg:pb-28 overflow-hidden">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="inline-flex items-center space-x-2 bg-slate-900 border border-slate-800 rounded-full px-4 py-1.5 mb-6">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span class="text-xs font-semibold text-slate-300 tracking-wide">Available for SME Projects in Klang Valley & Malaysia</span>
+    <!-- Hero visual: mock landing page preview -->
+    <div class="reveal relative flex justify-center">
+      <div class="relative w-full max-w-xl">
+        <div class="absolute inset-0 rounded-[2.5rem] bg-gradient-to-br from-brand-500 to-cyan-400 rotate-3 opacity-60 blur-sm"></div>
+        <div class="media-slot relative rounded-[2.5rem] bg-ink-900 border border-ink-800 shadow-2xl overflow-hidden" data-key="hero-image" data-type="image">
+          <!-- mock browser window -->
+          <div class="flex items-center gap-2 px-5 py-3 border-b border-ink-800 bg-ink-950">
+            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+            <span class="ml-3 text-xs text-ink-500 font-mono truncate">yourbrand.my/offer</span>
+          </div>
+          <div class="p-6 code-card">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-brand-300 bg-brand-500/15 px-3 py-1 rounded-full">🔥 PROMO LIVE</span>
+              <span class="text-[10px] text-ink-500 font-mono">LCP 0.8s</span>
             </div>
-            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6">
-                Turn Your FB, IG & TikTok Ad Clicks Into <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">Serious WhatsApp Leads.</span>
-            </h1>
-            <p class="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-                I build fast-loading, mobile-first landing pages for Malaysian SMEs in 4 days—custom-coded for speed with zero bloated monthly agency retainers.
-            </p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#work" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-8 py-4 rounded-full shadow-lg shadow-indigo-600/25 transition">
-                    View Live Demo Sites ↓
-                </a>
-                <a href="https://wa.me." target="_blank" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold px-8 py-4 rounded-full border border-slate-700 transition">
-                    Get a Free Quote (WhatsApp)
-                </a>
+            <div class="mt-4 h-3 w-3/4 rounded bg-ink-700"></div>
+            <div class="mt-2 h-3 w-1/2 rounded bg-ink-800"></div>
+            <div class="mt-5 grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-ink-800 h-16"></div>
+              <div class="rounded-xl bg-ink-800 h-16"></div>
             </div>
+            <div class="mt-5 flex items-center gap-3">
+              <span class="flex-1 h-11 rounded-full bg-[#25D366] text-white text-sm font-bold grid place-items-center">WhatsApp Now</span>
+              <span class="w-11 h-11 rounded-full bg-brand-500 grid place-items-center text-white">→</span>
+            </div>
+            <div class="mt-4 flex items-center gap-3 text-[10px] text-ink-500">
+              <span>⚡ PageSpeed 98</span><span>📱 Mobile-first</span><span>🔒 HTTPS</span>
+            </div>
+          </div>
         </div>
-    </section>
-
-    <!-- Live Demo Showcase -->
-    <section id="work" class="py-20 bg-slate-900/60 border-y border-slate-800/80">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Interactive Portfolio</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">Click & Test My Live Demo Pages</h2>
-                <p class="text-slate-400">Open these on your phone to see how fast they load and how smoothly they guide customers to WhatsApp.</p>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Demo 1: Aesthetic Clinic -->
-                <div class="bg-slate-950 rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between hover:border-indigo-500/50 transition group">
-                    <div>
-                        <div class="relative h-52 overflow-hidden">
-                            <img src="https://unsplash.com" alt="Aesthetic Clinic Demo" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                            <span class="absolute top-3 left-3 bg-amber-500 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full">
-                                Medical & Beauty
-                            </span>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold text-white mb-2">Aura Glow Aesthetic Clinic</h3>
-                            <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                                High-trust luxury layout built for clinics running FB/IG promo ads. Includes treatment cards, patient reviews, FAQ accordion, and Google Maps.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6">
-                        <!-- REPLACE '#' WITH YOUR VERCEL LINK FOR clinic.html -->
-                        <a href="clinic.html" target="_blank" class="block w-full text-center bg-slate-900 hover:bg-indigo-600 text-white font-semibold py-3 rounded-xl border border-slate-700 hover:border-indigo-500 transition text-sm">
-                            Open Live Demo ↗
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Demo 2: Renovation Contractor -->
-                <div class="bg-slate-950 rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between hover:border-indigo-500/50 transition group">
-                    <div>
-                        <div class="relative h-52 overflow-hidden">
-                            <img src="https://unsplash.com" alt="Renovation Contractor Demo" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                            <span class="absolute top-3 left-3 bg-cyan-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full">
-                                Home & Renovation
-                            </span>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold text-white mb-2">KemasSpace Reno & Build</h3>
-                            <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                                Authority-driven portfolio page for contractors & IDs. Showcases past house handovers with transparent pricing tags to filter serious homeowners.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6">
-                        <!-- REPLACE '#' WITH YOUR VERCEL LINK FOR reno.html -->
-                        <a href="reno.html" target="_blank" class="block w-full text-center bg-slate-900 hover:bg-indigo-600 text-white font-semibold py-3 rounded-xl border border-slate-700 hover:border-indigo-500 transition text-sm">
-                            Open Live Demo ↗
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Demo 3: Car Detailing -->
-                <div class="bg-slate-950 rounded-2xl overflow-hidden border border-slate-800 flex flex-col justify-between hover:border-indigo-500/50 transition group">
-                    <div>
-                        <div class="relative h-52 overflow-hidden">
-                            <img src="https://unsplash.com" alt="Car Detailing Demo" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                            <span class="absolute top-3 left-3 bg-yellow-400 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full">
-                                Automotive & Promo
-                            </span>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-bold text-white mb-2">Apex Auto Detailing & Tint</h3>
-                            <p class="text-sm text-slate-400 leading-relaxed mb-4">
-                                High-energy dark-mode promo page engineered for TikTok & FB ads. Features urgency banners, 3-tier package comparisons, and pre-filled WhatsApp CTAs.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="px-6 pb-6">
-                        <!-- REPLACE '#' WITH YOUR VERCEL LINK FOR car.html -->
-                        <a href="car.html" target="_blank" class="block w-full text-center bg-slate-900 hover:bg-indigo-600 text-white font-semibold py-3 rounded-xl border border-slate-700 hover:border-indigo-500 transition text-sm">
-                            Open Live Demo ↗
-                        </a>
-                    </div>
-                </div>
-            </div>
+        <div class="absolute -left-4 top-10 glass border border-ink-700 shadow-xl rounded-2xl px-4 py-3 flex items-center gap-3 animate-float" style="animation-delay:.6s">
+          <span class="w-10 h-10 rounded-full bg-brand-500/20 grid place-items-center">⚡</span>
+          <div><div class="text-xs text-ink-400">Load time</div><div class="font-bold text-white">&lt; 1 Second</div></div>
         </div>
-    </section>
+        <div class="absolute -right-4 bottom-10 glass border border-ink-700 shadow-xl rounded-2xl px-4 py-3 flex items-center gap-3 animate-float" style="animation-delay:1.2s">
+          <span class="w-10 h-10 rounded-full bg-emerald-500/20 grid place-items-center">📈</span>
+          <div><div class="text-xs text-ink-400">Avg. lead lift</div><div class="font-bold text-white">+42% WhatsApp</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Why Choose Me -->
-    <section id="why-me" class="py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Ticker strip -->
+<div class="bg-brand-500 text-white font-extrabold overflow-hidden ticker-strip">
+  <div class="flex w-max animate-marquee py-3 text-sm md:text-base tracking-wide whitespace-nowrap">
+    <span class="px-6">⚡ 4-DAY DELIVERY</span>
+    <span class="px-6">🎯 WHATSAPP-READY CTAs</span>
+    <span class="px-6">📱 MOBILE-FIRST</span>
+    <span class="px-6">🚫 ZERO AGENCY RETAINERS</span>
+    <span class="px-6">⚡ 4-DAY DELIVERY</span>
+    <span class="px-6">🎯 WHATSAPP-READY CTAs</span>
+    <span class="px-6">📱 MOBILE-FIRST</span>
+    <span class="px-6">🚫 ZERO AGENCY RETAINERS</span>
+    <span class="px-6">⚡ 4-DAY DELIVERY</span>
+    <span class="px-6">🎯 WHATSAPP-READY CTAs</span>
+    <span class="px-6">📱 MOBILE-FIRST</span>
+    <span class="px-6">🚫 ZERO AGENCY RETAINERS</span>
+  </div>
+</div>
+
+<!-- Stats -->
+<section class="bg-ink-900 border-y border-ink-800">
+  <div class="max-w-[110rem] mx-auto px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+    <div class="reveal"><div class="text-4xl font-extrabold text-brand-400"><span class="counter" data-target="120">0</span>+</div><p class="text-ink-400 mt-1">Malaysian SMEs Served</p></div>
+    <div class="reveal"><div class="text-4xl font-extrabold text-brand-400"><span class="counter" data-target="42">0</span>%</div><p class="text-ink-400 mt-1">Avg. Lift in WhatsApp Leads</p></div>
+    <div class="reveal"><div class="text-4xl font-extrabold text-brand-400"><span class="counter" data-target="4">0</span></div><p class="text-ink-400 mt-1">Day Turnaround</p></div>
+    <div class="reveal"><div class="text-4xl font-extrabold text-brand-400"><span class="counter" data-target="98">0</span></div><p class="text-ink-400 mt-1">Avg. PageSpeed Score</p></div>
+  </div>
+</section>
+
+<!-- ===== 3-TIER PACKAGES ===== -->
+<section id="packages" class="py-24 bg-ink-950 relative">
+  <div class="absolute inset-0 grid-lines opacity-50"></div>
+  <div class="relative max-w-[110rem] mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-brand-400 font-bold tracking-wider uppercase text-sm">Pick your build</span>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-white">3 packages. Built for leads.</h2>
+      <p class="mt-4 text-ink-300">One-off builds. No monthly retainers. All prices in MYR, WhatsApp us to lock a slot.</p>
+    </div>
+
+    <div class="mt-14 grid lg:grid-cols-3 gap-8 items-stretch">
+      <!-- Tier 1 -->
+      <div class="reveal relative flex flex-col bg-ink-900 rounded-3xl border border-ink-800 p-8 hover:border-brand-500/50 hover:-translate-y-2 transition-all duration-300">
+        <div class="flex items-center gap-3">
+          <span class="w-12 h-12 rounded-2xl bg-ink-800 grid place-items-center text-2xl">🚀</span>
+          <div><h3 class="text-xl font-extrabold text-white">Launch</h3><p class="text-ink-400 text-sm">For SMEs testing ads</p></div>
+        </div>
+        <div class="mt-6 flex items-end gap-2">
+          <span class="text-4xl font-extrabold text-white">RM 1,200</span>
+          <span class="text-ink-400 text-sm mb-1">one-off</span>
+        </div>
+        <ul class="mt-6 space-y-3 text-sm text-ink-300 flex-1">
+          <li class="flex gap-2"><span class="text-brand-400">✓</span> 1-page custom-coded landing page</li>
+          <li class="flex gap-2"><span class="text-brand-400">✓</span> Mobile-first + WhatsApp CTA</li>
+          <li class="flex gap-2"><span class="text-brand-400">✓</span> Basic SEO &amp; meta tags</li>
+          <li class="flex gap-2"><span class="text-brand-400">✓</span> 4-day delivery</li>
+          <li class="flex gap-2"><span class="text-brand-400">✓</span> 1 round of revisions</li>
+        </ul>
+        <a data-wa="Hi LeadForge, I'm interested in the Launch package (RM 1,200). Please share next steps." href="#" target="_blank" rel="noopener" class="mt-8 text-center bg-ink-800 hover:bg-brand-500 text-white font-bold py-3.5 rounded-xl transition">Start Launch →</a>
+      </div>
+
+      <!-- Tier 2 (featured) -->
+      <div class="reveal relative flex flex-col bg-gradient-to-b from-ink-800 to-ink-900 rounded-3xl border-2 border-brand-500 pkg-pop shadow-2xl shadow-brand-500/20 p-8 lg:-my-4">
+        <span class="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-500 text-white text-xs font-black px-4 py-1.5 rounded-full whitespace-nowrap">🔥 BEST VALUE</span>
+        <div class="flex items-center gap-3">
+          <span class="w-12 h-12 rounded-2xl bg-brand-500/20 grid place-items-center text-2xl">⚡</span>
+          <div><h3 class="text-xl font-extrabold text-white">Convert</h3><p class="text-brand-300 text-sm">Most SMEs pick this</p></div>
+        </div>
+        <div class="mt-6 flex items-end gap-2">
+          <span class="text-4xl font-extrabold text-brand-400">RM 2,400</span>
+          <span class="text-ink-400 text-sm mb-1">one-off</span>
+        </div>
+        <ul class="mt-6 space-y-3 text-sm text-ink-200 flex-1">
+          <li class="flex gap-2"><span class="text-brand-400">✓</span> Everything in Launch</li>
+          <li class="flex gap-2"><span class="text-brand-400">✓</span> Up to 3 landing page sections + FAQ</li>
+          <li class="flex gap-2"><span class="text-brand-400">✓</span> Pre-filled WhatsApp + form fallback</li>
+          <li class="flex gap-2"><span class="text-brand-400">✓</span> Pixel + GA4 conversion tracking</li>
+          <li class="flex gap-2"><span class="text-brand-400">✓</span> Speed &amp; mobile optimisation</li>
+          <li class="flex gap-2"><span class="text-brand-400">✓</span> 2 rounds of revisions</li>
+        </ul>
+        <a data-wa="Hi LeadForge, I'm interested in the Convert package (RM 2,400). Please share next steps." href="#" target="_blank" rel="noopener" class="mt-8 text-center bg-brand-500 hover:bg-brand-400 text-white font-extrabold py-3.5 rounded-xl transition shadow-lg shadow-brand-500/30">Start Convert →</a>
+      </div>
+
+      <!-- Tier 3 -->
+      <div class="reveal relative flex flex-col bg-ink-900 rounded-3xl border border-ink-800 p-8 hover:border-brand-500/50 hover:-translate-y-2 transition-all duration-300">
+        <div class="flex items-center gap-3">
+          <span class="w-12 h-12 rounded-2xl bg-ink-800 grid place-items-center text-2xl">👑</span>
+          <div><h3 class="text-xl font-extrabold text-white">Scale</h3><p class="text-ink-400 text-sm">Full funnel + ads support</p></div>
+        </div>
+        <div class="mt-6 flex items-end gap-2">
+          <span class="text-4xl font-extrabold text-white">RM 4,800</span>
+          <span class="text-ink-400 text-sm mb-1">one-off</span>
+        </div>
+        <ul class="mt-6 space-y-3 text-sm text-ink-300 flex-1">
+          <li class="flex gap-2"><span class="text-brand-400">✓</span> Everything in Convert</li>
+          <li class="flex gap-2"><span class="text-brand-400">✓</span> Multi-step form + lead routing</li>
+          <li class="flex gap-2"><span class="text-brand-400">✓</span> A/B test variant of hero section</li>
+          <li class="flex gap-2"><span class="text-brand-400">✓</span> 30-day post-launch support</li>
+          <li class="flex gap-2"><span class="text-brand-400">✓</span> Ad creative copy review for FB/IG/TikTok</li>
+        </ul>
+        <a data-wa="Hi LeadForge, I'm interested in the Scale package (RM 4,800). Please share next steps." href="#" target="_blank" rel="noopener" class="mt-8 text-center bg-ink-800 hover:bg-brand-500 text-white font-bold py-3.5 rounded-xl transition">Start Scale →</a>
+      </div>
+    </div>
+
+    <p class="mt-10 text-center text-ink-400 text-sm reveal">🎁 Free 20-min funnel teardown with every package · No retainers, no lock-in</p>
+  </div>
+</section>
+
+<!-- Why us -->
+<section id="why" class="py-24 bg-ink-900">
+  <div class="max-w-[110rem] mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+    <div class="reveal grid grid-cols-2 gap-4">
+      <div class="rounded-3xl bg-gradient-to-br from-brand-500 to-cyan-500 p-8 text-white h-56 flex flex-col justify-end hover:scale-105 transition"><div class="text-5xl mb-2">⚡</div><p class="font-bold">Sub-1s Load Times</p></div>
+      <div class="rounded-3xl bg-ink-800 border border-ink-700 p-8 text-white h-56 mt-10 flex flex-col justify-end hover:scale-105 transition"><div class="text-5xl mb-2">📱</div><p class="font-semibold">Mobile-First Build</p></div>
+      <div class="rounded-3xl bg-ink-800 border border-ink-700 p-8 text-white h-56 -mt-6 flex flex-col justify-end hover:scale-105 transition"><div class="text-5xl mb-2">🚫</div><p class="font-semibold">Zero Retainers</p></div>
+      <div class="rounded-3xl bg-gradient-to-br from-cyan-500 to-emerald-500 p-8 text-white h-56 mt-4 flex flex-col justify-end hover:scale-105 transition"><div class="text-5xl mb-2">🎯</div><p class="font-bold">WhatsApp-Ready CTAs</p></div>
+    </div>
+    <div class="reveal">
+      <span class="text-brand-400 font-bold tracking-wider uppercase text-sm">Why LeadForge</span>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-white">Built different from agency templates</h2>
+      <p class="mt-4 text-ink-300">Most agencies lock you into monthly fees and ship slow, bloated templates. I do the opposite: lean, custom-coded pages that load instantly and route clicks straight to WhatsApp.</p>
+      <ul class="mt-8 space-y-5">
+        <li class="flex gap-4 group"><span class="shrink-0 w-12 h-12 rounded-xl bg-brand-500/15 text-brand-400 grid place-items-center text-xl group-hover:bg-brand-500 group-hover:text-white transition">✓</span><div><h3 class="font-bold text-white">Custom-coded, not template-bloated</h3><p class="text-ink-400 text-sm">No heavy page builders. Hand-coded HTML/CSS/JS tuned for Core Web Vitals.</p></div></li>
+        <li class="flex gap-4 group"><span class="shrink-0 w-12 h-12 rounded-xl bg-brand-500/15 text-brand-400 grid place-items-center text-xl group-hover:bg-brand-500 group-hover:text-white transition">✓</span><div><h3 class="font-bold text-white">One-off pricing, no lock-in</h3><p class="text-ink-400 text-sm">Pay once for the build. Own your page and code. No monthly agency retainers.</p></div></li>
+        <li class="flex gap-4 group"><span class="shrink-0 w-12 h-12 rounded-xl bg-brand-500/15 text-brand-400 grid place-items-center text-xl group-hover:bg-brand-500 group-hover:text-white transition">✓</span><div><h3 class="font-bold text-white">Optimised for Malaysian ad traffic</h3><p class="text-ink-400 text-sm">WhatsApp-first CTAs, Bahasa/English toggle-ready copy, and mobile data-friendly assets.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section id="process" class="py-24 bg-ink-950 grid-lines">
+  <div class="max-w-[110rem] mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-brand-400 font-bold tracking-wider uppercase text-sm">How it works</span>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-white">From brief to live in 4 days</h2>
+    </div>
+    <div id="processGrid" class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </div>
+</section>
+
+<!-- Results / Gallery -->
+<section id="results" class="py-24 bg-ink-900">
+  <div class="max-w-[110rem] mx-auto px-6 lg:px-12">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-brand-400 font-bold tracking-wider uppercase text-sm">Real results</span>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-white">Pages that pull leads</h2>
+      <p class="mt-4 text-ink-300">Sample client builds — tap any tile to view full screen.</p>
+    </div>
+    <div id="galleryGrid" class="mt-12 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6"></div>
+  </div>
+</section>
+
+<!-- Video tour -->
+<section id="tour" class="py-24 bg-ink-950">
+  <div class="max-w-[110rem] mx-auto px-6 lg:px-12">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-brand-400 font-bold tracking-wider uppercase text-sm">See it in action</span>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-white">Live page walkthrough</h2>
+      <p class="mt-4 text-ink-300">A quick scroll-through of a recent SME landing page. Replace with your own video via Edit media.</p>
+    </div>
+    <div class="media-slot relative mt-12 aspect-video w-full rounded-[2rem] overflow-hidden shadow-2xl bg-ink-900 border border-ink-800 grid place-items-center" data-key="tour-video" data-type="video" data-src="https://www.w3schools.com/html/mov_bbb.mp4">
+      <span class="text-ink-400">Upload a project video</span>
+      <div class="absolute bottom-4 right-4 z-20 flex gap-2">
+        <button id="tourMute" type="button" aria-label="Toggle sound" class="w-12 h-12 rounded-full bg-white/90 text-ink-950 shadow hover:bg-brand-500 hover:text-white hover:scale-110 transition">🔇</button>
+        <button id="tourFs" type="button" aria-label="Full screen" class="w-12 h-12 rounded-full bg-white/90 text-ink-950 shadow hover:bg-brand-500 hover:text-white hover:scale-110 transition">⛶</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials" class="py-24 bg-ink-900">
+  <div class="max-w-4xl mx-auto px-6 text-center">
+    <div class="reveal">
+      <span class="text-brand-400 font-bold tracking-wider uppercase text-sm">Reviews</span>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-white">What SME owners say</h2>
+    </div>
+    <div class="relative mt-12 reveal">
+      <div id="tSlides" class="relative min-h-[300px] sm:min-h-[260px]"></div>
+      <div class="mt-6 flex items-center justify-center gap-4">
+        <button id="tPrev" aria-label="Previous" class="w-12 h-12 rounded-full bg-ink-800 border border-ink-700 text-white shadow hover:bg-brand-500 hover:text-white transition">←</button>
+        <div id="tDots" class="flex gap-2"></div>
+        <button id="tNext" aria-label="Next" class="w-12 h-12 rounded-full bg-ink-800 border border-ink-700 text-white shadow hover:bg-brand-500 hover:text-white transition">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Booking / WhatsApp CTA -->
+<section id="booking" class="py-24 relative overflow-hidden bg-gradient-to-br from-brand-700 via-brand-600 to-cyan-600">
+  <div class="blob absolute top-0 right-0 w-80 h-80 bg-ink-950/20 rounded-full"></div>
+  <div class="relative max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+    <div class="text-white reveal">
+      <span class="font-extrabold tracking-wider uppercase text-sm text-brand-200">Lock your slot</span>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold">Your 4-day build starts with one message</h2>
+      <p class="mt-4 text-brand-100">Fill the form and we'll open WhatsApp with your details ready. Hit send — I'll confirm your slot and send a short brief template.</p>
+      <div class="mt-8 space-y-4 text-brand-100">
+        <p class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-white/10 grid place-items-center">⚡</span> 4-day delivery, start to live</p>
+        <p class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-white/10 grid place-items-center">🧾</span> One-off price, no retainers</p>
+        <p class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-white/10 grid place-items-center">🔒</span> You own the code and the page</p>
+      </div>
+    </div>
+    <form id="bookingForm" class="reveal bg-ink-950 rounded-3xl shadow-2xl p-8 space-y-5 border border-ink-800" novalidate>
+      <div>
+        <label class="block text-sm font-semibold text-ink-200 mb-1" for="name">Your name</label>
+        <input id="name" required type="text" placeholder="e.g. Aina Rahman" class="w-full rounded-xl bg-ink-900 border border-ink-700 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-brand-400 hover:border-brand-500 transition placeholder:text-ink-500" />
+        <p class="err hidden text-xs text-rose-400 mt-1">Please enter your name.</p>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-ink-200 mb-1" for="phone">WhatsApp number</label>
+        <input id="phone" required type="tel" placeholder="e.g. 012-345 6789" class="w-full rounded-xl bg-ink-900 border border-ink-700 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-brand-400 hover:border-brand-500 transition placeholder:text-ink-500" />
+        <p class="err hidden text-xs text-rose-400 mt-1">Please enter a valid phone number.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label class="block text-sm font-semibold text-ink-200 mb-1" for="business">Business type</label>
+          <select id="business" class="w-full rounded-xl bg-ink-900 border border-ink-700 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-400 hover:border-brand-500 transition">
+            <option>Services (salon, clinic, workshop)</option><option>F&amp;B / Restaurant</option><option>E-commerce / Retail</option><option>Education / Tuition</option><option>Real Estate / Property</option><option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-ink-200 mb-1" for="package">Package</label>
+          <select id="package" class="w-full rounded-xl bg-ink-900 border border-ink-700 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-400 hover:border-brand-500 transition"></select>
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label class="block text-sm font-semibold text-ink-200 mb-1" for="platform">Main ad platform</label>
+          <select id="platform" class="w-full rounded-xl bg-ink-900 border border-ink-700 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-400 hover:border-brand-500 transition">
+            <option>Facebook Ads</option><option>Instagram Ads</option><option>TikTok Ads</option><option>Google Ads</option><option>Not running ads yet</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-ink-200 mb-1" for="date">Preferred kickoff date</label>
+          <input id="date" required type="date" class="w-full rounded-xl bg-ink-900 border border-ink-700 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-400 hover:border-brand-500 transition" />
+          <p class="err hidden text-xs text-rose-400 mt-1">Please pick a date.</p>
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-ink-200 mb-1" for="msg">What are you promoting? (optional)</label>
+        <textarea id="msg" rows="3" placeholder="e.g. promo for dental implants, target Klang Valley, want leads to WhatsApp…" class="w-full rounded-xl bg-ink-900 border border-ink-700 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-400 hover:border-brand-500 transition placeholder:text-ink-500"></textarea>
+      </div>
+      <button type="submit" class="w-full inline-flex justify-center items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] text-white font-extrabold py-4 rounded-xl shadow-lg shadow-green-500/30 hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0 transition">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1c-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5-.7-1.7-.9-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+        Send Brief via WhatsApp
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-24 bg-ink-900">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center reveal">
+      <span class="text-brand-400 font-bold tracking-wider uppercase text-sm">FAQ</span>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-white">Quick answers</h2>
+    </div>
+    <div id="faqList" class="mt-12 space-y-4"></div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-24 bg-ink-950">
+  <div class="max-w-[110rem] mx-auto px-6 grid lg:grid-cols-2 gap-12">
+    <div class="reveal">
+      <span class="text-brand-400 font-bold tracking-wider uppercase text-sm">Talk to us</span>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-white">Let's build your lead machine</h2>
+      <div class="mt-8 space-y-4">
+        <a href="https://wa.me/60123456789" target="_blank" rel="noopener" class="flex gap-4 p-5 rounded-2xl bg-ink-900 border border-ink-800 hover:bg-ink-800 hover:border-brand-500/40 hover:shadow-lg hover:-translate-y-1 transition"><span class="text-2xl">💬</span><div><h3 class="font-semibold text-white">WhatsApp (fastest)</h3><p class="text-ink-400 text-sm">+60 12-345 6789 — tap to chat</p></div></a>
+        <a href="mailto:hello@leadforge.my" class="flex gap-4 p-5 rounded-2xl bg-ink-900 border border-ink-800 hover:bg-ink-800 hover:border-brand-500/40 hover:shadow-lg hover:-translate-y-1 transition"><span class="text-2xl">✉️</span><div><h3 class="font-semibold text-white">Email</h3><p class="text-ink-400 text-sm">hello@leadforge.my</p></div></a>
+        <a href="tel:+60123456789" class="flex gap-4 p-5 rounded-2xl bg-ink-900 border border-ink-800 hover:bg-ink-800 hover:border-brand-500/40 hover:shadow-lg hover:-translate-y-1 transition"><span class="text-2xl">📞</span><div><h3 class="font-semibold text-white">Phone</h3><p class="text-ink-400 text-sm">+60 12-345 6789</p></div></a>
+        <div class="p-5 rounded-2xl bg-ink-900 border border-ink-800">
+          <h3 class="font-semibold text-white mb-3">🕘 Studio Hours <span id="openStatus" class="ml-2 text-xs px-2 py-1 rounded-full"></span></h3>
+          <table class="w-full text-sm text-ink-400">
+            <tr><td class="py-1">Monday – Friday</td><td class="text-right">10:00am – 7:00pm</td></tr>
+            <tr><td class="py-1">Saturday</td><td class="text-right">10:00am – 4:00pm</td></tr>
+            <tr><td class="py-1">Sunday &amp; Public Holiday</td><td class="text-right">Closed (WhatsApp replies next day)</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="reveal rounded-3xl overflow-hidden shadow-2xl min-h-[420px] border border-ink-800 bg-ink-900 grid place-items-center p-8">
+      <div class="text-center">
+        <div class="text-6xl mb-4">🇲🇾</div>
+        <h3 class="text-2xl font-extrabold text-white">Remote build studio</h3>
+        <p class="text-ink-400 mt-2 max-w-sm">Serving SMEs in Kuala Lumpur, Selangor, Penang, Johor &amp; across Malaysia. All builds delivered online.</p>
+        <a data-wa="Hi LeadForge, I'm in [your city]. Can you build my landing page remotely?" href="#" target="_blank" rel="noopener" class="inline-block mt-6 bg-[#25D366] text-white font-bold px-8 py-3 rounded-full hover:bg-[#1ebe5b] transition">Chat with us →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="px-6 pb-24 bg-ink-950">
+  <div class="max-w-6xl mx-auto rounded-[2.5rem] bg-gradient-to-r from-brand-600 via-brand-500 to-cyan-500 p-10 md:p-16 text-center text-white relative overflow-hidden reveal">
+    <div class="absolute -top-10 -right-10 w-48 h-48 rounded-full bg-white/15"></div>
+    <div class="absolute -bottom-10 -left-10 w-48 h-48 rounded-full bg-white/15"></div>
+    <h2 class="relative text-3xl md:text-4xl font-extrabold">Stop paying for clicks that don't convert.</h2>
+    <p class="relative mt-4 text-white/90 max-w-xl mx-auto">Send me your current page or ad. I'll reply with a quick teardown and a 4-day build plan.</p>
+    <a data-wa="Hi LeadForge, I want a teardown of my page + a 4-day build plan." href="#" target="_blank" rel="noopener" class="relative inline-block mt-8 bg-white text-brand-700 font-extrabold px-10 py-4 rounded-full shadow-xl hover:scale-105 hover:shadow-2xl transition">Chat with us now 💬</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-ink-950 text-ink-400 border-t border-ink-800">
+  <div class="max-w-[110rem] mx-auto px-6 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <div>
+      <div class="flex items-center gap-2 text-white text-xl font-extrabold"><span class="w-10 h-10 rounded-xl bg-brand-500 text-white grid place-items-center font-black">L</span> LeadForge MY</div>
+      <p class="mt-4 text-sm text-ink-500">Fast-loading, mobile-first landing pages for Malaysian SMEs. Custom-coded. No retainers.</p>
+      <div class="mt-5 flex gap-3">
+        <a href="#" aria-label="TikTok" class="w-10 h-10 rounded-full bg-ink-900 border border-ink-800 grid place-items-center hover:bg-brand-500 hover:text-white hover:-translate-y-1 transition">tt</a>
+        <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-full bg-ink-900 border border-ink-800 grid place-items-center hover:bg-brand-500 hover:text-white hover:-translate-y-1 transition">ig</a>
+        <a href="#" aria-label="Facebook" class="w-10 h-10 rounded-full bg-ink-900 border border-ink-800 grid place-items-center hover:bg-brand-500 hover:text-white hover:-translate-y-1 transition">f</a>
+      </div>
+    </div>
+    <div><h4 class="text-white font-semibold mb-4">Quick Links</h4><ul class="space-y-2 text-sm"><li><a class="hover:text-brand-300 transition" href="#packages">Packages</a></li><li><a class="hover:text-brand-300 transition" href="#results">Results</a></li><li><a class="hover:text-brand-300 transition" href="#booking">Book a Slot</a></li><li><a class="hover:text-brand-300 transition" href="#faq">FAQ</a></li></ul></div>
+    <div><h4 class="text-white font-semibold mb-4">Services</h4><ul class="space-y-2 text-sm"><li>Landing Page Builds</li><li>WhatsApp Funnel Setup</li><li>Conversion Tracking</li><li>Speed Optimisation</li></ul></div>
+    <div>
+      <h4 class="text-white font-semibold mb-4">Newsletter</h4>
+      <form id="newsForm" class="flex gap-2"><input type="email" required placeholder="Your email" class="flex-1 min-w-0 rounded-xl bg-ink-900 border border-ink-700 px-4 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-brand-400 placeholder:text-ink-500" /><button class="bg-brand-500 hover:bg-brand-400 text-white font-bold px-4 rounded-xl transition">→</button></form>
+      <p id="newsMsg" class="text-xs text-brand-400 mt-2 hidden">Thanks for subscribing! 🎉</p>
+    </div>
+  </div>
+  <div class="border-t border-ink-800 py-5 text-center text-xs text-ink-600">© <span id="year"></span> LeadForge MY. All rights reserved. Landing page sample.</div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a id="waFloat" data-wa="Hi LeadForge, I want to turn ad clicks into WhatsApp leads. Please check slots." href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+   class="fixed bottom-6 right-6 z-50 group">
+  <span class="absolute inset-0 rounded-full bg-[#25D366] animate-pulse-ring"></span>
+  <span class="relative flex items-center gap-2 bg-[#25D366] text-white rounded-full shadow-2xl pl-4 pr-4 h-14 hover:pr-6 hover:scale-105 transition-all">
+    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1c-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5-.7-1.7-.9-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+    <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-[140px] transition-all duration-300 font-semibold">Chat with us</span>
+  </span>
+</a>
+
+<!-- Back to top -->
+<button id="toTop" aria-label="Back to top" class="fixed bottom-6 left-6 z-50 w-12 h-12 rounded-full bg-brand-500 text-white font-bold shadow-xl opacity-0 pointer-events-none hover:bg-brand-400 hover:-translate-y-1 transition-all">↑</button>
+
+<!-- Edit media toggle -->
+<button id="editBtn" type="button" class="fixed bottom-24 left-6 z-50 inline-flex items-center gap-2 bg-ink-800 border border-ink-700 text-white font-semibold px-5 py-3 rounded-full shadow-2xl hover:bg-brand-500 hover:text-white hover:-translate-y-1 transition">🖼️ <span id="editLabel">Edit media</span></button>
+
+<!-- Lightbox -->
+<div id="lightbox" class="fixed inset-0 z-[150] bg-black/90 hidden items-center justify-center p-4 cursor-zoom-out">
+  <img id="lightboxImg" alt="" class="max-h-full max-w-full rounded-xl shadow-2xl" />
+  <button type="button" aria-label="Close" class="absolute top-6 right-8 text-white text-5xl leading-none hover:text-brand-300 transition">×</button>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 -translate-y-24 z-[120] bg-brand-500 text-white font-bold px-6 py-3 rounded-full shadow-2xl transition-transform duration-500 text-sm"></div>
+
+<script>
+/* ==============================
+   CONFIG
+   WhatsApp number: country code + number, digits only
+   ============================== */
+const WA_NUMBER = "60123456789";
+const BIZ_NAME = "LeadForge MY";
+
+const waLink = (text) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa); });
+
+/* ---------- Data ---------- */
+const packages = [
+  { title:'Launch', price:'RM 1,200' },
+  { title:'Convert', price:'RM 2,400' },
+  { title:'Scale', price:'RM 4,800' },
+];
+const steps = [
+  { n:'01', icon:'💬', t:'Brief', d:'Send your offer, target audience and ad platform. We map the page flow on WhatsApp.' },
+  { n:'02', icon:'✍️', t:'Copy & Wireframe', d:'You approve the headline, CTA and section structure before coding starts.' },
+  { n:'03', icon:'⚡', t:'Build & Optimise', d:'Hand-coded page with speed, mobile layout and WhatsApp CTA wired in.' },
+  { n:'04', icon:'🚀', t:'Launch', d:'Pixel/GA4 tracking tested, page goes live and you get the source files.' },
+];
+const testimonials = [
+  { name:'Aina, Klang Valley', text:'My old Wix page took 6 seconds to load. LeadForge shipped a custom page in 4 days and my WhatsApp enquiries doubled in the first week.', stars:5 },
+  { name:'Kumar, Penang', text:'No retainers, no nonsense. The page is fast, the WhatsApp button pre-fills the message, and I finally know which ads are converting.', stars:5 },
+  { name:'Sarah, JB', text:'I run TikTok ads and needed a page that matched the energy. Delivered on day 4, and my cost per lead dropped by nearly a third.', stars:5 },
+];
+const faqs = [
+  { q:'What do you need from me to start?', a:'Your offer details, logo, any brand colours, and the ad platform you are using. If you have existing images, send them; otherwise we source clean stock assets.' },
+  { q:'Is the price really one-off?', a:'Yes. You pay once for the build. There are no monthly retainers. Optional maintenance or new pages are quoted separately if you want them later.' },
+  { q:'Do I own the code?', a:'Yes. On delivery you get the full source files and can host anywhere. We can also deploy to Netlify, Cloudflare Pages or your existing host.' },
+  { q:'How does the WhatsApp CTA work?', a:'Every CTA opens WhatsApp with your business number and a pre-filled message. On the Convert and Scale packages we also set up WhatsApp click tracking via GA4.' },
+  { q:'Can you write the copy?', a:'Basic conversion copy is included in all packages. Deeper copywriting or Bahasa Malaysia localisation can be added as an upgrade.' },
+  { q:'What if I need changes after launch?', a:'Launch includes 1 revision round, Convert includes 2, and Scale includes 30 days of post-launch support for tweaks and fixes.' },
+];
+
+/* ---------- Package select options ---------- */
+document.getElementById('package').innerHTML = packages.map(p=>`<option>${p.title} — ${p.price}</option>`).join('');
+
+/* ---------- Process ---------- */
+document.getElementById('processGrid').innerHTML = steps.map(s=>`
+  <div class="reveal relative bg-ink-900 border border-ink-800 rounded-3xl p-7 shadow-sm hover:border-brand-500/50 hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+    <span class="absolute -top-4 left-6 bg-brand-500 text-white text-xs font-black px-3 py-1 rounded-full shadow">STEP ${s.n}</span>
+    <div class="text-4xl mt-2">${s.icon}</div>
+    <h3 class="mt-4 font-bold text-lg text-white">${s.t}</h3>
+    <p class="mt-2 text-sm text-ink-400 leading-relaxed">${s.d}</p>
+  </div>`).join('');
+
+/* ---------- Gallery ---------- */
+const galleryItems = [
+  { e:'🦷', t:'Dental Clinic', c:'from-brand-500 to-cyan-500' },
+  { e:'💇', t:'Salon Booking', c:'from-pink-500 to-rose-500' },
+  { e:'🍜', t:'F&B Promo', c:'from-amber-400 to-orange-500' },
+  { e:'🏠', t:'Property Lead Gen', c:'from-emerald-500 to-teal-500' },
+  { e:'📚', t:'Tuition Centre', c:'from-sky-400 to-indigo-500' },
+  { e:'🔧', t:'Workshop Booking', c:'from-violet-400 to-purple-600' },
+  { e:'🛍️', t:'E-com Offer', c:'from-lime-400 to-emerald-600' },
+  { e:'💪', t:'Gym Trial', c:'from-fuchsia-400 to-rose-500' },
+];
+document.getElementById('galleryGrid').innerHTML = galleryItems.map((g,i)=>`
+  <div class="media-slot gallery-item group relative aspect-square rounded-3xl overflow-hidden bg-gradient-to-br ${g.c} grid place-items-center cursor-zoom-in hover:scale-[1.03] hover:shadow-2xl transition duration-300" data-key="gallery-${i}" data-type="image">
+    <div class="text-center text-white"><div class="text-5xl">${g.e}</div><p class="mt-2 font-semibold">${g.t}</p></div>
+    <span class="absolute z-20 bottom-0 inset-x-0 bg-black/50 text-white text-sm py-2 text-center translate-y-full group-hover:translate-y-0 transition">${g.t}</span>
+  </div>`).join('');
+
+/* --- IndexedDB helper --- */
+const MediaDB = (()=>{
+  let p;
+  const open = ()=> p || (p = new Promise((res,rej)=>{
+    const r = indexedDB.open('leadforge-media',1);
+    r.onupgradeneeded = ()=> r.result.createObjectStore('m');
+    r.onsuccess = ()=> res(r.result); r.onerror = ()=> rej(r.error);
+  }));
+  const tx = (mode, fn)=> open().then(db=> new Promise((res,rej)=>{
+    const t = db.transaction('m', mode); const rq = fn(t.objectStore('m'));
+    t.oncomplete = ()=> res(rq.result); t.onerror = ()=> rej(t.error);
+  }));
+  return { get:k=>tx('readonly',s=>s.get(k)), set:(k,v)=>tx('readwrite',s=>s.put(v,k)), del:k=>tx('readwrite',s=>s.delete(k)) };
+})();
+
+function setMedia(slot, src, type){
+  slot.querySelector(':scope > .media-el')?.remove();
+  const el = document.createElement(type==='video' ? 'video' : 'img');
+  el.className = 'media-el absolute inset-0 w-full h-full object-cover z-10 pointer-events-none ' + (slot.dataset.opacity || '');
+  el.src = src;
+  if(type==='video'){
+    el.loop = true; el.muted = true; el.autoplay = true; el.playsInline = true;
+    el.setAttribute('loop',''); el.setAttribute('muted',''); el.setAttribute('playsinline','');
+    el.play && el.play().catch(()=>{});
+  } else { el.alt = slot.dataset.key; }
+  slot.prepend(el);
+}
+function clearMedia(slot){
+  slot.querySelector(':scope > .media-el')?.remove();
+  if(slot.dataset.src) setMedia(slot, slot.dataset.src, slot.dataset.type);
+}
+
+function initSlot(slot){
+  const key = slot.dataset.key, type = slot.dataset.type || 'image';
+  const ui = document.createElement('div');
+  ui.className = 'slot-ui absolute top-3 right-3 z-30 gap-2 items-center';
+  ui.innerHTML = `
+    <label class="cursor-pointer bg-white/95 text-ink-900 text-xs font-semibold px-3 py-2 rounded-full shadow hover:bg-brand-500 hover:text-white transition">⬆ ${type==='video'?'Upload video':'Upload photo'}
+      <input type="file" accept="${type==='video'?'video/*':'image/*'}" class="hidden" /></label>
+    <button type="button" aria-label="Remove" class="bg-white/95 text-rose-600 text-xs font-semibold px-3 py-2 rounded-full shadow hover:bg-rose-600 hover:text-white transition">✕</button>`;
+  slot.appendChild(ui);
+
+  ui.querySelector('input').addEventListener('change', async e=>{
+    const f = e.target.files[0]; if(!f) return;
+    setMedia(slot, URL.createObjectURL(f), type);
+    try { await MediaDB.set(key, f); toast('Saved ✔'); } catch(err){ toast('Applied (could not save for next visit)'); }
+    e.target.value = '';
+  });
+  ui.querySelector('button').addEventListener('click', async ()=>{
+    clearMedia(slot);
+    try { await MediaDB.del(key); } catch(err){}
+    toast('Removed');
+  });
+
+  if(slot.dataset.src) setMedia(slot, slot.dataset.src, type);
+  MediaDB.get(key).then(blob=>{ if(blob) setMedia(slot, URL.createObjectURL(blob), type); }).catch(()=>{});
+}
+document.querySelectorAll('.media-slot').forEach(initSlot);
+
+/* Edit mode toggle */
+const editBtn = document.getElementById('editBtn'), editLabel = document.getElementById('editLabel');
+editBtn.addEventListener('click', ()=>{
+  const on = document.body.classList.toggle('edit');
+  editLabel.textContent = on ? 'Done editing' : 'Edit media';
+  toast(on ? 'Edit mode: use the Upload buttons on the dashed areas' : 'Edit mode off');
+});
+
+/* Lightbox */
+const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lightboxImg');
+document.getElementById('galleryGrid').addEventListener('click', e=>{
+  if(document.body.classList.contains('edit')) return;
+  const img = e.target.closest('.gallery-item')?.querySelector(':scope > img.media-el');
+  if(!img) { toast('Click "Edit media" to upload a photo'); return; }
+  lbImg.src = img.src; lb.classList.remove('hidden'); lb.classList.add('flex');
+});
+lb.addEventListener('click', ()=>{ lb.classList.add('hidden'); lb.classList.remove('flex'); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') lb.click(); });
+
+/* Tour video controls */
+const tourVideo = ()=> document.querySelector('[data-key="tour-video"] > video.media-el');
+document.getElementById('tourMute').addEventListener('click', e=>{
+  const v = tourVideo(); if(!v) return;
+  v.muted = !v.muted; e.currentTarget.textContent = v.muted ? '🔇' : '🔊';
+});
+document.getElementById('tourFs').addEventListener('click', ()=>{
+  const v = tourVideo(); if(!v) return;
+  (v.requestFullscreen || v.webkitRequestFullscreen || (()=>{})).call(v);
+});
+
+/* ---------- Booking form ---------- */
+const dateInput = document.getElementById('date');
+dateInput.min = new Date().toISOString().split('T')[0];
+document.getElementById('bookingForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name = document.getElementById('name'), phone = document.getElementById('phone'), date = document.getElementById('date');
+  const errs = document.querySelectorAll('#bookingForm .err');
+  let ok = true;
+  const phoneOk = /^[+\d][\d\s-]{7,}$/.test(phone.value.trim());
+  [[name, !!name.value.trim()],[phone, phoneOk],[date, !!date.value]].forEach(([el,valid],i)=>{
+    errs[i].classList.toggle('hidden', valid);
+    el.classList.toggle('border-rose-400', !valid);
+    if(!valid) ok = false;
+  });
+  if(!ok){ toast('Please complete the required fields'); return; }
+  const msg = `Hi ${BIZ_NAME}, I'd like to book a landing page build.\n\n` +
+    `*Name:* ${name.value.trim()}\n*WhatsApp:* ${phone.value.trim()}\n*Business:* ${document.getElementById('business').value}\n` +
+    `*Package:* ${document.getElementById('package').value}\n*Ad platform:* ${document.getElementById('platform').value}\n` +
+    `*Kickoff date:* ${date.value}\n*Promo details:* ${document.getElementById('msg').value.trim() || '-'}`;
+  toast('Opening WhatsApp…');
+  window.open(waLink(msg), '_blank', 'noopener');
+});
+
+/* ---------- Testimonials slider ---------- */
+const tWrap = document.getElementById('tSlides'), tDots = document.getElementById('tDots');
+tWrap.innerHTML = testimonials.map((t,i)=>`
+  <div class="t-slide absolute inset-0 transition-all duration-700 ${i===0?'opacity-100':'opacity-0 pointer-events-none translate-x-6'}">
+    <div class="bg-ink-900 border border-ink-800 rounded-3xl shadow-xl p-10">
+      <div class="text-5xl text-brand-400 leading-none">“</div>
+      <p class="text-lg md:text-xl text-ink-200 italic">${t.text}</p>
+      <div class="mt-5 text-brand-400 text-xl">${'★'.repeat(t.stars)}</div>
+      <p class="mt-1 font-bold text-white">${t.name}</p>
+    </div>
+  </div>`).join('');
+tDots.innerHTML = testimonials.map((_,i)=>`<button aria-label="Slide ${i+1}" class="t-dot h-3 rounded-full transition-all ${i===0?'w-8 bg-brand-500':'w-3 bg-ink-700 hover:bg-brand-400'}"></button>`).join('');
+let tIdx = 0, tTimer;
+function showT(i){
+  tIdx = (i + testimonials.length) % testimonials.length;
+  document.querySelectorAll('.t-slide').forEach((s,k)=>{
+    s.className = `t-slide absolute inset-0 transition-all duration-700 ${k===tIdx?'opacity-100':'opacity-0 pointer-events-none translate-x-6'}`;
+  });
+  document.querySelectorAll('.t-dot').forEach((d,k)=>{
+    d.className = `t-dot h-3 rounded-full transition-all ${k===tIdx?'w-8 bg-brand-500':'w-3 bg-ink-700 hover:bg-brand-400'}`;
+  });
+}
+const autoT = ()=>{ clearInterval(tTimer); tTimer = setInterval(()=>showT(tIdx+1), 5000); };
+document.getElementById('tPrev').onclick = ()=>{ showT(tIdx-1); autoT(); };
+document.getElementById('tNext').onclick = ()=>{ showT(tIdx+1); autoT(); };
+document.querySelectorAll('.t-dot').forEach((d,i)=>d.onclick=()=>{ showT(i); autoT(); });
+autoT();
+
+/* ---------- FAQ accordion ---------- */
+document.getElementById('faqList').innerHTML = faqs.map(f=>`
+  <div class="faq reveal bg-ink-900 border border-ink-800 rounded-2xl shadow-sm hover:border-brand-500/40 transition">
+    <button class="faq-btn w-full flex justify-between items-center gap-4 text-left px-6 py-5 font-semibold text-white">
+      <span>${f.q}</span><span class="faq-icon shrink-0 w-8 h-8 rounded-full bg-brand-500/15 text-brand-400 grid place-items-center text-xl transition-transform duration-300">+</span>
+    </button>
+    <div class="faq-content px-6"><p class="pb-5 text-ink-300 text-sm leading-relaxed">${f.a}</p></div>
+  </div>`).join('');
+document.querySelectorAll('.faq-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  const item = btn.parentElement, content = item.querySelector('.faq-content'), icon = item.querySelector('.faq-icon');
+  const open = content.style.maxHeight && content.style.maxHeight !== '0px';
+  document.querySelectorAll('.faq').forEach(o=>{ o.querySelector('.faq-content').style.maxHeight='0px'; o.querySelector('.faq-icon').style.transform='rotate(0)'; });
+  if(!open){ content.style.maxHeight = content.scrollHeight+'px'; icon.style.transform='rotate(45deg)'; }
+}));
+
+/* ---------- Countdown ---------- */
+(function(){
+  const el = document.getElementById('countdown');
+  const end = new Date(); end.setDate(end.getDate()+3); end.setHours(23,59,59,999);
+  function tick(){
+    const diff = end - new Date();
+    if(diff <= 0){ el.textContent = '00:00:00'; return; }
+    const d = Math.floor(diff/86400000);
+    const h = String(Math.floor(diff%86400000/3600000)).padStart(2,'0');
+    const m = String(Math.floor(diff%3600000/60000)).padStart(2,'0');
+    const s = String(Math.floor(diff%60000/1000)).padStart(2,'0');
+    el.textContent = d > 0 ? `${d}d ${h}:${m}:${s}` : `${h}:${m}:${s}`;
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+/* ---------- Counters ---------- */
+const cObs = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(!en.isIntersecting) return;
+    const el = en.target, target = +el.dataset.target; let cur = 0;
+    const step = Math.max(1, Math.ceil(target/80));
+    const iv = setInterval(()=>{ cur += step; if(cur>=target){ cur=target; clearInterval(iv);} el.textContent = cur.toLocaleString(); }, 20);
+    cObs.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('.counter').forEach(c=>cObs.observe(c));
+
+/* ---------- Reveal on scroll ---------- */
+const rObs = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); rObs.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+
+/* ---------- Mobile menu ---------- */
+const mm = document.getElementById('mobileMenu');
+document.getElementById('menuBtn').onclick = ()=> mm.classList.toggle('hidden');
+document.querySelectorAll('.mnav').forEach(a=>a.onclick=()=>mm.classList.add('hidden'));
+
+/* ---------- Scroll effects ---------- */
+const prog = document.getElementById('progress'), toTop = document.getElementById('toTop'), nav = document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  const show = h.scrollTop > 500;
+  toTop.classList.toggle('opacity-0',!show); toTop.classList.toggle('pointer-events-none',!show);
+  nav.classList.toggle('shadow-lg', h.scrollTop>20);
+});
+toTop.onclick = ()=> window.scrollTo({top:0,behavior:'smooth'});
+
+/* ---------- Active nav link ---------- */
+const secs = [...document.querySelectorAll('section[id]')], links = [...document.querySelectorAll('.nav-link')];
+window.addEventListener('scroll',()=>{
+  let cur = 'home';
+  secs.forEach(s=>{ if(window.scrollY >= s.offsetTop-140) cur = s.id; });
+  links.forEach(l=>l.classList.toggle('text-brand-400', l.getAttribute('href')==='#'+cur));
+});
+
+/* ---------- Open/closed badge ---------- */
+(function(){
+  const now = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kuala_Lumpur'}));
+  const d = now.getDay(), hr = now.getHours()+now.getMinutes()/60;
+  const open = (d>=1&&d<=5&&hr>=10&&hr<19)||(d===6&&hr>=10&&hr<16);
+  const b = document.getElementById('openStatus');
+  b.textContent = open?'Open now':'Closed now';
+  b.className = 'ml-2 text-xs px-2 py-1 rounded-full '+(open?'bg-brand-500/20 text-brand-400':'bg-rose-500/20 text-rose-400');
+})();
+
+/* ---------- Newsletter ---------- */
+document.getElementById('newsForm').addEventListener('submit',e=>{ e.preventDefault(); document.getElementById('newsMsg').classList.remove('hidden'); e.target.reset(); });
+
+/* ---------- Toast ---------- */
+let toastT;
+function toast(msg){
+  const t = document.getElementById('toast'); t.textContent = msg;
+  t.style.transform = 'translate(-50%, 0)'; clearTimeout(toastT);
+  toastT = setTimeout(()=> t.style.transform = 'translate(-50%, -6rem)', 2500);
+}
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
+```
