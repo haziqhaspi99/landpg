@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NestCraft | Home Renovation & Interior Design</title>
+<meta name="description" content="NestCraft - home renovation contractor and interior design studio. Free site visit & quotation via WhatsApp." />
+
+<!-- Tailwind CSS v4 Browser CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<style type="text/tailwindcss">
+  @theme {
+    /* Warm terracotta brand */
+    --color-brand-50:  #fdf6f1;
+    --color-brand-100: #fae8dc;
+    --color-brand-200: #f4cfb8;
+    --color-brand-300: #eaad8a;
+    --color-brand-400: #de8a5e;
+    --color-brand-500: #cf6b3c;
+    --color-brand-600: #b9532d;
+    --color-brand-700: #9a4126;
+    --color-brand-800: #7d3624;
+    --color-brand-900: #2b1d17;
+
+    /* Sage accent */
+    --color-sage-400: #9bb09a;
+    --color-sage-500: #7f9a80;
+    --color-sage-600: #637f66;
+
+    --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+    --animate-float: float 5s ease-in-out infinite;
+    --animate-pulse-ring: pulseRing 1.8s ease-out infinite;
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-14px); }
+    }
+    @keyframes pulseRing {
+      0%   { transform: scale(1);   opacity: .6; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+  }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .faq-content { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+  html { font-size: clamp(17px, 0.35vw + 15.5px, 22px); }
+  .slot-ui { display: none; }
+  body.edit .slot-ui { display: flex; }
+  body.edit .media-slot { outline: 3px dashed #cf6b3c; outline-offset: -3px; }
+  .glass { background: rgba(255,255,255,.75); backdrop-filter: blur(12px); }
+  .blob { filter: blur(60px); }
+  ::selection { background:#cf6b3c; color:#fff; }
+  .blueprint { background-image: linear-gradient(rgba(207,107,60,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(207,107,60,.07) 1px, transparent 1px); background-size: 32px 32px; }
+</style>
+</head>
+<body class="font-sans text-slate-700 bg-white antialiased">
+
+<!-- Scroll progress -->
+<div id="progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-brand-500 to-amber-400 z-[100] w-0"></div>
+
+<!-- Top info bar -->
+<div class="hidden md:block bg-brand-900 text-brand-100 text-sm">
+  <div class="max-w-[110rem] mx-auto px-6 py-2 flex justify-between">
+    <div class="flex gap-6">
+      <span>📍 Showroom: 28, Jalan Reka, Taman Perindustrian, 41200 Klang</span>
+      <span>🕘 Mon–Sat: 9:00am – 6:00pm</span>
+    </div>
+    <div class="flex gap-6">
+      <a href="tel:+60312345678" class="hover:text-white transition">📞 03-1234 5678</a>
+      <a href="mailto:hello@nestcraft.my" class="hover:text-white transition">✉️ hello@nestcraft.my</a>
+    </div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<header id="navbar" class="sticky top-0 z-50 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-slate-100">
+  <nav class="max-w-[110rem] mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#home" class="flex items-center gap-2 group">
+      <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-amber-400 text-white grid place-items-center text-xl shadow-lg group-hover:rotate-12 transition">⌂</span>
+      <span class="text-xl font-bold text-brand-900">Nest<span class="text-brand-500">Craft</span></span>
+    </a>
+    <ul class="hidden xl:flex items-center gap-7 font-medium">
+      <li><a href="#home" class="nav-link hover:text-brand-600 transition">Home</a></li>
+      <li><a href="#services" class="nav-link hover:text-brand-600 transition">Services</a></li>
+      <li><a href="#why" class="nav-link hover:text-brand-600 transition">Why Us</a></li>
+      <li><a href="#process" class="nav-link hover:text-brand-600 transition">Process</a></li>
+      <li><a href="#portfolio" class="nav-link hover:text-brand-600 transition">Portfolio</a></li>
+      <li><a href="#team" class="nav-link hover:text-brand-600 transition">Team</a></li>
+      <li><a href="#testimonials" class="nav-link hover:text-brand-600 transition">Reviews</a></li>
+      <li><a href="#faq" class="nav-link hover:text-brand-600 transition">FAQ</a></li>
+      <li><a href="#contact" class="nav-link hover:text-brand-600 transition">Contact</a></li>
+    </ul>
+    <div class="flex items-center gap-3">
+      <a data-wa="Hi NestCraft, I would like to request a free site visit & quotation." href="#" target="_blank" rel="noopener"
+         class="hidden sm:inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] text-white font-semibold px-5 py-2.5 rounded-full shadow-lg shadow-green-500/30 hover:-translate-y-0.5 hover:shadow-xl transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1c-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5-.7-1.7-.9-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+        WhatsApp Us
+      </a>
+      <button id="menuBtn" aria-label="Menu" class="xl:hidden w-11 h-11 grid place-items-center rounded-xl bg-brand-50 text-brand-700 hover:bg-brand-100 transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mobileMenu" class="xl:hidden hidden border-t border-slate-100 bg-white">
+    <div class="px-6 py-4 flex flex-col gap-1 font-medium">
+      <a href="#home" class="mnav py-3 hover:text-brand-600">Home</a>
+      <a href="#services" class="mnav py-3 hover:text-brand-600">Services</a>
+      <a href="#why" class="mnav py-3 hover:text-brand-600">Why Us</a>
+      <a href="#process" class="mnav py-3 hover:text-brand-600">Process</a>
+      <a href="#portfolio" class="mnav py-3 hover:text-brand-600">Portfolio</a>
+      <a href="#team" class="mnav py-3 hover:text-brand-600">Team</a>
+      <a href="#testimonials" class="mnav py-3 hover:text-brand-600">Reviews</a>
+      <a href="#faq" class="mnav py-3 hover:text-brand-600">FAQ</a>
+      <a href="#contact" class="mnav py-3 hover:text-brand-600">Contact</a>
+      <a data-wa="Hi NestCraft, I would like to request a free site visit & quotation." href="#" target="_blank" rel="noopener" class="mt-2 text-center bg-[#25D366] text-white font-semibold py-3 rounded-full">WhatsApp Us</a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section id="home" class="relative overflow-hidden min-h-screen flex items-center bg-gradient-to-br from-brand-50 via-white to-amber-50">
+  <div class="absolute inset-0 blueprint"></div>
+  <!-- Background video slot (looping). Use "Edit media" button to upload a video -->
+  <div class="media-slot absolute inset-0 z-0" data-key="hero-bg-video" data-type="video" data-opacity="opacity-30"></div>
+  <div class="blob absolute -top-20 -left-20 w-96 h-96 bg-brand-300/40 rounded-full"></div>
+  <div class="blob absolute bottom-0 right-0 w-96 h-96 bg-amber-300/40 rounded-full"></div>
+  <div class="relative w-full max-w-[110rem] mx-auto px-6 lg:px-12 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
+    <div class="reveal">
+      <span class="inline-flex items-center gap-2 bg-white shadow px-4 py-2 rounded-full text-sm font-medium text-brand-700">
+        <span class="relative flex h-2.5 w-2.5"><span class="absolute inline-flex h-full w-full rounded-full bg-sage-500 animate-pulseRing"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sage-500"></span></span>
+        Now booking site visits for next month
+      </span>
+      <h1 class="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brand-900 leading-tight">
+        We design &amp; build the home <span class="bg-gradient-to-r from-brand-500 to-amber-500 bg-clip-text text-transparent">you've imagined.</span>
+      </h1>
+      <p class="mt-6 text-lg text-slate-600 max-w-xl">One team for design, renovation and carpentry. Clear quotations, on-time handover and a 2-year workmanship warranty — from condos to landed homes.</p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="#booking" class="group inline-flex items-center gap-2 bg-gradient-to-r from-brand-500 to-brand-700 text-white font-semibold px-8 py-4 rounded-full shadow-xl shadow-brand-500/30 hover:shadow-2xl hover:-translate-y-1 transition">
+          Get Free Quotation <span class="group-hover:translate-x-1 transition">→</span>
+        </a>
+        <a data-wa="Hi NestCraft, I have a question about renovation." href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-white text-slate-800 font-semibold px-8 py-4 rounded-full shadow-lg hover:bg-[#25D366] hover:text-white hover:-translate-y-1 transition">
+          💬 Chat on WhatsApp
+        </a>
+      </div>
+      <div class="mt-10 flex items-center gap-4">
+        <div class="flex -space-x-3">
+          <span class="w-11 h-11 rounded-full bg-brand-400 border-2 border-white grid place-items-center text-white">A</span>
+          <span class="w-11 h-11 rounded-full bg-sage-500 border-2 border-white grid place-items-center text-white">B</span>
+          <span class="w-11 h-11 rounded-full bg-amber-400 border-2 border-white grid place-items-center text-white">C</span>
+          <span class="w-11 h-11 rounded-full bg-rose-400 border-2 border-white grid place-items-center text-white">D</span>
+        </div>
+        <div class="text-sm"><div class="text-amber-400 text-base">★★★★★</div><span class="font-semibold text-slate-800">4.9/5</span> from 600+ happy homeowners</div>
+      </div>
+    </div>
+
+    <!-- Hero visual -->
+    <div class="reveal relative flex justify-center">
+      <div class="relative w-full max-w-xl aspect-square">
+        <div class="absolute inset-0 rounded-[3rem] bg-gradient-to-br from-brand-400 to-amber-400 rotate-6 opacity-80"></div>
+        <div class="media-slot absolute inset-0 rounded-[3rem] bg-white shadow-2xl grid place-items-center overflow-hidden" data-key="hero-image" data-type="image">
+          <svg viewBox="0 0 200 200" class="w-4/5 animate-float">
+            <circle cx="100" cy="100" r="88" fill="#fdf6f1"/>
+            <!-- wall + floor -->
+            <rect x="30" y="50" width="140" height="90" rx="4" fill="#fff" stroke="#e2e8f0" stroke-width="2"/>
+            <rect x="30" y="128" width="140" height="22" fill="#eaad8a"/>
+            <!-- window -->
+            <rect x="42" y="62" width="34" height="38" rx="3" fill="#cffafe" stroke="#94a3b8" stroke-width="2"/>
+            <path d="M59 62v38M42 81h34" stroke="#94a3b8" stroke-width="2"/>
+            <!-- art frame -->
+            <rect x="130" y="62" width="26" height="30" rx="2" fill="#7f9a80"/>
+            <circle cx="143" cy="77" r="7" fill="#fde68a"/>
+            <!-- sofa -->
+            <rect x="82" y="108" width="62" height="22" rx="8" fill="#cf6b3c"/>
+            <rect x="78" y="114" width="12" height="20" rx="6" fill="#b9532d"/>
+            <rect x="136" y="114" width="12" height="20" rx="6" fill="#b9532d"/>
+            <rect x="90" y="102" width="46" height="14" rx="6" fill="#de8a5e"/>
+            <!-- lamp -->
+            <path d="M54 130v-26" stroke="#334155" stroke-width="3"/>
+            <path d="M46 104l8-14 8 14z" fill="#fbbf24"/>
+            <!-- plant -->
+            <rect x="152" y="120" width="10" height="12" rx="2" fill="#92400e"/>
+            <path d="M157 120c-8-10-6-20 0-26 6 6 8 16 0 26z" fill="#10b981"/>
+            <!-- ruler + hammer accent -->
+            <rect x="40" y="156" width="120" height="10" rx="2" fill="#fbbf24"/>
+            <path d="M52 156v5M64 156v5M76 156v5M88 156v5M100 156v5M112 156v5M124 156v5M136 156v5M148 156v5" stroke="#92400e" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="absolute -left-4 top-10 glass shadow-xl rounded-2xl px-4 py-3 flex items-center gap-3 animate-float" style="animation-delay:.6s">
+          <span class="w-10 h-10 rounded-full bg-amber-100 grid place-items-center">🛡️</span>
+          <div><div class="text-xs text-slate-500">Workmanship</div><div class="font-bold text-slate-800">2-Year Warranty</div></div>
+        </div>
+        <div class="absolute -right-4 bottom-12 glass shadow-xl rounded-2xl px-4 py-3 flex items-center gap-3 animate-float" style="animation-delay:1.2s">
+          <span class="w-10 h-10 rounded-full bg-emerald-100 grid place-items-center">📐</span>
+          <div><div class="text-xs text-slate-500">Free Site Visit</div><div class="font-bold text-slate-800">Within 48 hours</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="bg-brand-900 text-white">
+  <div class="max-w-[110rem] mx-auto px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+    <div class="reveal"><div class="text-4xl font-extrabold"><span class="counter" data-target="12">0</span>+</div><p class="text-brand-200 mt-1">Years of Experience</p></div>
+    <div class="reveal"><div class="text-4xl font-extrabold"><span class="counter" data-target="850">0</span>+</div><p class="text-brand-200 mt-1">Projects Completed</p></div>
+    <div class="reveal"><div class="text-4xl font-extrabold"><span class="counter" data-target="25">0</span></div><p class="text-brand-200 mt-1">In-house Craftsmen &amp; Designers</p></div>
+    <div class="reveal"><div class="text-4xl font-extrabold"><span class="counter" data-target="97">0</span>%</div><p class="text-brand-200 mt-1">On-time Handover</p></div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="py-24 bg-slate-50">
+  <div class="max-w-[110rem] mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-brand-600 font-semibold tracking-wider uppercase text-sm">Our Services</span>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-brand-900">From first sketch to final handover</h2>
+      <p class="mt-4 text-slate-600">Design, build and fit-out handled by one accountable team.</p>
+    </div>
+    <div class="mt-10 flex flex-wrap justify-center gap-3 reveal" id="filters">
+      <button data-f="all" class="filter-btn active px-5 py-2 rounded-full font-medium bg-brand-600 text-white shadow transition">All</button>
+      <button data-f="renovation" class="filter-btn px-5 py-2 rounded-full font-medium bg-white text-slate-700 hover:bg-brand-100 shadow transition">Renovation</button>
+      <button data-f="design" class="filter-btn px-5 py-2 rounded-full font-medium bg-white text-slate-700 hover:bg-brand-100 shadow transition">Interior Design</button>
+      <button data-f="custom" class="filter-btn px-5 py-2 rounded-full font-medium bg-white text-slate-700 hover:bg-brand-100 shadow transition">Custom &amp; Specialist</button>
+    </div>
+    <div id="serviceGrid" class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+  </div>
+</section>
+
+<!-- Why us -->
+<section id="why" class="py-24">
+  <div class="max-w-[110rem] mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+    <div class="reveal grid grid-cols-2 gap-4">
+      <div class="rounded-3xl bg-gradient-to-br from-brand-400 to-brand-600 p-8 text-white h-56 flex flex-col justify-end hover:scale-105 transition"><div class="text-5xl mb-2">🏗️</div><p class="font-semibold">In-house Workforce</p></div>
+      <div class="rounded-3xl bg-gradient-to-br from-sage-400 to-sage-600 p-8 text-white h-56 mt-10 flex flex-col justify-end hover:scale-105 transition"><div class="text-5xl mb-2">🖥️</div><p class="font-semibold">3D Design Preview</p></div>
+      <div class="rounded-3xl bg-gradient-to-br from-amber-300 to-orange-400 p-8 text-white h-56 -mt-6 flex flex-col justify-end hover:scale-105 transition"><div class="text-5xl mb-2">⏱️</div><p class="font-semibold">On-time Handover</p></div>
+      <div class="rounded-3xl bg-gradient-to-br from-rose-400 to-pink-500 p-8 text-white h-56 mt-4 flex flex-col justify-end hover:scale-105 transition"><div class="text-5xl mb-2">🛡️</div><p class="font-semibold">2-Year Warranty</p></div>
+    </div>
+    <div class="reveal">
+      <span class="text-brand-600 font-semibold tracking-wider uppercase text-sm">Why NestCraft</span>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-brand-900">Renovation without the stress and surprises</h2>
+      <p class="mt-4 text-slate-600">Most renovation horror stories come from unclear quotes and no one to answer to. We fix both.</p>
+      <ul class="mt-8 space-y-5">
+        <li class="flex gap-4 group"><span class="shrink-0 w-12 h-12 rounded-xl bg-brand-100 text-brand-600 grid place-items-center text-xl group-hover:bg-brand-600 group-hover:text-white transition">✓</span><div><h3 class="font-semibold text-slate-900">Itemised, fixed-price quotation</h3><p class="text-slate-600 text-sm">Every line item spelled out. No hidden charges or surprise variation orders.</p></div></li>
+        <li class="flex gap-4 group"><span class="shrink-0 w-12 h-12 rounded-xl bg-brand-100 text-brand-600 grid place-items-center text-xl group-hover:bg-brand-600 group-hover:text-white transition">✓</span><div><h3 class="font-semibold text-slate-900">One point of contact</h3><p class="text-slate-600 text-sm">Your project manager sends weekly progress photos and updates on WhatsApp.</p></div></li>
+        <li class="flex gap-4 group"><span class="shrink-0 w-12 h-12 rounded-xl bg-brand-100 text-brand-600 grid place-items-center text-xl group-hover:bg-brand-600 group-hover:text-white transition">✓</span><div><h3 class="font-semibold text-slate-900">Staged payments tied to progress</h3><p class="text-slate-600 text-sm">You pay as milestones are completed and inspected — never all upfront.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section id="process" class="py-24 bg-brand-50 blueprint">
+  <div class="max-w-[110rem] mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-brand-600 font-semibold tracking-wider uppercase text-sm">How it works</span>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-brand-900">Our simple 5-step process</h2>
+    </div>
+    <div id="processGrid" class="mt-14 grid sm:grid-cols-2 lg:grid-cols-5 gap-6"></div>
+  </div>
+</section>
+
+<!-- Portfolio / Gallery -->
+<section id="portfolio" class="py-24">
+  <div class="max-w-[110rem] mx-auto px-6 lg:px-12">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-brand-600 font-semibold tracking-wider uppercase text-sm">Our work</span>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-brand-900">Spaces we've transformed</h2>
+      <p class="mt-4 text-slate-600">Tap any photo to view it full screen.</p>
+    </div>
+    <div id="galleryGrid" class="mt-12 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6"></div>
+  </div>
+</section>
+
+<!-- Video tour (looping) -->
+<section id="tour" class="py-24 bg-slate-900 text-white">
+  <div class="max-w-[110rem] mx-auto px-6 lg:px-12">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-brand-300 font-semibold tracking-wider uppercase text-sm">Project walkthrough</span>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold">See a completed home</h2>
+      <p class="mt-4 text-slate-300">A short looping video of a recent project. Replace this sample with your own video using the "Edit media" button.</p>
+    </div>
+    <div class="media-slot relative mt-12 aspect-video w-full rounded-[2rem] overflow-hidden shadow-2xl bg-slate-800 grid place-items-center" data-key="tour-video" data-type="video" data-src="https://www.w3schools.com/html/mov_bbb.mp4">
+      <span class="text-slate-400">Upload a project video</span>
+      <div class="absolute bottom-4 right-4 z-20 flex gap-2">
+        <button id="tourMute" type="button" aria-label="Toggle sound" class="w-12 h-12 rounded-full bg-white/90 text-slate-900 shadow hover:bg-brand-500 hover:text-white hover:scale-110 transition">🔇</button>
+        <button id="tourFs" type="button" aria-label="Full screen" class="w-12 h-12 rounded-full bg-white/90 text-slate-900 shadow hover:bg-brand-500 hover:text-white hover:scale-110 transition">⛶</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section id="team" class="py-24 bg-slate-50">
+  <div class="max-w-[110rem] mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-brand-600 font-semibold tracking-wider uppercase text-sm">Meet the team</span>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-brand-900">The people behind your project</h2>
+    </div>
+    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-8" id="teamGrid"></div>
+  </div>
+</section>
+
+<!-- Booking -->
+<section id="booking" class="py-24 relative overflow-hidden bg-gradient-to-br from-brand-700 to-brand-900">
+  <div class="blob absolute top-0 right-0 w-80 h-80 bg-amber-400/30 rounded-full"></div>
+  <div class="relative max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+    <div class="text-white reveal">
+      <span class="text-brand-200 font-semibold tracking-wider uppercase text-sm">Free quotation</span>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold">Tell us about your project in 1 minute</h2>
+      <p class="mt-4 text-brand-100">Fill in the form and we'll open WhatsApp with your details pre-filled. Just press send — we'll arrange a free site visit and measurement.</p>
+      <div class="mt-8 space-y-4 text-brand-100">
+        <p class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-white/10 grid place-items-center">📐</span> Free site visit &amp; measurement</p>
+        <p class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-white/10 grid place-items-center">🧾</span> Itemised quotation within 3 working days</p>
+        <p class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-white/10 grid place-items-center">🔒</span> No obligation, your details stay private</p>
+      </div>
+    </div>
+    <form id="bookingForm" class="reveal bg-white rounded-3xl shadow-2xl p-8 space-y-5" novalidate>
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1" for="name">Full name</label>
+        <input id="name" required type="text" placeholder="e.g. Ahmad Faiz" class="w-full rounded-xl border border-slate-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-brand-400 hover:border-brand-300 transition" />
+        <p class="err hidden text-xs text-rose-500 mt-1">Please enter your name.</p>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1" for="phone">Phone number</label>
+        <input id="phone" required type="tel" placeholder="e.g. 012-345 6789" class="w-full rounded-xl border border-slate-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-brand-400 hover:border-brand-300 transition" />
+        <p class="err hidden text-xs text-rose-500 mt-1">Please enter a valid phone number.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1" for="property">Property type</label>
+          <select id="property" class="w-full rounded-xl border border-slate-200 px-4 py-3 bg-white focus:outline-none focus:ring-2 focus:ring-brand-400 hover:border-brand-300 transition">
+            <option>Condo / Apartment</option><option>Terrace House</option><option>Semi-D / Bungalow</option><option>Shop Lot / Office</option><option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1" for="service">Service needed</label>
+          <select id="service" class="w-full rounded-xl border border-slate-200 px-4 py-3 bg-white focus:outline-none focus:ring-2 focus:ring-brand-400 hover:border-brand-300 transition"></select>
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1" for="budget">Budget range</label>
+          <select id="budget" class="w-full rounded-xl border border-slate-200 px-4 py-3 bg-white focus:outline-none focus:ring-2 focus:ring-brand-400 hover:border-brand-300 transition">
+            <option>Below RM 30k</option><option>RM 30k – 60k</option><option>RM 60k – 100k</option><option>RM 100k – 200k</option><option>Above RM 200k</option><option>Not sure yet</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-1" for="date">Preferred site visit date</label>
+          <input id="date" required type="date" class="w-full rounded-xl border border-slate-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-400 hover:border-brand-300 transition" />
+          <p class="err hidden text-xs text-rose-500 mt-1">Please pick a date.</p>
+        </div>
+      </div>
+      <div>
+        <span class="block text-sm font-semibold text-slate-700 mb-2">Preferred time</span>
+        <div class="flex flex-wrap gap-2" id="timeSlots"></div>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1" for="msg">Project details (optional)</label>
+        <textarea id="msg" rows="3" placeholder="Property address / area, size in sq ft, what you'd like to change…" class="w-full rounded-xl border border-slate-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-400 hover:border-brand-300 transition"></textarea>
+      </div>
+      <button type="submit" class="w-full inline-flex justify-center items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] text-white font-bold py-4 rounded-xl shadow-lg shadow-green-500/30 hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0 transition">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1c-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5-.7-1.7-.9-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+        Send Request via WhatsApp
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials" class="py-24">
+  <div class="max-w-4xl mx-auto px-6 text-center">
+    <div class="reveal">
+      <span class="text-brand-600 font-semibold tracking-wider uppercase text-sm">Testimonials</span>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-brand-900">What our homeowners say</h2>
+    </div>
+    <div class="relative mt-12 reveal">
+      <div id="tSlides" class="relative min-h-[300px] sm:min-h-[260px]"></div>
+      <div class="mt-6 flex items-center justify-center gap-4">
+        <button id="tPrev" aria-label="Previous" class="w-12 h-12 rounded-full bg-white shadow hover:bg-brand-600 hover:text-white transition">←</button>
+        <div id="tDots" class="flex gap-2"></div>
+        <button id="tNext" aria-label="Next" class="w-12 h-12 rounded-full bg-white shadow hover:bg-brand-600 hover:text-white transition">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Budget estimator -->
+<section class="py-20 bg-gradient-to-r from-amber-50 to-brand-50">
+  <div class="max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+    <div class="reveal">
+      <h2 class="text-3xl font-extrabold text-brand-900">Quick Budget Estimator</h2>
+      <p class="mt-3 text-slate-600">Get a rough idea of your renovation budget. This is an indicative range only — request a site visit for an accurate quotation.</p>
+      <div class="mt-6 grid grid-cols-2 gap-4">
+        <div><label class="text-sm font-semibold" for="sqft">Built-up (sq ft)</label><input id="sqft" type="number" min="1" placeholder="1200" class="mt-1 w-full rounded-xl border border-slate-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-400" /></div>
+        <div><label class="text-sm font-semibold" for="scope">Scope</label>
+          <select id="scope" class="mt-1 w-full rounded-xl border border-slate-200 px-4 py-3 bg-white focus:outline-none focus:ring-2 focus:ring-brand-400">
+            <option value="refresh">Refresh (paint, floor, lighting)</option>
+            <option value="full" selected>Full renovation</option>
+            <option value="premium">Full reno + custom carpentry &amp; ID</option>
+          </select>
+        </div>
+      </div>
+      <button id="estBtn" class="mt-4 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-6 py-3 rounded-xl hover:-translate-y-0.5 transition shadow-lg">Estimate</button>
+    </div>
+    <div class="reveal bg-white rounded-3xl shadow-xl p-8 text-center">
+      <p class="text-slate-500 text-sm">Estimated budget</p>
+      <div id="estVal" class="text-4xl lg:text-5xl font-extrabold text-brand-600 my-3">RM --</div>
+      <div id="estCat" class="font-semibold text-slate-700">Enter your details</div>
+      <div class="mt-6 h-3 rounded-full bg-gradient-to-r from-sage-400 via-amber-400 to-brand-600 relative">
+        <span id="estPin" class="absolute -top-1.5 w-6 h-6 bg-white border-4 border-brand-700 rounded-full shadow transition-all duration-700" style="left:0%"></span>
+      </div>
+      <div class="flex justify-between text-xs text-slate-400 mt-2"><span>Refresh</span><span>Full</span><span>Premium</span></div>
+      <p class="mt-4 text-xs text-slate-400">Sample rates for illustration only. Actual costs vary by material, layout and site conditions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-24 bg-slate-50">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center reveal">
+      <span class="text-brand-600 font-semibold tracking-wider uppercase text-sm">FAQ</span>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-brand-900">Frequently asked questions</h2>
+    </div>
+    <div id="faqList" class="mt-12 space-y-4"></div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-24">
+  <div class="max-w-[110rem] mx-auto px-6 grid lg:grid-cols-2 gap-12">
+    <div class="reveal">
+      <span class="text-brand-600 font-semibold tracking-wider uppercase text-sm">Visit us</span>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-brand-900">Drop by our design showroom</h2>
+      <div class="mt-8 space-y-4">
+        <a href="https://maps.google.com/?q=Klang+Selangor" target="_blank" rel="noopener" class="flex gap-4 p-5 rounded-2xl bg-slate-50 hover:bg-brand-50 hover:shadow-lg hover:-translate-y-1 transition"><span class="text-2xl">📍</span><div><h3 class="font-semibold text-slate-900">Showroom</h3><p class="text-slate-600 text-sm">28, Jalan Reka, Taman Perindustrian, 41200 Klang, Selangor</p></div></a>
+        <a href="tel:+60312345678" class="flex gap-4 p-5 rounded-2xl bg-slate-50 hover:bg-brand-50 hover:shadow-lg hover:-translate-y-1 transition"><span class="text-2xl">📞</span><div><h3 class="font-semibold text-slate-900">Phone</h3><p class="text-slate-600 text-sm">03-1234 5678</p></div></a>
+        <a data-wa="Hi NestCraft, I have a question." href="#" target="_blank" rel="noopener" class="flex gap-4 p-5 rounded-2xl bg-slate-50 hover:bg-green-50 hover:shadow-lg hover:-translate-y-1 transition"><span class="text-2xl">💬</span><div><h3 class="font-semibold text-slate-900">WhatsApp</h3><p class="text-slate-600 text-sm">012-345 6789 (tap to chat)</p></div></a>
+        <div class="p-5 rounded-2xl bg-slate-50">
+          <h3 class="font-semibold text-slate-900 mb-3">🕘 Showroom Hours <span id="openStatus" class="ml-2 text-xs px-2 py-1 rounded-full"></span></h3>
+          <table class="w-full text-sm text-slate-600">
+            <tr><td class="py-1">Monday – Friday</td><td class="text-right">9:00am – 6:00pm</td></tr>
+            <tr><td class="py-1">Saturday</td><td class="text-right">9:00am – 1:00pm</td></tr>
+            <tr><td class="py-1">Sunday &amp; Public Holiday</td><td class="text-right">Closed (WhatsApp replies next day)</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="reveal rounded-3xl overflow-hidden shadow-2xl min-h-[420px]">
+      <iframe title="Showroom location map" class="w-full h-full min-h-[420px]" loading="lazy" src="https://www.google.com/maps?q=Klang,Selangor&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="px-6 pb-24">
+  <div class="max-w-6xl mx-auto rounded-[2.5rem] bg-gradient-to-r from-brand-600 to-amber-500 p-10 md:p-16 text-center text-white relative overflow-hidden reveal">
+    <div class="absolute -top-10 -right-10 w-48 h-48 rounded-full bg-white/10"></div>
+    <div class="absolute -bottom-10 -left-10 w-48 h-48 rounded-full bg-white/10"></div>
+    <h2 class="relative text-3xl md:text-4xl font-extrabold">Ready to start your dream home?</h2>
+    <p class="relative mt-4 text-white/90 max-w-xl mx-auto">Send us your floor plan or a few photos. We'll reply with ideas and next steps.</p>
+    <a data-wa="Hi NestCraft, I would like to discuss my renovation project." href="#" target="_blank" rel="noopener" class="relative inline-block mt-8 bg-white text-brand-700 font-bold px-10 py-4 rounded-full shadow-xl hover:scale-105 hover:shadow-2xl transition">Chat with us now 💬</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-slate-900 text-slate-300">
+  <div class="max-w-[110rem] mx-auto px-6 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <div>
+      <div class="flex items-center gap-2 text-white text-xl font-bold"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-amber-400 grid place-items-center">⌂</span> NestCraft</div>
+      <p class="mt-4 text-sm text-slate-400">Design-and-build renovation for homes and small businesses across Klang Valley.</p>
+      <div class="mt-5 flex gap-3">
+        <a href="#" aria-label="Facebook" class="w-10 h-10 rounded-full bg-slate-800 grid place-items-center hover:bg-brand-600 hover:-translate-y-1 transition">f</a>
+        <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-full bg-slate-800 grid place-items-center hover:bg-pink-600 hover:-translate-y-1 transition">ig</a>
+        <a href="#" aria-label="TikTok" class="w-10 h-10 rounded-full bg-slate-800 grid place-items-center hover:bg-slate-600 hover:-translate-y-1 transition">tt</a>
+      </div>
+    </div>
+    <div><h4 class="text-white font-semibold mb-4">Quick Links</h4><ul class="space-y-2 text-sm"><li><a class="hover:text-brand-300 transition" href="#services">Services</a></li><li><a class="hover:text-brand-300 transition" href="#portfolio">Portfolio</a></li><li><a class="hover:text-brand-300 transition" href="#booking">Free Quotation</a></li><li><a class="hover:text-brand-300 transition" href="#faq">FAQ</a></li></ul></div>
+    <div><h4 class="text-white font-semibold mb-4">Services</h4><ul class="space-y-2 text-sm"><li>Full Home Renovation</li><li>Interior Design</li><li>Custom Carpentry</li><li>Kitchen &amp; Bathroom</li></ul></div>
+    <div>
+      <h4 class="text-white font-semibold mb-4">Newsletter</h4>
+      <form id="newsForm" class="flex gap-2"><input type="email" required placeholder="Your email" class="flex-1 min-w-0 rounded-xl bg-slate-800 border border-slate-700 px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400" /><button class="bg-brand-600 hover:bg-brand-500 px-4 rounded-xl transition">→</button></form>
+      <p id="newsMsg" class="text-xs text-emerald-400 mt-2 hidden">Thanks for subscribing! 🎉</p>
+    </div>
+  </div>
+  <div class="border-t border-slate-800 py-5 text-center text-xs text-slate-500">© <span id="year"></span> NestCraft Renovation &amp; Interior. All rights reserved. This is a sample website template.</div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a id="waFloat" data-wa="Hi NestCraft, I would like to enquire." href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+   class="fixed bottom-6 right-6 z-50 group">
+  <span class="absolute inset-0 rounded-full bg-[#25D366] animate-pulseRing"></span>
+  <span class="relative flex items-center gap-2 bg-[#25D366] text-white rounded-full shadow-2xl pl-4 pr-4 h-14 hover:pr-6 hover:scale-105 transition-all">
+    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1c-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5-.7-1.7-.9-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+    <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-[140px] transition-all duration-300 font-semibold">Chat with us</span>
+  </span>
+</a>
+
+<!-- Back to top -->
+<button id="toTop" aria-label="Back to top" class="fixed bottom-6 left-6 z-50 w-12 h-12 rounded-full bg-brand-600 text-white shadow-xl opacity-0 pointer-events-none hover:bg-brand-700 hover:-translate-y-1 transition-all">↑</button>
+
+<!-- Edit media toggle -->
+<button id="editBtn" type="button" class="fixed bottom-24 left-6 z-50 inline-flex items-center gap-2 bg-slate-900 text-white font-semibold px-5 py-3 rounded-full shadow-2xl hover:bg-brand-600 hover:-translate-y-1 transition">🖼️ <span id="editLabel">Edit media</span></button>
+
+<!-- Lightbox -->
+<div id="lightbox" class="fixed inset-0 z-[150] bg-black/90 hidden items-center justify-center p-4 cursor-zoom-out">
+  <img id="lightboxImg" alt="" class="max-h-full max-w-full rounded-xl shadow-2xl" />
+  <button type="button" aria-label="Close" class="absolute top-6 right-8 text-white text-5xl leading-none hover:text-brand-300 transition">×</button>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 -translate-y-24 z-[120] bg-slate-900 text-white px-6 py-3 rounded-full shadow-2xl transition-transform duration-500 text-sm"></div>
+
+<script>
+/* ==============================
+   CONFIG — CHANGE THESE
+   WhatsApp number: country code + number, digits only, NO + or spaces
+   Malaysia example: 60123456789  (for 012-345 6789)
+   ============================== */
+const WA_NUMBER = "60123456789";
+const BIZ_NAME = "NestCraft";
+
+const waLink = (text) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa); });
+
+/* ---------- Data ---------- */
+const services = [
+  { icon:'🏠', title:'Full Home Renovation', cat:'renovation', desc:'Hacking, wiring, plumbing, tiling, ceiling and painting — complete turnkey works.' },
+  { icon:'🛋️', title:'Interior Design', cat:'design', desc:'Concept, space planning, 3D renders and material selection tailored to your lifestyle.' },
+  { icon:'🪚', title:'Custom Carpentry', cat:'custom', desc:'Built-in wardrobes, TV feature walls, shoe cabinets and study tables made to measure.' },
+  { icon:'🍳', title:'Kitchen Renovation', cat:'renovation', desc:'Wet & dry kitchen cabinets, quartz countertops, backsplash and appliance planning.' },
+  { icon:'🚿', title:'Bathroom Makeover', cat:'renovation', desc:'Waterproofing, new tiles, fittings and rain showers done right the first time.' },
+  { icon:'🎨', title:'Painting & Wall Finishes', cat:'renovation', desc:'Interior and exterior painting, skim coat, texture paint and feature walls.' },
+  { icon:'💡', title:'Lighting & Electrical', cat:'custom', desc:'Concealed wiring, cove lighting, smart switches and rewiring by licensed electricians.' },
+  { icon:'🏢', title:'Shop & Office Fit-out', cat:'design', desc:'Commercial interiors, partitions, signage and ceiling works delivered on schedule.' },
+  { icon:'🔧', title:'Repair & Maintenance', cat:'custom', desc:'Leaking roofs, water seepage, tile hollowness and minor defect rectification.' },
+];
+const steps = [
+  { n:'01', icon:'💬', t:'Consultation', d:'Share your needs, budget and floor plan via WhatsApp or showroom visit.' },
+  { n:'02', icon:'📐', t:'Site Visit', d:'We measure your space and check existing conditions — free of charge.' },
+  { n:'03', icon:'🖥️', t:'Design & Quote', d:'Receive 3D layout and an itemised quotation. Revise until you are happy.' },
+  { n:'04', icon:'🏗️', t:'Construction', d:'Our team builds with weekly photo updates and milestone inspections.' },
+  { n:'05', icon:'🔑', t:'Handover', d:'Final walkthrough, defect rectification and 2-year workmanship warranty.' },
+];
+const team = [
+  { name:'Aiman Hakim', role:'Principal Designer', color:'from-brand-400 to-brand-600', init:'AH' },
+  { name:'Michelle Wong', role:'Project Manager', color:'from-sage-400 to-sage-600', init:'MW' },
+  { name:'Rajesh Kumar', role:'Site Supervisor', color:'from-amber-400 to-orange-500', init:'RK' },
+  { name:'Siti Nurhaliza', role:'3D Visualiser', color:'from-rose-400 to-pink-600', init:'SN' },
+];
+const testimonials = [
+  { name:'Farah & Hafiz', text:'They finished our 3-bedroom condo two days early. Weekly WhatsApp updates meant we never had to chase anyone.', stars:5 },
+  { name:'Jason Lee', text:'The quotation was itemised and the final bill matched it. The custom wardrobes are beautifully built. Highly recommended!', stars:5 },
+  { name:'Mrs. Ramasamy', text:'Our old terrace house feels brand new. The design team really listened and suggested layouts we would never have thought of.', stars:5 },
+];
+const faqs = [
+  { q:'Is the site visit and quotation really free?', a:'Yes. We visit, measure and prepare an itemised quotation at no cost and with no obligation.' },
+  { q:'How long does a renovation take?', a:'A typical condo takes 6–10 weeks, and a landed house 10–16 weeks depending on scope. We give a clear timeline before you sign.' },
+  { q:'How does payment work?', a:'Payments are staged against milestones such as deposit, completion of hacking and wet works, carpentry and handover. You never pay everything upfront.' },
+  { q:'Do you handle permits and management approval?', a:'Yes. We help prepare and submit renovation applications to your management office or local council where required.' },
+  { q:'Do you offer a warranty?', a:'All workmanship is covered by a 2-year warranty. Material warranties follow the respective manufacturers.' },
+  { q:'Can I just engage you for design only?', a:'Absolutely. Design-only packages include concept, 3D renders and working drawings you can use with any contractor.' },
+];
+const times = ['10:00 AM','11:30 AM','2:00 PM','3:30 PM','5:00 PM'];
+
+/* ---------- Services render + filter ---------- */
+const grid = document.getElementById('serviceGrid');
+function renderServices(filter='all'){
+  grid.innerHTML = '';
+  services.filter(s => filter==='all' || s.cat===filter).forEach((s,i)=>{
+    const el = document.createElement('div');
+    el.className = 'group bg-white rounded-3xl p-8 shadow-sm hover:shadow-2xl hover:-translate-y-2 border border-transparent hover:border-brand-200 transition-all duration-300 cursor-pointer opacity-0';
+    el.innerHTML = `
+      <div class="w-16 h-16 rounded-2xl bg-brand-50 grid place-items-center text-3xl group-hover:bg-gradient-to-br group-hover:from-brand-500 group-hover:to-amber-400 group-hover:scale-110 group-hover:rotate-6 transition-all">${s.icon}</div>
+      <h3 class="mt-6 text-xl font-bold text-slate-900">${s.title}</h3>
+      <p class="mt-2 text-slate-600 text-sm leading-relaxed">${s.desc}</p>
+      <span class="mt-5 inline-flex items-center gap-1 text-brand-600 font-semibold text-sm group-hover:gap-3 transition-all">Get a quote →</span>`;
+    el.addEventListener('click',()=>{
+      document.getElementById('service').value = s.title;
+      document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+      toast(`Selected: ${s.title}`);
+    });
+    grid.appendChild(el);
+    setTimeout(()=>{ el.style.transition='opacity .5s, transform .3s, box-shadow .3s'; el.classList.remove('opacity-0'); }, 60*i);
+  });
+}
+renderServices();
+document.querySelectorAll('.filter-btn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filter-btn').forEach(x=>{x.classList.remove('bg-brand-600','text-white');x.classList.add('bg-white','text-slate-700');});
+  b.classList.add('bg-brand-600','text-white'); b.classList.remove('bg-white','text-slate-700');
+  renderServices(b.dataset.f);
+}));
+
+/* ---------- Process ---------- */
+document.getElementById('processGrid').innerHTML = steps.map(s=>`
+  <div class="reveal relative bg-white rounded-3xl p-7 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+    <span class="absolute -top-4 left-6 bg-brand-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">STEP ${s.n}</span>
+    <div class="text-4xl mt-2">${s.icon}</div>
+    <h3 class="mt-4 font-bold text-lg text-slate-900">${s.t}</h3>
+    <p class="mt-2 text-sm text-slate-600 leading-relaxed">${s.d}</p>
+  </div>`).join('');
+
+/* ---------- Team ---------- */
+document.getElementById('teamGrid').innerHTML = team.map(d=>`
+  <div class="reveal group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
+    <div class="media-slot h-72 bg-gradient-to-br ${d.color} grid place-items-center relative overflow-hidden" data-key="team-${d.init}" data-type="image">
+      <span class="text-6xl font-extrabold text-white/90 group-hover:scale-125 transition-transform duration-500">${d.init}</span>
+      <div class="absolute z-20 inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-black/30 backdrop-blur py-3 flex justify-center">
+        <a data-wa="x" href="${waLink('Hi '+BIZ_NAME+', I would like to speak with '+d.name+' about my project.')}" target="_blank" rel="noopener" class="text-white text-sm font-semibold hover:underline">Chat with ${d.name.split(' ')[0]}</a>
+      </div>
+    </div>
+    <div class="p-6 text-center"><h3 class="font-bold text-lg text-slate-900">${d.name}</h3><p class="text-brand-600 text-sm font-medium">${d.role}</p></div>
+  </div>`).join('');
+/* keep the team links on their own message (not the generic data-wa one) */
+document.querySelectorAll('#teamGrid a[data-wa]').forEach((a,i)=>{
+  a.removeAttribute('data-wa');
+  a.href = waLink(`Hi ${BIZ_NAME}, I would like to speak with ${team[i].name} about my project.`);
+});
+
+/* ---------- Booking form ---------- */
+document.getElementById('service').innerHTML = services.map(s=>`<option>${s.title}</option>`).join('');
+const dateInput = document.getElementById('date');
+dateInput.min = new Date().toISOString().split('T')[0];
+let selectedTime = times[0];
+const slotWrap = document.getElementById('timeSlots');
+const slotOn = 'slot px-4 py-2 rounded-full text-sm font-medium border transition bg-brand-600 text-white border-brand-600';
+const slotOff = 'slot px-4 py-2 rounded-full text-sm font-medium border transition bg-white text-slate-700 border-slate-200 hover:border-brand-400 hover:bg-brand-50';
+slotWrap.innerHTML = times.map((t,i)=>`<button type="button" data-t="${t}" class="${i===0?slotOn:slotOff}">${t}</button>`).join('');
+slotWrap.addEventListener('click',e=>{
+  const b = e.target.closest('.slot'); if(!b) return;
+  selectedTime = b.dataset.t;
+  slotWrap.querySelectorAll('.slot').forEach(x=>{ x.className = slotOff; });
+  b.className = slotOn;
+});
+document.getElementById('bookingForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name = document.getElementById('name'), phone = document.getElementById('phone'), date = document.getElementById('date');
+  const errs = document.querySelectorAll('#bookingForm .err');
+  let ok = true;
+  const phoneOk = /^[+\d][\d\s-]{7,}$/.test(phone.value.trim());
+  [[name, !!name.value.trim()],[phone, phoneOk],[date, !!date.value]].forEach(([el,valid],i)=>{
+    errs[i].classList.toggle('hidden', valid);
+    el.classList.toggle('border-rose-400', !valid);
+    if(!valid) ok = false;
+  });
+  if(!ok){ toast('Please complete the required fields'); return; }
+  const msg = `Hi ${BIZ_NAME}, I would like to request a free site visit & quotation.\n\n` +
+    `*Name:* ${name.value.trim()}\n*Phone:* ${phone.value.trim()}\n*Property:* ${document.getElementById('property').value}\n` +
+    `*Service:* ${document.getElementById('service').value}\n*Budget:* ${document.getElementById('budget').value}\n` +
+    `*Visit date:* ${date.value}\n*Time:* ${selectedTime}\n*Details:* ${document.getElementById('msg').value.trim() || '-'}`;
+  toast('Opening WhatsApp…');
+  window.open(waLink(msg), '_blank', 'noopener');
+});
+
+/* ---------- Testimonials slider ---------- */
+const tWrap = document.getElementById('tSlides'), tDots = document.getElementById('tDots');
+tWrap.innerHTML = testimonials.map((t,i)=>`
+  <div class="t-slide absolute inset-0 transition-all duration-700 ${i===0?'opacity-100':'opacity-0 pointer-events-none translate-x-6'}">
+    <div class="bg-white rounded-3xl shadow-xl p-10">
+      <div class="text-5xl text-brand-300 leading-none">“</div>
+      <p class="text-lg md:text-xl text-slate-700 italic">${t.text}</p>
+      <div class="mt-5 text-amber-400 text-xl">${'★'.repeat(t.stars)}</div>
+      <p class="mt-1 font-bold text-slate-900">${t.name}</p>
+    </div>
+  </div>`).join('');
+tDots.innerHTML = testimonials.map((_,i)=>`<button aria-label="Slide ${i+1}" class="t-dot h-3 rounded-full transition-all ${i===0?'w-8 bg-brand-600':'w-3 bg-slate-300 hover:bg-brand-300'}"></button>`).join('');
+let tIdx = 0, tTimer;
+function showT(i){
+  tIdx = (i + testimonials.length) % testimonials.length;
+  document.querySelectorAll('.t-slide').forEach((s,k)=>{
+    s.className = `t-slide absolute inset-0 transition-all duration-700 ${k===tIdx?'opacity-100':'opacity-0 pointer-events-none translate-x-6'}`;
+  });
+  document.querySelectorAll('.t-dot').forEach((d,k)=>{
+    d.className = `t-dot h-3 rounded-full transition-all ${k===tIdx?'w-8 bg-brand-600':'w-3 bg-slate-300 hover:bg-brand-300'}`;
+  });
+}
+const autoT = ()=>{ clearInterval(tTimer); tTimer = setInterval(()=>showT(tIdx+1), 5000); };
+document.getElementById('tPrev').onclick = ()=>{ showT(tIdx-1); autoT(); };
+document.getElementById('tNext').onclick = ()=>{ showT(tIdx+1); autoT(); };
+document.querySelectorAll('.t-dot').forEach((d,i)=>d.onclick=()=>{ showT(i); autoT(); });
+autoT();
+
+/* ---------- FAQ accordion ---------- */
+document.getElementById('faqList').innerHTML = faqs.map(f=>`
+  <div class="faq reveal bg-white rounded-2xl shadow-sm hover:shadow-md transition">
+    <button class="faq-btn w-full flex justify-between items-center gap-4 text-left px-6 py-5 font-semibold text-slate-900">
+      <span>${f.q}</span><span class="faq-icon shrink-0 w-8 h-8 rounded-full bg-brand-50 text-brand-600 grid place-items-center text-xl transition-transform duration-300">+</span>
+    </button>
+    <div class="faq-content px-6"><p class="pb-5 text-slate-600 text-sm leading-relaxed">${f.a}</p></div>
+  </div>`).join('');
+document.querySelectorAll('.faq-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  const item = btn.parentElement, content = item.querySelector('.faq-content'), icon = item.querySelector('.faq-icon');
+  const open = content.style.maxHeight && content.style.maxHeight !== '0px';
+  document.querySelectorAll('.faq').forEach(o=>{ o.querySelector('.faq-content').style.maxHeight='0px'; o.querySelector('.faq-icon').style.transform='rotate(0)'; });
+  if(!open){ content.style.maxHeight = content.scrollHeight+'px'; icon.style.transform='rotate(45deg)'; }
+}));
+
+/* ---------- Budget estimator (indicative RM per sq ft) ---------- */
+const RATES = {
+  refresh: { lo:35,  hi:65,  label:'Light refresh', pin:8 },
+  full:    { lo:90,  hi:150, label:'Full renovation', pin:50 },
+  premium: { lo:150, hi:250, label:'Full renovation + custom carpentry & ID', pin:92 },
+};
+const fmt = n => 'RM ' + (Math.round(n/1000)*1000).toLocaleString('en-MY');
+document.getElementById('estBtn').addEventListener('click',()=>{
+  const sqft = parseFloat(document.getElementById('sqft').value);
+  const r = RATES[document.getElementById('scope').value];
+  if(!sqft || sqft<=0){ toast('Enter your built-up size'); return; }
+  document.getElementById('estVal').textContent = `${fmt(sqft*r.lo)} – ${fmt(sqft*r.hi).replace('RM ','')}`;
+  document.getElementById('estCat').textContent = r.label;
+  document.getElementById('estPin').style.left = `calc(${r.pin}% - 12px)`;
+});
+
+/* ---------- Counters ---------- */
+const cObs = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(!en.isIntersecting) return;
+    const el = en.target, target = +el.dataset.target; let cur = 0;
+    const step = Math.max(1, Math.ceil(target/80));
+    const iv = setInterval(()=>{ cur += step; if(cur>=target){ cur=target; clearInterval(iv);} el.textContent = cur.toLocaleString(); }, 20);
+    cObs.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('.counter').forEach(c=>cObs.observe(c));
+
+/* ---------- Reveal on scroll ---------- */
+const rObs = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); rObs.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+
+/* ---------- Mobile menu ---------- */
+const mm = document.getElementById('mobileMenu');
+document.getElementById('menuBtn').onclick = ()=> mm.classList.toggle('hidden');
+document.querySelectorAll('.mnav').forEach(a=>a.onclick=()=>mm.classList.add('hidden'));
+
+/* ---------- Scroll effects ---------- */
+const prog = document.getElementById('progress'), toTop = document.getElementById('toTop'), nav = document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  const show = h.scrollTop > 500;
+  toTop.classList.toggle('opacity-0',!show); toTop.classList.toggle('pointer-events-none',!show);
+  nav.classList.toggle('shadow-lg', h.scrollTop>20);
+});
+toTop.onclick = ()=> window.scrollTo({top:0,behavior:'smooth'});
+
+/* ---------- Active nav link ---------- */
+const secs = [...document.querySelectorAll('section[id]')], links = [...document.querySelectorAll('.nav-link')];
+window.addEventListener('scroll',()=>{
+  let cur = 'home';
+  secs.forEach(s=>{ if(window.scrollY >= s.offsetTop-140) cur = s.id; });
+  links.forEach(l=>l.classList.toggle('text-brand-600', l.getAttribute('href')==='#'+cur));
+});
+
+/* ---------- Open/closed badge (Malaysia time) ---------- */
+(function(){
+  const now = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kuala_Lumpur'}));
+  const d = now.getDay(), hr = now.getHours()+now.getMinutes()/60;
+  const open = (d>=1&&d<=5&&hr>=9&&hr<18)||(d===6&&hr>=9&&hr<13);
+  const b = document.getElementById('openStatus');
+  b.textContent = open?'Open now':'Closed now';
+  b.className = 'ml-2 text-xs px-2 py-1 rounded-full '+(open?'bg-emerald-100 text-emerald-700':'bg-rose-100 text-rose-700');
+})();
+
+/* ---------- Newsletter ---------- */
+document.getElementById('newsForm').addEventListener('submit',e=>{ e.preventDefault(); document.getElementById('newsMsg').classList.remove('hidden'); e.target.reset(); });
+
+/* ---------- Toast ---------- */
+let toastT;
+function toast(msg){
+  const t = document.getElementById('toast'); t.textContent = msg;
+  t.style.transform = 'translate(-50%, 0)'; clearTimeout(toastT);
+  toastT = setTimeout(()=> t.style.transform = 'translate(-50%, -6rem)', 2500);
+}
+
+/* ==============================
+   PORTFOLIO + MEDIA UPLOADS
+   Uploaded files are saved in this browser (IndexedDB), so they stay after refresh.
+   ============================== */
+const galleryItems = [
+  { e:'🛋️', t:'Living Room',       c:'from-brand-400 to-brand-600' },
+  { e:'🍳', t:'Modern Kitchen',    c:'from-sage-400 to-sage-600' },
+  { e:'🛏️', t:'Master Bedroom',    c:'from-sky-400 to-indigo-500' },
+  { e:'🚿', t:'Spa Bathroom',      c:'from-teal-400 to-cyan-600' },
+  { e:'💼', t:'Home Office',       c:'from-amber-300 to-orange-400' },
+  { e:'🪚', t:'Custom Wardrobe',   c:'from-rose-400 to-pink-500' },
+  { e:'🏡', t:'Landed Facade',     c:'from-violet-400 to-purple-600' },
+  { e:'🏢', t:'Cafe Fit-out',      c:'from-lime-400 to-emerald-600' },
+];
+document.getElementById('galleryGrid').innerHTML = galleryItems.map((g,i)=>`
+  <div class="media-slot gallery-item group relative aspect-square rounded-3xl overflow-hidden bg-gradient-to-br ${g.c} grid place-items-center cursor-zoom-in hover:scale-[1.03] hover:shadow-2xl transition duration-300" data-key="gallery-${i}" data-type="image">
+    <div class="text-center text-white"><div class="text-5xl">${g.e}</div><p class="mt-2 font-semibold">${g.t}</p></div>
+    <span class="absolute z-20 bottom-0 inset-x-0 bg-black/50 text-white text-sm py-2 text-center translate-y-full group-hover:translate-y-0 transition">${g.t}</span>
+  </div>`).join('');
+
+/* --- IndexedDB helper --- */
+const MediaDB = (()=>{
+  let p;
+  const open = ()=> p || (p = new Promise((res,rej)=>{
+    const r = indexedDB.open('reno-media',1);
+    r.onupgradeneeded = ()=> r.result.createObjectStore('m');
+    r.onsuccess = ()=> res(r.result); r.onerror = ()=> rej(r.error);
+  }));
+  const tx = (mode, fn)=> open().then(db=> new Promise((res,rej)=>{
+    const t = db.transaction('m', mode); const rq = fn(t.objectStore('m'));
+    t.oncomplete = ()=> res(rq.result); t.onerror = ()=> rej(t.error);
+  }));
+  return { get:k=>tx('readonly',s=>s.get(k)), set:(k,v)=>tx('readwrite',s=>s.put(v,k)), del:k=>tx('readwrite',s=>s.delete(k)) };
+})();
+
+function setMedia(slot, src, type){
+  slot.querySelector(':scope > .media-el')?.remove();
+  const el = document.createElement(type==='video' ? 'video' : 'img');
+  el.className = 'media-el absolute inset-0 w-full h-full object-cover z-10 pointer-events-none ' + (slot.dataset.opacity || '');
+  el.src = src;
+  if(type==='video'){
+    el.loop = true; el.muted = true; el.autoplay = true; el.playsInline = true;
+    el.setAttribute('loop',''); el.setAttribute('muted',''); el.setAttribute('playsinline','');
+    el.play && el.play().catch(()=>{});
+  } else { el.alt = slot.dataset.key; }
+  slot.prepend(el);
+}
+function clearMedia(slot){
+  slot.querySelector(':scope > .media-el')?.remove();
+  if(slot.dataset.src) setMedia(slot, slot.dataset.src, slot.dataset.type);
+}
+
+function initSlot(slot){
+  const key = slot.dataset.key, type = slot.dataset.type || 'image';
+  const ui = document.createElement('div');
+  ui.className = 'slot-ui absolute top-3 right-3 z-30 gap-2 items-center';
+  ui.innerHTML = `
+    <label class="cursor-pointer bg-white/95 text-slate-800 text-xs font-semibold px-3 py-2 rounded-full shadow hover:bg-brand-600 hover:text-white transition">⬆ ${type==='video'?'Upload video':'Upload photo'}
+      <input type="file" accept="${type==='video'?'video/*':'image/*'}" class="hidden" /></label>
+    <button type="button" aria-label="Remove" class="bg-white/95 text-rose-600 text-xs font-semibold px-3 py-2 rounded-full shadow hover:bg-rose-600 hover:text-white transition">✕</button>`;
+  slot.appendChild(ui);
+
+  ui.querySelector('input').addEventListener('change', async e=>{
+    const f = e.target.files[0]; if(!f) return;
+    setMedia(slot, URL.createObjectURL(f), type);
+    try { await MediaDB.set(key, f); toast('Saved ✔'); } catch(err){ toast('Applied (could not save for next visit)'); }
+    e.target.value = '';
+  });
+  ui.querySelector('button').addEventListener('click', async ()=>{
+    clearMedia(slot);
+    try { await MediaDB.del(key); } catch(err){}
+    toast('Removed');
+  });
+
+  if(slot.dataset.src) setMedia(slot, slot.dataset.src, type);
+  MediaDB.get(key).then(blob=>{ if(blob) setMedia(slot, URL.createObjectURL(blob), type); }).catch(()=>{});
+}
+document.querySelectorAll('.media-slot').forEach(initSlot);
+
+/* Edit mode toggle */
+const editBtn = document.getElementById('editBtn'), editLabel = document.getElementById('editLabel');
+editBtn.addEventListener('click', ()=>{
+  const on = document.body.classList.toggle('edit');
+  editLabel.textContent = on ? 'Done editing' : 'Edit media';
+  toast(on ? 'Edit mode: use the Upload buttons on the dashed areas' : 'Edit mode off');
+});
+
+/* Lightbox for gallery */
+const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lightboxImg');
+document.getElementById('galleryGrid').addEventListener('click', e=>{
+  if(document.body.classList.contains('edit')) return;
+  const img = e.target.closest('.gallery-item')?.querySelector(':scope > img.media-el');
+  if(!img) { toast('Click "Edit media" to upload a photo'); return; }
+  lbImg.src = img.src; lb.classList.remove('hidden'); lb.classList.add('flex');
+});
+lb.addEventListener('click', ()=>{ lb.classList.add('hidden'); lb.classList.remove('flex'); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') lb.click(); });
+
+/* Tour video controls */
+const tourVideo = ()=> document.querySelector('[data-key="tour-video"] > video.media-el');
+document.getElementById('tourMute').addEventListener('click', e=>{
+  const v = tourVideo(); if(!v) return;
+  v.muted = !v.muted; e.currentTarget.textContent = v.muted ? '🔇' : '🔊';
+});
+document.getElementById('tourFs').addEventListener('click', ()=>{
+  const v = tourVideo(); if(!v) return;
+  (v.requestFullscreen || v.webkitRequestFullscreen || (()=>{})).call(v);
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

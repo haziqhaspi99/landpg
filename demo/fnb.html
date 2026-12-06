@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sizzle &amp; Co. | F&amp;B Promo — Family Meal Deals &amp; Catering</title>
+<meta name="description" content="Sizzle & Co. — Malaysian F&B promo page. Family meal deals, catering packages, and pre-filled WhatsApp ordering. Limited-time offers for dine-in, takeaway & events." />
+
+<!-- Tailwind CSS v4 Browser CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<style type="text/tailwindcss">
+  @theme {
+    /* Warm flame brand */
+    --color-flame-50:  #fff7ed;
+    --color-flame-100: #ffedd5;
+    --color-flame-200: #fed7aa;
+    --color-flame-300: #fdba74;
+    --color-flame-400: #fb923c;
+    --color-flame-500: #f97316;
+    --color-flame-600: #ea580c;
+    --color-flame-700: #c2410c;
+    --color-flame-800: #9a3412;
+    --color-flame-900: #7c2d12;
+
+    /* Herby green accent */
+    --color-herb-400: #a3e635;
+    --color-herb-500: #84cc16;
+    --color-herb-600: #65a30d;
+
+    /* Warm dark base */
+    --color-cocoa-50:  #faf6f2;
+    --color-cocoa-100: #f3ebe2;
+    --color-cocoa-200: #e6d5c5;
+    --color-cocoa-300: #d4b8a0;
+    --color-cocoa-400: #bd9474;
+    --color-cocoa-500: #a87757;
+    --color-cocoa-600: #8f5f45;
+    --color-cocoa-700: #744b38;
+    --color-cocoa-800: #4a2e22;
+    --color-cocoa-900: #2b1b14;
+    --color-cocoa-950: #1a100b;
+
+    --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Fraunces", ui-serif, Georgia, serif;
+
+    --animate-float: float 5s ease-in-out infinite;
+    --animate-pulse-ring: pulseRing 1.8s ease-out infinite;
+    --animate-marquee: marquee 22s linear infinite;
+    --animate-glow: glow 2.4s ease-in-out infinite;
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-14px); }
+    }
+    @keyframes pulseRing {
+      0%   { transform: scale(1);   opacity: .6; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(249,115,22,.35); }
+      50%      { box-shadow: 0 0 48px rgba(249,115,22,.7); }
+    }
+  }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+<style>
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .faq-content { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+  html { font-size: clamp(17px, 0.35vw + 15.5px, 22px); }
+  .slot-ui { display: none; }
+  body.edit .slot-ui { display: flex; }
+  body.edit .media-slot { outline: 3px dashed #f97316; outline-offset: -3px; }
+  .glass { background: rgba(26,16,11,.78); backdrop-filter: blur(12px); }
+  .blob { filter: blur(64px); }
+  ::selection { background:#f97316; color:#fff; }
+  .grid-lines { background-image: linear-gradient(rgba(249,115,22,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(249,115,22,.06) 1px, transparent 1px); background-size: 40px 40px; }
+  .neon-text { text-shadow: 0 0 18px rgba(249,115,22,.6), 0 0 40px rgba(249,115,22,.3); }
+  .pkg-pop { transform: scale(1.03); }
+  .ticker-strip { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .menu-card:hover .menu-img { transform: scale(1.06); }
+  .menu-img { transition: transform .5s ease; }
+  .display-font { font-family: var(--font-display); letter-spacing: -0.01em; }
+  .readable { line-height: 1.65; }
+</style>
+</head>
+<body class="font-sans text-cocoa-200 bg-cocoa-950 antialiased overflow-x-hidden">
+
+<!-- Scroll progress -->
+<div id="progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-flame-500 to-herb-500 z-[100] w-0"></div>
+
+<!-- ===== URGENCY BANNER ===== -->
+<div class="bg-flame-500 text-white text-center font-bold text-sm md:text-base tracking-wide py-2 px-4 relative z-40">
+  <span class="inline-flex items-center gap-2">
+    🔥 <span class="hidden sm:inline">WEEKEND PROMO —</span>
+    <span id="countdown" class="tabular-nums">47:59:59</span> TO CLAIM 25% OFF FAMILY SETS
+  </span>
+</div>
+
+<!-- Top info bar -->
+<div class="hidden md:block bg-cocoa-900 text-cocoa-300 text-sm border-b border-cocoa-800">
+  <div class="max-w-[110rem] mx-auto px-6 py-2 flex justify-between">
+    <div class="flex gap-6">
+      <span>📍 No. 12, Jalan Rasa, Taman Kuliner, 47500 Subang Jaya</span>
+      <span>🕘 Daily: 11:00am – 10:00pm</span>
+    </div>
+    <div class="flex gap-6">
+      <a href="tel:+60312345678" class="hover:text-flame-300 transition">📞 03-1234 5678</a>
+      <a href="mailto:hello@sizzleco.my" class="hover:text-flame-300 transition">✉️ hello@sizzleco.my</a>
+    </div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<header id="navbar" class="sticky top-0 z-50 transition-all duration-300 bg-cocoa-950/80 backdrop-blur-md border-b border-cocoa-800">
+  <nav class="max-w-[110rem] mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#home" class="flex items-center gap-2 group">
+      <span class="w-10 h-10 rounded-xl bg-flame-500 text-white grid place-items-center text-xl shadow-lg shadow-flame-500/30 group-hover:rotate-12 transition">🍲</span>
+      <span class="text-xl font-extrabold text-white">Sizzle<span class="text-flame-400">&amp; Co.</span></span>
+    </a>
+    <ul class="hidden xl:flex items-center gap-7 font-semibold text-cocoa-200">
+      <li><a href="#home" class="nav-link hover:text-flame-400 transition">Home</a></li>
+      <li><a href="#menu" class="nav-link hover:text-flame-400 transition">Menu</a></li>
+      <li><a href="#packages" class="nav-link hover:text-flame-400 transition">Deals</a></li>
+      <li><a href="#why" class="nav-link hover:text-flame-400 transition">Why Us</a></li>
+      <li><a href="#process" class="nav-link hover:text-flame-400 transition">How to Order</a></li>
+      <li><a href="#gallery" class="nav-link hover:text-flame-400 transition">Gallery</a></li>
+      <li><a href="#testimonials" class="nav-link hover:text-flame-400 transition">Reviews</a></li>
+      <li><a href="#faq" class="nav-link hover:text-flame-400 transition">FAQ</a></li>
+      <li><a href="#booking" class="nav-link hover:text-flame-400 transition">Order</a></li>
+    </ul>
+    <div class="flex items-center gap-3">
+      <a data-wa="Hi Sizzle & Co., I'd like to order the 25% OFF family set. Please share the menu & delivery options." href="#" target="_blank" rel="noopener"
+         class="hidden sm:inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] text-white font-bold px-5 py-2.5 rounded-full shadow-lg shadow-green-500/30 hover:-translate-y-0.5 hover:shadow-xl transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1c-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5-.7-1.7-.9-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+        Order Now
+      </a>
+      <button id="menuBtn" aria-label="Menu" class="xl:hidden w-11 h-11 grid place-items-center rounded-xl bg-cocoa-800 text-flame-400 hover:bg-cocoa-700 transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mobileMenu" class="xl:hidden hidden border-t border-cocoa-800 bg-cocoa-950">
+    <div class="px-6 py-4 flex flex-col gap-1 font-semibold text-cocoa-200">
+      <a href="#home" class="mnav py-3 hover:text-flame-400">Home</a>
+      <a href="#menu" class="mnav py-3 hover:text-flame-400">Menu</a>
+      <a href="#packages" class="mnav py-3 hover:text-flame-400">Deals</a>
+      <a href="#why" class="mnav py-3 hover:text-flame-400">Why Us</a>
+      <a href="#process" class="mnav py-3 hover:text-flame-400">How to Order</a>
+      <a href="#gallery" class="mnav py-3 hover:text-flame-400">Gallery</a>
+      <a href="#testimonials" class="mnav py-3 hover:text-flame-400">Reviews</a>
+      <a href="#faq" class="mnav py-3 hover:text-flame-400">FAQ</a>
+      <a href="#booking" class="mnav py-3 hover:text-flame-400">Order</a>
+      <a data-wa="Hi Sizzle & Co., I'd like to order the 25% OFF family set. Please share the menu & delivery options." href="#" target="_blank" rel="noopener" class="mt-2 text-center bg-[#25D366] text-white font-bold py-3 rounded-full">Order Now</a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section id="home" class="relative overflow-hidden min-h-screen flex items-center bg-gradient-to-br from-cocoa-950 via-cocoa-900 to-cocoa-950">
+  <div class="absolute inset-0 grid-lines"></div>
+  <div class="media-slot absolute inset-0 z-0" data-key="hero-bg-video" data-type="video" data-opacity="opacity-20"></div>
+  <div class="blob absolute -top-20 -left-20 w-96 h-96 bg-flame-500/20 rounded-full"></div>
+  <div class="blob absolute bottom-0 right-0 w-96 h-96 bg-herb-500/20 rounded-full"></div>
+  <div class="relative w-full max-w-[110rem] mx-auto px-6 lg:px-12 py-16 lg:py-24 grid lg:grid-cols-2 gap-12 items-center">
+    <div class="reveal">
+      <span class="inline-flex items-center gap-2 bg-cocoa-900 border border-flame-500/40 shadow-lg shadow-flame-500/10 px-4 py-2 rounded-full text-sm font-semibold text-flame-300">
+        <span class="relative flex h-2.5 w-2.5"><span class="absolute inline-flex h-full w-full rounded-full bg-flame-400 animate-pulse-ring"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-flame-400"></span></span>
+        🔥 Weekend Promo · 25% OFF family sets
+      </span>
+      <h1 class="display-font mt-6 text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.05]">
+        Big flavours. <span class="text-flame-400 neon-text">Honest prices.</span> Zero fuss.
+      </h1>
+      <p class="mt-6 text-lg text-cocoa-200 max-w-xl readable">Slow-cooked Malaysian classics, smoky grills and fresh sides — packed hot and delivered across Subang Jaya &amp; PJ. Order via WhatsApp in under 2 minutes.</p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="#booking" class="group inline-flex items-center gap-2 bg-flame-500 text-white font-extrabold px-8 py-4 rounded-full shadow-xl shadow-flame-500/30 hover:shadow-2xl hover:-translate-y-1 transition animate-glow">
+          Order on WhatsApp <span class="group-hover:translate-x-1 transition">→</span>
+        </a>
+        <a href="#menu" class="inline-flex items-center gap-2 bg-cocoa-900 border border-cocoa-700 text-white font-semibold px-8 py-4 rounded-full shadow-lg hover:bg-cocoa-800 hover:-translate-y-1 transition">
+          🍽️ Browse Menu
+        </a>
+      </div>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-cocoa-300">
+        <span class="flex items-center gap-2"><span class="text-herb-400">✓</span> Halal-certified</span>
+        <span class="flex items-center gap-2"><span class="text-herb-400">✓</span> Free delivery over RM 80</span>
+        <span class="flex items-center gap-2"><span class="text-herb-400">✓</span> Ready in 25–40 min</span>
+      </div>
+      <div class="mt-8 flex items-center gap-4">
+        <div class="flex -space-x-3">
+          <span class="w-11 h-11 rounded-full bg-flame-500 border-2 border-cocoa-950 grid place-items-center text-white font-bold">A</span>
+          <span class="w-11 h-11 rounded-full bg-herb-500 border-2 border-cocoa-950 grid place-items-center text-white font-bold">B</span>
+          <span class="w-11 h-11 rounded-full bg-amber-500 border-2 border-cocoa-950 grid place-items-center text-white font-bold">C</span>
+          <span class="w-11 h-11 rounded-full bg-rose-500 border-2 border-cocoa-950 grid place-items-center text-white font-bold">D</span>
+        </div>
+        <div class="text-sm"><div class="text-amber-400 text-base">★★★★★</div><span class="font-semibold text-white">4.8/5</span> from 2,300+ orders this month</div>
+      </div>
+    </div>
+
+    <!-- Hero visual: food preview card -->
+    <div class="reveal relative flex justify-center">
+      <div class="relative w-full max-w-xl">
+        <div class="absolute inset-0 rounded-[2.5rem] bg-gradient-to-br from-flame-500 to-amber-400 rotate-3 opacity-60 blur-sm"></div>
+        <div class="media-slot relative rounded-[2.5rem] bg-cocoa-900 border border-cocoa-800 shadow-2xl overflow-hidden" data-key="hero-image" data-type="image">
+          <!-- mock order card -->
+          <div class="flex items-center justify-between px-5 py-3 border-b border-cocoa-800 bg-cocoa-950">
+            <span class="text-xs font-bold text-flame-300 bg-flame-500/15 px-3 py-1 rounded-full">🔥 HOT DEAL</span>
+            <span class="text-[10px] text-cocoa-500 font-mono">ORDER #1042</span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-center gap-4">
+              <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-flame-400 to-amber-500 grid place-items-center text-4xl">🍛</div>
+              <div class="flex-1">
+                <div class="h-3 w-3/4 rounded bg-cocoa-700"></div>
+                <div class="mt-2 h-3 w-1/2 rounded bg-cocoa-800"></div>
+                <div class="mt-3 flex items-center gap-2">
+                  <span class="text-xs text-cocoa-500 line-through">RM 128</span>
+                  <span class="text-lg font-extrabold text-flame-400">RM 96</span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-5 grid grid-cols-3 gap-2">
+              <div class="rounded-xl bg-cocoa-800 h-14 grid place-items-center text-2xl">🍗</div>
+              <div class="rounded-xl bg-cocoa-800 h-14 grid place-items-center text-2xl">🥘</div>
+              <div class="rounded-xl bg-cocoa-800 h-14 grid place-items-center text-2xl">🥤</div>
+            </div>
+            <div class="mt-5 flex items-center gap-3">
+              <span class="flex-1 h-11 rounded-full bg-[#25D366] text-white text-sm font-bold grid place-items-center">WhatsApp Order</span>
+              <span class="w-11 h-11 rounded-full bg-flame-500 grid place-items-center text-white">→</span>
+            </div>
+            <div class="mt-4 flex items-center gap-3 text-[10px] text-cocoa-500">
+              <span>🔥 Freshly cooked</span><span>🛵 30 min delivery</span><span>✅ Halal</span>
+            </div>
+          </div>
+        </div>
+        <div class="absolute -left-4 top-10 glass border border-cocoa-700 shadow-xl rounded-2xl px-4 py-3 flex items-center gap-3 animate-float" style="animation-delay:.6s">
+          <span class="w-10 h-10 rounded-full bg-herb-500/20 grid place-items-center">🛵</span>
+          <div><div class="text-xs text-cocoa-400">Delivery</div><div class="font-bold text-white">Free over RM 80</div></div>
+        </div>
+        <div class="absolute -right-4 bottom-10 glass border border-cocoa-700 shadow-xl rounded-2xl px-4 py-3 flex items-center gap-3 animate-float" style="animation-delay:1.2s">
+          <span class="w-10 h-10 rounded-full bg-flame-500/20 grid place-items-center">⏱️</span>
+          <div><div class="text-xs text-cocoa-400">Avg. prep</div><div class="font-bold text-white">25–40 min</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Ticker strip -->
+<div class="bg-flame-500 text-white font-extrabold overflow-hidden ticker-strip">
+  <div class="flex w-max animate-marquee py-3 text-sm md:text-base tracking-wide whitespace-nowrap">
+    <span class="px-6">🔥 25% OFF FAMILY SETS</span>
+    <span class="px-6">🛵 FREE DELIVERY OVER RM 80</span>
+    <span class="px-6">✅ HALAL CERTIFIED</span>
+    <span class="px-6">🍽️ CATERING AVAILABLE</span>
+    <span class="px-6">🔥 25% OFF FAMILY SETS</span>
+    <span class="px-6">🛵 FREE DELIVERY OVER RM 80</span>
+    <span class="px-6">✅ HALAL CERTIFIED</span>
+    <span class="px-6">🍽️ CATERING AVAILABLE</span>
+    <span class="px-6">🔥 25% OFF FAMILY SETS</span>
+    <span class="px-6">🛵 FREE DELIVERY OVER RM 80</span>
+    <span class="px-6">✅ HALAL CERTIFIED</span>
+    <span class="px-6">🍽️ CATERING AVAILABLE</span>
+  </div>
+</div>
+
+<!-- Stats -->
+<section class="bg-cocoa-900 border-y border-cocoa-800">
+  <div class="max-w-[110rem] mx-auto px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+    <div class="reveal"><div class="text-4xl font-extrabold text-flame-400"><span class="counter" data-target="8">0</span>+</div><p class="text-cocoa-400 mt-1">Years Serving</p></div>
+    <div class="reveal"><div class="text-4xl font-extrabold text-flame-400"><span class="counter" data-target="42000">0</span>+</div><p class="text-cocoa-400 mt-1">Meals Delivered</p></div>
+    <div class="reveal"><div class="text-4xl font-extrabold text-flame-400"><span class="counter" data-target="2300">0</span>+</div><p class="text-cocoa-400 mt-1">Orders This Month</p></div>
+    <div class="reveal"><div class="text-4xl font-extrabold text-flame-400"><span class="counter" data-target="98">0</span>%</div><p class="text-cocoa-400 mt-1">On-Time Delivery</p></div>
+  </div>
+</section>
+
+<!-- ===== MENU SHOWCASE (new, user-friendly) ===== -->
+<section id="menu" class="py-24 bg-cocoa-950 relative">
+  <div class="absolute inset-0 grid-lines opacity-40"></div>
+  <div class="relative max-w-[110rem] mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-flame-400 font-bold tracking-wider uppercase text-sm">Today's favourites</span>
+      <h2 class="display-font mt-3 text-3xl md:text-4xl font-black text-white">What's cooking at Sizzle &amp; Co.</h2>
+      <p class="mt-4 text-cocoa-300 readable">Tap any dish to order it directly on WhatsApp — no app download, no login.</p>
+    </div>
+
+    <!-- Filter chips -->
+    <div class="mt-10 flex flex-wrap justify-center gap-3 reveal" id="menuFilters">
+      <button data-f="all" class="menu-filter active px-5 py-2 rounded-full font-semibold bg-flame-500 text-white shadow transition">All</button>
+      <button data-f="rice" class="menu-filter px-5 py-2 rounded-full font-semibold bg-cocoa-900 text-cocoa-200 border border-cocoa-800 hover:bg-cocoa-800 transition">Rice &amp; Noodles</button>
+      <button data-f="grill" class="menu-filter px-5 py-2 rounded-full font-semibold bg-cocoa-900 text-cocoa-200 border border-cocoa-800 hover:bg-cocoa-800 transition">Grills</button>
+      <button data-f="sides" class="menu-filter px-5 py-2 rounded-full font-semibold bg-cocoa-900 text-cocoa-200 border border-cocoa-800 hover:bg-cocoa-800 transition">Sides &amp; Drinks</button>
+    </div>
+
+    <div id="menuGrid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+    <div class="mt-10 text-center reveal">
+      <a data-wa="Hi Sizzle & Co., please send me the full menu. I'd like to order for delivery." href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] text-white font-bold px-8 py-3.5 rounded-full shadow-lg hover:-translate-y-0.5 transition">
+        💬 Get Full Menu on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3-TIER DEALS ===== -->
+<section id="packages" class="py-24 bg-cocoa-900">
+  <div class="max-w-[110rem] mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-flame-400 font-bold tracking-wider uppercase text-sm">Pick your feast</span>
+      <h2 class="display-font mt-3 text-3xl md:text-4xl font-black text-white">3 deals. One WhatsApp away.</h2>
+      <p class="mt-4 text-cocoa-300 readable">Prices already include the weekend <span class="text-flame-300 font-bold">25% OFF</span>. Free delivery over RM 80.</p>
+    </div>
+
+    <div class="mt-14 grid lg:grid-cols-3 gap-8 items-stretch">
+      <!-- Tier 1 -->
+      <div class="reveal relative flex flex-col bg-cocoa-950 rounded-3xl border border-cocoa-800 p-8 hover:border-flame-500/50 hover:-translate-y-2 transition-all duration-300">
+        <div class="flex items-center gap-3">
+          <span class="w-12 h-12 rounded-2xl bg-cocoa-800 grid place-items-center text-2xl">🍱</span>
+          <div><h3 class="text-xl font-extrabold text-white">Solo Set</h3><p class="text-cocoa-400 text-sm">For 1 pax</p></div>
+        </div>
+        <div class="mt-6 flex items-end gap-2">
+          <span class="text-cocoa-500 line-through text-lg">RM 32</span>
+          <span class="text-4xl font-extrabold text-white">RM 24</span>
+        </div>
+        <ul class="mt-6 space-y-3 text-sm text-cocoa-200 flex-1">
+          <li class="flex gap-2"><span class="text-herb-400">✓</span> 1 main (rice or noodles)</li>
+          <li class="flex gap-2"><span class="text-herb-400">✓</span> 1 side</li>
+          <li class="flex gap-2"><span class="text-herb-400">✓</span> 1 drink</li>
+          <li class="flex gap-2"><span class="text-herb-400">✓</span> Delivery within 5 km</li>
+        </ul>
+        <a data-wa="Hi Sizzle & Co., I'd like to order the Solo Set (RM 24 promo)." href="#" target="_blank" rel="noopener" class="mt-8 text-center bg-cocoa-800 hover:bg-flame-500 text-white font-bold py-3.5 rounded-xl transition">Order Solo →</a>
+      </div>
+
+      <!-- Tier 2 (featured) -->
+      <div class="reveal relative flex flex-col bg-gradient-to-b from-cocoa-800 to-cocoa-900 rounded-3xl border-2 border-flame-500 pkg-pop shadow-2xl shadow-flame-500/20 p-8 lg:-my-4">
+        <span class="absolute -top-4 left-1/2 -translate-x-1/2 bg-flame-500 text-white text-xs font-black px-4 py-1.5 rounded-full whitespace-nowrap">🔥 MOST ORDERED</span>
+        <div class="flex items-center gap-3">
+          <span class="w-12 h-12 rounded-2xl bg-flame-500/20 grid place-items-center text-2xl">👨‍👩‍👧</span>
+          <div><h3 class="text-xl font-extrabold text-white">Family Set</h3><p class="text-flame-300 text-sm">For 3–4 pax</p></div>
+        </div>
+        <div class="mt-6 flex items-end gap-2">
+          <span class="text-cocoa-500 line-through text-lg">RM 128</span>
+          <span class="text-4xl font-extrabold text-flame-400">RM 96</span>
+        </div>
+        <ul class="mt-6 space-y-3 text-sm text-cocoa-100 flex-1">
+          <li class="flex gap-2"><span class="text-herb-400">✓</span> 1 whole roast chicken</li>
+          <li class="flex gap-2"><span class="text-herb-400">✓</span> 2 rice/noodle mains</li>
+          <li class="flex gap-2"><span class="text-herb-400">✓</span> 2 sides + 4 drinks</li>
+          <li class="flex gap-2"><span class="text-herb-400">✓</span> Free delivery (within 10 km)</li>
+          <li class="flex gap-2"><span class="text-herb-400">✓</span> Free dessert of the day</li>
+        </ul>
+        <a data-wa="Hi Sizzle & Co., I'd like to order the Family Set (RM 96 promo). Please confirm availability." href="#" target="_blank" rel="noopener" class="mt-8 text-center bg-flame-500 hover:bg-flame-400 text-white font-extrabold py-3.5 rounded-xl transition shadow-lg shadow-flame-500/30">Order Family →</a>
+      </div>
+
+      <!-- Tier 3 -->
+      <div class="reveal relative flex flex-col bg-cocoa-950 rounded-3xl border border-cocoa-800 p-8 hover:border-flame-500/50 hover:-translate-y-2 transition-all duration-300">
+        <div class="flex items-center gap-3">
+          <span class="w-12 h-12 rounded-2xl bg-cocoa-800 grid place-items-center text-2xl">🎉</span>
+          <div><h3 class="text-xl font-extrabold text-white">Party Set</h3><p class="text-cocoa-400 text-sm">For 6–8 pax</p></div>
+        </div>
+        <div class="mt-6 flex items-end gap-2">
+          <span class="text-cocoa-500 line-through text-lg">RM 320</span>
+          <span class="text-4xl font-extrabold text-white">RM 240</span>
+        </div>
+        <ul class="mt-6 space-y-3 text-sm text-cocoa-200 flex-1">
+          <li class="flex gap-2"><span class="text-herb-400">✓</span> 2 whole roast chickens</li>
+          <li class="flex gap-2"><span class="text-herb-400">✓</span> 4 rice/noodle mains</li>
+          <li class="flex gap-2"><span class="text-herb-400">✓</span> 4 sides + 8 drinks</li>
+          <li class="flex gap-2"><span class="text-herb-400">✓</span> Free delivery (within 15 km)</li>
+          <li class="flex gap-2"><span class="text-herb-400">✓</span> Free dessert platter</li>
+        </ul>
+        <a data-wa="Hi Sizzle & Co., I'd like to order the Party Set (RM 240 promo). Please share catering details." href="#" target="_blank" rel="noopener" class="mt-8 text-center bg-cocoa-800 hover:bg-flame-500 text-white font-bold py-3.5 rounded-xl transition">Order Party →</a>
+      </div>
+    </div>
+
+    <p class="mt-10 text-center text-cocoa-400 text-sm reveal">🎁 Free delivery over RM 80 · Catering &amp; corporate orders available — ask us on WhatsApp</p>
+  </div>
+</section>
+
+<!-- Why us -->
+<section id="why" class="py-24 bg-cocoa-950">
+  <div class="max-w-[110rem] mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+    <div class="reveal grid grid-cols-2 gap-4">
+      <div class="rounded-3xl bg-gradient-to-br from-flame-500 to-amber-500 p-8 text-white h-56 flex flex-col justify-end hover:scale-105 transition"><div class="text-5xl mb-2">🔥</div><p class="font-bold">Cooked Fresh Daily</p></div>
+      <div class="rounded-3xl bg-cocoa-900 border border-cocoa-800 p-8 text-white h-56 mt-10 flex flex-col justify-end hover:scale-105 transition"><div class="text-5xl mb-2">✅</div><p class="font-semibold">Halal Certified</p></div>
+      <div class="rounded-3xl bg-cocoa-900 border border-cocoa-800 p-8 text-white h-56 -mt-6 flex flex-col justify-end hover:scale-105 transition"><div class="text-5xl mb-2">🛵</div><p class="font-semibold">Fast Local Delivery</p></div>
+      <div class="rounded-3xl bg-gradient-to-br from-herb-500 to-emerald-500 p-8 text-white h-56 mt-4 flex flex-col justify-end hover:scale-105 transition"><div class="text-5xl mb-2">💬</div><p class="font-bold">Order via WhatsApp</p></div>
+    </div>
+    <div class="reveal">
+      <span class="text-flame-400 font-bold tracking-wider uppercase text-sm">Why Sizzle &amp; Co.</span>
+      <h2 class="display-font mt-3 text-3xl md:text-4xl font-black text-white">Real food, cooked with care</h2>
+      <p class="mt-4 text-cocoa-300 readable">No gimmicks, no frozen shortcuts. Every dish is prepped in-house and cooked to order — the way a family kitchen should.</p>
+      <ul class="mt-8 space-y-5">
+        <li class="flex gap-4 group"><span class="shrink-0 w-12 h-12 rounded-xl bg-flame-500/15 text-flame-400 grid place-items-center text-xl group-hover:bg-flame-500 group-hover:text-white transition">✓</span><div><h3 class="font-bold text-white">Fresh ingredients, no shortcuts</h3><p class="text-cocoa-400 text-sm">We source local produce daily and prep everything in-house.</p></div></li>
+        <li class="flex gap-4 group"><span class="shrink-0 w-12 h-12 rounded-xl bg-flame-500/15 text-flame-400 grid place-items-center text-xl group-hover:bg-flame-500 group-hover:text-white transition">✓</span><div><h3 class="font-bold text-white">Transparent, all-in pricing</h3><p class="text-cocoa-400 text-sm">The price on WhatsApp includes delivery for orders over RM 80 — no surprises at checkout.</p></div></li>
+        <li class="flex gap-4 group"><span class="shrink-0 w-12 h-12 rounded-xl bg-flame-500/15 text-flame-400 grid place-items-center text-xl group-hover:bg-flame-500 group-hover:text-white transition">✓</span><div><h3 class="font-bold text-white">Order updates on WhatsApp</h3><p class="text-cocoa-400 text-sm">We confirm your order, give a time estimate, and message you when the rider is on the way.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section id="process" class="py-24 bg-cocoa-900 grid-lines">
+  <div class="max-w-[110rem] mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-flame-400 font-bold tracking-wider uppercase text-sm">How to order</span>
+      <h2 class="display-font mt-3 text-3xl md:text-4xl font-black text-white">Hot food in 4 easy steps</h2>
+    </div>
+    <div id="processGrid" class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery" class="py-24 bg-cocoa-950">
+  <div class="max-w-[110rem] mx-auto px-6 lg:px-12">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-flame-400 font-bold tracking-wider uppercase text-sm">From our kitchen</span>
+      <h2 class="display-font mt-3 text-3xl md:text-4xl font-black text-white">A taste of the good stuff</h2>
+      <p class="mt-4 text-cocoa-300 readable">Tap any photo to view it full screen.</p>
+    </div>
+    <div id="galleryGrid" class="mt-12 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6"></div>
+  </div>
+</section>
+
+<!-- Video -->
+<section id="tour" class="py-24 bg-cocoa-900">
+  <div class="max-w-[110rem] mx-auto px-6 lg:px-12">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-flame-400 font-bold tracking-wider uppercase text-sm">Behind the pass</span>
+      <h2 class="display-font mt-3 text-3xl md:text-4xl font-black text-white">See the sizzle</h2>
+      <p class="mt-4 text-cocoa-300 readable">A short looping clip from our kitchen. Upload your own video with the Edit media button.</p>
+    </div>
+    <div class="media-slot relative mt-12 aspect-video w-full rounded-[2rem] overflow-hidden shadow-2xl bg-cocoa-950 border border-cocoa-800 grid place-items-center" data-key="tour-video" data-type="video" data-src="https://www.w3schools.com/html/mov_bbb.mp4">
+      <span class="text-cocoa-400">Upload a kitchen video</span>
+      <div class="absolute bottom-4 right-4 z-20 flex gap-2">
+        <button id="tourMute" type="button" aria-label="Toggle sound" class="w-12 h-12 rounded-full bg-white/90 text-cocoa-950 shadow hover:bg-flame-500 hover:text-white hover:scale-110 transition">🔇</button>
+        <button id="tourFs" type="button" aria-label="Full screen" class="w-12 h-12 rounded-full bg-white/90 text-cocoa-950 shadow hover:bg-flame-500 hover:text-white hover:scale-110 transition">⛶</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials" class="py-24 bg-cocoa-950">
+  <div class="max-w-4xl mx-auto px-6 text-center">
+    <div class="reveal">
+      <span class="text-flame-400 font-bold tracking-wider uppercase text-sm">Reviews</span>
+      <h2 class="display-font mt-3 text-3xl md:text-4xl font-black text-white">What our customers say</h2>
+    </div>
+    <div class="relative mt-12 reveal">
+      <div id="tSlides" class="relative min-h-[300px] sm:min-h-[260px]"></div>
+      <div class="mt-6 flex items-center justify-center gap-4">
+        <button id="tPrev" aria-label="Previous" class="w-12 h-12 rounded-full bg-cocoa-800 border border-cocoa-700 text-white shadow hover:bg-flame-500 hover:text-white transition">←</button>
+        <div id="tDots" class="flex gap-2"></div>
+        <button id="tNext" aria-label="Next" class="w-12 h-12 rounded-full bg-cocoa-800 border border-cocoa-700 text-white shadow hover:bg-flame-500 hover:text-white transition">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Booking / WhatsApp order -->
+<section id="booking" class="py-24 relative overflow-hidden bg-gradient-to-br from-flame-600 via-flame-500 to-amber-500">
+  <div class="blob absolute top-0 right-0 w-80 h-80 bg-cocoa-950/20 rounded-full"></div>
+  <div class="relative max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+    <div class="text-white reveal">
+      <span class="font-extrabold tracking-wider uppercase text-sm text-flame-100">Order now</span>
+      <h2 class="display-font mt-3 text-3xl md:text-4xl font-black">Your next meal is one message away</h2>
+      <p class="mt-4 text-flame-50 readable">Fill the form and we'll open WhatsApp with your order details ready. Hit send — we'll confirm and give you a delivery window.</p>
+      <div class="mt-8 space-y-4 text-flame-50">
+        <p class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-white/10 grid place-items-center">🔥</span> Cooked fresh after you order</p>
+        <p class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-white/10 grid place-items-center">🛵</span> Free delivery over RM 80</p>
+        <p class="flex items-center gap-3"><span class="w-10 h-10 rounded-full bg-white/10 grid place-items-center">✅</span> Halal certified kitchen</p>
+      </div>
+    </div>
+    <form id="bookingForm" class="reveal bg-cocoa-950 rounded-3xl shadow-2xl p-8 space-y-5 border border-cocoa-800" novalidate>
+      <div>
+        <label class="block text-sm font-semibold text-cocoa-200 mb-1" for="name">Your name</label>
+        <input id="name" required type="text" placeholder="e.g. Aisyah Karim" class="w-full rounded-xl bg-cocoa-900 border border-cocoa-700 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-flame-400 focus:border-flame-400 hover:border-flame-500 transition placeholder:text-cocoa-500" />
+        <p class="err hidden text-xs text-rose-400 mt-1">Please enter your name.</p>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-cocoa-200 mb-1" for="phone">WhatsApp number</label>
+        <input id="phone" required type="tel" placeholder="e.g. 012-345 6789" class="w-full rounded-xl bg-cocoa-900 border border-cocoa-700 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-flame-400 focus:border-flame-400 hover:border-flame-500 transition placeholder:text-cocoa-500" />
+        <p class="err hidden text-xs text-rose-400 mt-1">Please enter a valid phone number.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label class="block text-sm font-semibold text-cocoa-200 mb-1" for="deal">Deal</label>
+          <select id="deal" class="w-full rounded-xl bg-cocoa-900 border border-cocoa-700 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-flame-400 hover:border-flame-500 transition"></select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-cocoa-200 mb-1" for="mode">Order type</label>
+          <select id="mode" class="w-full rounded-xl bg-cocoa-900 border border-cocoa-700 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-flame-400 hover:border-flame-500 transition">
+            <option>Delivery</option><option>Self Pickup</option><option>Dine-in</option><option>Catering / Event</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label class="block text-sm font-semibold text-cocoa-200 mb-1" for="pax">Pax</label>
+          <select id="pax" class="w-full rounded-xl bg-cocoa-900 border border-cocoa-700 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-flame-400 hover:border-flame-500 transition">
+            <option>1 pax</option><option>2 pax</option><option>3–4 pax</option><option>5–8 pax</option><option>9+ pax (catering)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-cocoa-200 mb-1" for="date">Preferred date</label>
+          <input id="date" required type="date" class="w-full rounded-xl bg-cocoa-900 border border-cocoa-700 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-flame-400 hover:border-flame-500 transition" />
+          <p class="err hidden text-xs text-rose-400 mt-1">Please pick a date.</p>
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-cocoa-200 mb-1" for="msg">Address / special requests (optional)</label>
+        <textarea id="msg" rows="3" placeholder="e.g. 12 Jalan Rasa, Subang Jaya. No spicy for kids, extra sambal…" class="w-full rounded-xl bg-cocoa-900 border border-cocoa-700 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-flame-400 hover:border-flame-500 transition placeholder:text-cocoa-500"></textarea>
+      </div>
+      <button type="submit" class="w-full inline-flex justify-center items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] text-white font-extrabold py-4 rounded-xl shadow-lg shadow-green-500/30 hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0 transition">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1c-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5-.7-1.7-.9-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+        Send Order via WhatsApp
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-24 bg-cocoa-950">
+  <div class="max-w-3xl mx-auto px-6">
+    <div class="text-center reveal">
+      <span class="text-flame-400 font-bold tracking-wider uppercase text-sm">FAQ</span>
+      <h2 class="display-font mt-3 text-3xl md:text-4xl font-black text-white">Quick answers</h2>
+    </div>
+    <div id="faqList" class="mt-12 space-y-4"></div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-24 bg-cocoa-900">
+  <div class="max-w-[110rem] mx-auto px-6 grid lg:grid-cols-2 gap-12">
+    <div class="reveal">
+      <span class="text-flame-400 font-bold tracking-wider uppercase text-sm">Find us</span>
+      <h2 class="display-font mt-3 text-3xl md:text-4xl font-black text-white">Come say hi</h2>
+      <div class="mt-8 space-y-4">
+        <a href="https://maps.google.com/?q=Subang+Jaya+Selangor" target="_blank" rel="noopener" class="flex gap-4 p-5 rounded-2xl bg-cocoa-950 border border-cocoa-800 hover:bg-cocoa-800 hover:border-flame-500/40 hover:shadow-lg hover:-translate-y-1 transition"><span class="text-2xl">📍</span><div><h3 class="font-semibold text-white">Our Kitchen</h3><p class="text-cocoa-400 text-sm">No. 12, Jalan Rasa, Taman Kuliner, 47500 Subang Jaya</p></div></a>
+        <a href="tel:+60312345678" class="flex gap-4 p-5 rounded-2xl bg-cocoa-950 border border-cocoa-800 hover:bg-cocoa-800 hover:border-flame-500/40 hover:shadow-lg hover:-translate-y-1 transition"><span class="text-2xl">📞</span><div><h3 class="font-semibold text-white">Phone</h3><p class="text-cocoa-400 text-sm">03-1234 5678</p></div></a>
+        <a data-wa="Hi Sizzle & Co., I have a question about your menu." href="#" target="_blank" rel="noopener" class="flex gap-4 p-5 rounded-2xl bg-cocoa-950 border border-cocoa-800 hover:bg-green-950/40 hover:border-green-500/40 hover:shadow-lg hover:-translate-y-1 transition"><span class="text-2xl">💬</span><div><h3 class="font-semibold text-white">WhatsApp</h3><p class="text-cocoa-400 text-sm">012-345 6789 (tap to chat)</p></div></a>
+        <div class="p-5 rounded-2xl bg-cocoa-950 border border-cocoa-800">
+          <h3 class="font-semibold text-white mb-3">🕘 Opening Hours <span id="openStatus" class="ml-2 text-xs px-2 py-1 rounded-full"></span></h3>
+          <table class="w-full text-sm text-cocoa-400">
+            <tr><td class="py-1">Monday – Sunday</td><td class="text-right">11:00am – 10:00pm</td></tr>
+            <tr><td class="py-1">Public Holidays</td><td class="text-right">12:00pm – 9:00pm</td></tr>
+            <tr><td class="py-1">Delivery cut-off</td><td class="text-right">9:15pm (subject to rider availability)</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="reveal rounded-3xl overflow-hidden shadow-2xl min-h-[420px] border border-cocoa-800">
+      <iframe title="Kitchen location map" class="w-full h-full min-h-[420px]" loading="lazy" src="https://www.google.com/maps?q=Subang+Jaya+Selangor&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="px-6 pb-24 bg-cocoa-950">
+  <div class="max-w-6xl mx-auto rounded-[2.5rem] bg-gradient-to-r from-flame-600 via-flame-500 to-amber-500 p-10 md:p-16 text-center text-white relative overflow-hidden reveal">
+    <div class="absolute -top-10 -right-10 w-48 h-48 rounded-full bg-white/15"></div>
+    <div class="absolute -bottom-10 -left-10 w-48 h-48 rounded-full bg-white/15"></div>
+    <h2 class="display-font relative text-3xl md:text-4xl font-black">Hungry yet? Let's fix that.</h2>
+    <p class="relative mt-4 text-white/90 max-w-xl mx-auto readable">Send us a message with your order or ask for today's specials. We'll reply with the menu and delivery time.</p>
+    <a data-wa="Hi Sizzle & Co., I'm hungry! Please send today's specials and delivery info." href="#" target="_blank" rel="noopener" class="relative inline-block mt-8 bg-white text-flame-700 font-extrabold px-10 py-4 rounded-full shadow-xl hover:scale-105 hover:shadow-2xl transition">Order now 💬</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-cocoa-950 text-cocoa-400 border-t border-cocoa-800">
+  <div class="max-w-[110rem] mx-auto px-6 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <div>
+      <div class="flex items-center gap-2 text-white text-xl font-extrabold"><span class="w-10 h-10 rounded-xl bg-flame-500 text-white grid place-items-center">🍲</span> Sizzle &amp; Co.</div>
+      <p class="mt-4 text-sm text-cocoa-500">Slow-cooked Malaysian favourites, smoky grills and fresh sides — delivered hot across Subang Jaya &amp; PJ.</p>
+      <div class="mt-5 flex gap-3">
+        <a href="#" aria-label="TikTok" class="w-10 h-10 rounded-full bg-cocoa-900 border border-cocoa-800 grid place-items-center hover:bg-flame-500 hover:text-white hover:-translate-y-1 transition">tt</a>
+        <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-full bg-cocoa-900 border border-cocoa-800 grid place-items-center hover:bg-flame-500 hover:text-white hover:-translate-y-1 transition">ig</a>
+        <a href="#" aria-label="Facebook" class="w-10 h-10 rounded-full bg-cocoa-900 border border-cocoa-800 grid place-items-center hover:bg-flame-500 hover:text-white hover:-translate-y-1 transition">f</a>
+      </div>
+    </div>
+    <div><h4 class="text-white font-semibold mb-4">Quick Links</h4><ul class="space-y-2 text-sm"><li><a class="hover:text-flame-300 transition" href="#menu">Menu</a></li><li><a class="hover:text-flame-300 transition" href="#packages">Deals</a></li><li><a class="hover:text-flame-300 transition" href="#booking">Order Now</a></li><li><a class="hover:text-flame-300 transition" href="#faq">FAQ</a></li></ul></div>
+    <div><h4 class="text-white font-semibold mb-4">What We Serve</h4><ul class="space-y-2 text-sm"><li>Rice &amp; Noodles</li><li>Smoky Grills</li><li>Sides &amp; Drinks</li><li>Catering &amp; Events</li></ul></div>
+    <div>
+      <h4 class="text-white font-semibold mb-4">Get Deals First</h4>
+      <form id="newsForm" class="flex gap-2"><input type="email" required placeholder="Your email" class="flex-1 min-w-0 rounded-xl bg-cocoa-900 border border-cocoa-700 px-4 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-flame-400 placeholder:text-cocoa-500" /><button class="bg-flame-500 hover:bg-flame-400 text-white font-bold px-4 rounded-xl transition">→</button></form>
+      <p id="newsMsg" class="text-xs text-herb-400 mt-2 hidden">Thanks! Watch your inbox for deals 🎉</p>
+    </div>
+  </div>
+  <div class="border-t border-cocoa-800 py-5 text-center text-xs text-cocoa-600">© <span id="year"></span> Sizzle &amp; Co. All rights reserved. F&amp;B promo page sample.</div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a id="waFloat" data-wa="Hi Sizzle & Co., I'd like to order. Please share the menu & promos." href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
+   class="fixed bottom-6 right-6 z-50 group">
+  <span class="absolute inset-0 rounded-full bg-[#25D366] animate-pulse-ring"></span>
+  <span class="relative flex items-center gap-2 bg-[#25D366] text-white rounded-full shadow-2xl pl-4 pr-4 h-14 hover:pr-6 hover:scale-105 transition-all">
+    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1c-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5-.7-1.7-.9-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+    <span class="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-[140px] transition-all duration-300 font-semibold">Order now</span>
+  </span>
+</a>
+
+<!-- Back to top -->
+<button id="toTop" aria-label="Back to top" class="fixed bottom-6 left-6 z-50 w-12 h-12 rounded-full bg-flame-500 text-white font-bold shadow-xl opacity-0 pointer-events-none hover:bg-flame-400 hover:-translate-y-1 transition-all">↑</button>
+
+<!-- Edit media toggle -->
+<button id="editBtn" type="button" class="fixed bottom-24 left-6 z-50 inline-flex items-center gap-2 bg-cocoa-800 border border-cocoa-700 text-white font-semibold px-5 py-3 rounded-full shadow-2xl hover:bg-flame-500 hover:text-white hover:-translate-y-1 transition">🖼️ <span id="editLabel">Edit media</span></button>
+
+<!-- Lightbox -->
+<div id="lightbox" class="fixed inset-0 z-[150] bg-black/90 hidden items-center justify-center p-4 cursor-zoom-out">
+  <img id="lightboxImg" alt="" class="max-h-full max-w-full rounded-xl shadow-2xl" />
+  <button type="button" aria-label="Close" class="absolute top-6 right-8 text-white text-5xl leading-none hover:text-flame-300 transition">×</button>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 -translate-y-24 z-[120] bg-flame-500 text-white font-bold px-6 py-3 rounded-full shadow-2xl transition-transform duration-500 text-sm"></div>
+
+<script>
+/* ==============================
+   CONFIG
+   WhatsApp number: country code + number, digits only
+   ============================== */
+const WA_NUMBER = "60123456789";
+const BIZ_NAME = "Sizzle & Co.";
+
+const waLink = (text) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+document.querySelectorAll('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa); });
+
+/* ---------- Data ---------- */
+const menu = [
+  { icon:'🍛', title:'Nasi Lemak Royale', cat:'rice', desc:'Coconut rice, sambal, fried chicken, egg & peanuts.', price:'RM 18' },
+  { icon:'🍜', title:'Smoky Mee Goreng', cat:'rice', desc:'Wok-tossed noodles with prawns, egg & house sambal.', price:'RM 16' },
+  { icon:'🍗', title:'Roast Chicken (Half)', cat:'grill', desc:'Slow-roasted with lemongrass & burnt butter glaze.', price:'RM 38' },
+  { icon:'🥘', title:'Beef Rendang Bowl', cat:'rice', desc:'12-hour braised beef with toasted coconut rice.', price:'RM 24' },
+  { icon:'🔥', title:'Sizzling Lamb Chops', cat:'grill', desc:'Charred lamb chops, black pepper sauce & greens.', price:'RM 42' },
+  { icon:'🍢', title:'Chicken Satay (10)', cat:'grill', desc:'Grilled skewers with peanut sauce & cucumber.', price:'RM 20' },
+  { icon:'🥗', title:'Garden Ulam Salad', cat:'sides', desc:'Local herbs, cucumber, pineapple & kerisik dressing.', price:'RM 12' },
+  { icon:'🍟', title:'Crispy Wedges', cat:'sides', desc:'Skin-on wedges with smoked chilli mayo.', price:'RM 10' },
+  { icon:'🥤', title:'Fresh Lime Cooler', cat:'sides', desc:'Hand-squeezed lime with pandan syrup & soda.', price:'RM 8' },
+  { icon:'🍮', title:'Pandan Crème Brûlée', cat:'sides', desc:'Silky pandan custard with caramelised sugar top.', price:'RM 12' },
+];
+const deals = [
+  { title:'Solo Set', price:'RM 24' },
+  { title:'Family Set', price:'RM 96' },
+  { title:'Party Set', price:'RM 240' },
+];
+const steps = [
+  { n:'01', icon:'💬', t:'Message Us', d:'Send your order or ask for today’s specials on WhatsApp. We reply within minutes during opening hours.' },
+  { n:'02', icon:'🧾', t:'Confirm', d:'We confirm items, total and delivery/pickup time. No hidden fees.' },
+  { n:'03', icon:'🔥', t:'We Cook', d:'Your food is prepped and cooked fresh after confirmation. We message when it’s on the way.' },
+  { n:'04', icon:'😋', t:'Enjoy', d:'Eat while it’s hot — and snap a photo. Tag us for a chance at a free dessert next order.' },
+];
+const testimonials = [
+  { name:'Aisyah, Subang Jaya', text:'The Family Set is insane value. Roast chicken was juicy, sambal was on point, and delivery was early. My new default weekend order.', stars:5 },
+  { name:'Daniel, PJ', text:'Ordered the Party Set for a small birthday. They confirmed everything on WhatsApp and delivered warm and on time. Zero drama.', stars:5 },
+  { name:'Nurul, USJ', text:'Lamb chops were properly charred, not chewy. The pandan crème brûlée alone is worth ordering again.', stars:5 },
+];
+const faqs = [
+  { q:'Do you deliver outside Subang Jaya?', a:'Yes, we deliver across Subang Jaya, USJ, Bandar Sunway and most of PJ. Delivery fee depends on distance; orders above RM 80 get free delivery within 10 km.' },
+  { q:'Is your kitchen halal-certified?', a:'Yes. Our kitchen is halal-certified and we source from halal suppliers only.' },
+  { q:'How far in advance should I order for catering?', a:'For parties of 9+ pax, we recommend at least 24 hours’ notice. For larger events, 2–3 days is ideal. Message us on WhatsApp to lock a date.' },
+  { q:'Can I customise spice levels?', a:'Of course. Just add a note in the order form or tell us on WhatsApp — we can do mild, medium or extra spicy.' },
+  { q:'Do you offer vegetarian options?', a:'Yes — several sides and rice dishes are vegetarian. Ask us on WhatsApp and we’ll recommend a vegetarian set.' },
+  { q:'What payment methods do you accept?', a:'Bank transfer, DuitNow QR, e-wallets and cash on delivery. Payment details are shared when we confirm your order.' },
+];
+
+/* ---------- Menu render + filter ---------- */
+const menuGrid = document.getElementById('menuGrid');
+function renderMenu(filter='all'){
+  menuGrid.innerHTML = '';
+  menu.filter(m => filter==='all' || m.cat===filter).forEach((m,i)=>{
+    const el = document.createElement('div');
+    el.className = 'group bg-cocoa-900 rounded-3xl border border-cocoa-800 overflow-hidden hover:border-flame-500/50 hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 cursor-pointer opacity-0';
+    el.innerHTML = `
+      <div class="relative h-40 bg-gradient-to-br from-cocoa-800 to-cocoa-900 grid place-items-center overflow-hidden">
+        <span class="text-6xl menu-img">${m.icon}</span>
+        <span class="absolute top-3 right-3 bg-cocoa-950/80 text-flame-300 text-xs font-bold px-2.5 py-1 rounded-full">${m.price}</span>
+      </div>
+      <div class="p-5">
+        <h3 class="font-extrabold text-white text-lg">${m.title}</h3>
+        <p class="mt-1.5 text-sm text-cocoa-400 readable">${m.desc}</p>
+        <span class="mt-4 inline-flex items-center gap-1 text-flame-400 font-semibold text-sm group-hover:gap-3 transition-all">Order this →</span>
+      </div>`;
+    el.addEventListener('click',()=>{
+      const msg = `Hi ${BIZ_NAME}, I'd like to order: ${m.title} (${m.price}). Please confirm availability.`;
+      window.open(waLink(msg), '_blank', 'noopener');
+      toast(`Opening WhatsApp for ${m.title}`);
+    });
+    menuGrid.appendChild(el);
+    setTimeout(()=>{ el.style.transition='opacity .5s, transform .3s, box-shadow .3s, border-color .3s'; el.classList.remove('opacity-0'); }, 50*i);
+  });
+}
+renderMenu();
+document.querySelectorAll('.menu-filter').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.menu-filter').forEach(x=>{
+    x.classList.remove('bg-flame-500','text-white','active');
+    x.classList.add('bg-cocoa-900','text-cocoa-200','border','border-cocoa-800');
+  });
+  b.classList.add('bg-flame-500','text-white','active');
+  b.classList.remove('bg-cocoa-900','text-cocoa-200','border','border-cocoa-800');
+  renderMenu(b.dataset.f);
+}));
+
+/* ---------- Deal options ---------- */
+document.getElementById('deal').innerHTML = deals.map(d=>`<option>${d.title} — ${d.price}</option>`).join('');
+
+/* ---------- Process ---------- */
+document.getElementById('processGrid').innerHTML = steps.map(s=>`
+  <div class="reveal relative bg-cocoa-950 border border-cocoa-800 rounded-3xl p-7 shadow-sm hover:border-flame-500/50 hover:shadow-xl hover:-translate-y-2 transition-all duration-300">
+    <span class="absolute -top-4 left-6 bg-flame-500 text-white text-xs font-black px-3 py-1 rounded-full shadow">STEP ${s.n}</span>
+    <div class="text-4xl mt-2">${s.icon}</div>
+    <h3 class="mt-4 font-bold text-lg text-white">${s.t}</h3>
+    <p class="mt-2 text-sm text-cocoa-400 readable">${s.d}</p>
+  </div>`).join('');
+
+/* ---------- Gallery ---------- */
+const galleryItems = [
+  { e:'🍛', t:'Nasi Lemak Royale', c:'from-flame-500 to-amber-500' },
+  { e:'🍗', t:'Signature Roast Chicken', c:'from-amber-400 to-orange-500' },
+  { e:'🥘', t:'Beef Rendang', c:'from-rose-500 to-red-500' },
+  { e:'🍢', t:'Satay Platter', c:'from-herb-500 to-emerald-500' },
+  { e:'🥗', t:'Ulam Salad', c:'from-lime-400 to-green-500' },
+  { e:'🍮', t:'Pandan Crème Brûlée', c:'from-fuchsia-400 to-rose-500' },
+  { e:'🍜', t:'Mee Goreng', c:'from-sky-400 to-indigo-500' },
+  { e:'🥤', t:'Lime Cooler', c:'from-teal-400 to-cyan-500' },
+];
+document.getElementById('galleryGrid').innerHTML = galleryItems.map((g,i)=>`
+  <div class="media-slot gallery-item group relative aspect-square rounded-3xl overflow-hidden bg-gradient-to-br ${g.c} grid place-items-center cursor-zoom-in hover:scale-[1.03] hover:shadow-2xl transition duration-300" data-key="gallery-${i}" data-type="image">
+    <div class="text-center text-white"><div class="text-5xl">${g.e}</div><p class="mt-2 font-semibold">${g.t}</p></div>
+    <span class="absolute z-20 bottom-0 inset-x-0 bg-black/50 text-white text-sm py-2 text-center translate-y-full group-hover:translate-y-0 transition">${g.t}</span>
+  </div>`).join('');
+
+/* --- IndexedDB helper --- */
+const MediaDB = (()=>{
+  let p;
+  const open = ()=> p || (p = new Promise((res,rej)=>{
+    const r = indexedDB.open('sizzle-media',1);
+    r.onupgradeneeded = ()=> r.result.createObjectStore('m');
+    r.onsuccess = ()=> res(r.result); r.onerror = ()=> rej(r.error);
+  }));
+  const tx = (mode, fn)=> open().then(db=> new Promise((res,rej)=>{
+    const t = db.transaction('m', mode); const rq = fn(t.objectStore('m'));
+    t.oncomplete = ()=> res(rq.result); t.onerror = ()=> rej(t.error);
+  }));
+  return { get:k=>tx('readonly',s=>s.get(k)), set:(k,v)=>tx('readwrite',s=>s.put(v,k)), del:k=>tx('readwrite',s=>s.delete(k)) };
+})();
+
+function setMedia(slot, src, type){
+  slot.querySelector(':scope > .media-el')?.remove();
+  const el = document.createElement(type==='video' ? 'video' : 'img');
+  el.className = 'media-el absolute inset-0 w-full h-full object-cover z-10 pointer-events-none ' + (slot.dataset.opacity || '');
+  el.src = src;
+  if(type==='video'){
+    el.loop = true; el.muted = true; el.autoplay = true; el.playsInline = true;
+    el.setAttribute('loop',''); el.setAttribute('muted',''); el.setAttribute('playsinline','');
+    el.play && el.play().catch(()=>{});
+  } else { el.alt = slot.dataset.key; }
+  slot.prepend(el);
+}
+function clearMedia(slot){
+  slot.querySelector(':scope > .media-el')?.remove();
+  if(slot.dataset.src) setMedia(slot, slot.dataset.src, slot.dataset.type);
+}
+
+function initSlot(slot){
+  const key = slot.dataset.key, type = slot.dataset.type || 'image';
+  const ui = document.createElement('div');
+  ui.className = 'slot-ui absolute top-3 right-3 z-30 gap-2 items-center';
+  ui.innerHTML = `
+    <label class="cursor-pointer bg-white/95 text-cocoa-900 text-xs font-semibold px-3 py-2 rounded-full shadow hover:bg-flame-500 hover:text-white transition">⬆ ${type==='video'?'Upload video':'Upload photo'}
+      <input type="file" accept="${type==='video'?'video/*':'image/*'}" class="hidden" /></label>
+    <button type="button" aria-label="Remove" class="bg-white/95 text-rose-600 text-xs font-semibold px-3 py-2 rounded-full shadow hover:bg-rose-600 hover:text-white transition">✕</button>`;
+  slot.appendChild(ui);
+
+  ui.querySelector('input').addEventListener('change', async e=>{
+    const f = e.target.files[0]; if(!f) return;
+    setMedia(slot, URL.createObjectURL(f), type);
+    try { await MediaDB.set(key, f); toast('Saved ✔'); } catch(err){ toast('Applied (could not save for next visit)'); }
+    e.target.value = '';
+  });
+  ui.querySelector('button').addEventListener('click', async ()=>{
+    clearMedia(slot);
+    try { await MediaDB.del(key); } catch(err){}
+    toast('Removed');
+  });
+
+  if(slot.dataset.src) setMedia(slot, slot.dataset.src, type);
+  MediaDB.get(key).then(blob=>{ if(blob) setMedia(slot, URL.createObjectURL(blob), type); }).catch(()=>{});
+}
+document.querySelectorAll('.media-slot').forEach(initSlot);
+
+/* Edit mode toggle */
+const editBtn = document.getElementById('editBtn'), editLabel = document.getElementById('editLabel');
+editBtn.addEventListener('click', ()=>{
+  const on = document.body.classList.toggle('edit');
+  editLabel.textContent = on ? 'Done editing' : 'Edit media';
+  toast(on ? 'Edit mode: use the Upload buttons on the dashed areas' : 'Edit mode off');
+});
+
+/* Lightbox */
+const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lightboxImg');
+document.getElementById('galleryGrid').addEventListener('click', e=>{
+  if(document.body.classList.contains('edit')) return;
+  const img = e.target.closest('.gallery-item')?.querySelector(':scope > img.media-el');
+  if(!img) { toast('Click "Edit media" to upload a photo'); return; }
+  lbImg.src = img.src; lb.classList.remove('hidden'); lb.classList.add('flex');
+});
+lb.addEventListener('click', ()=>{ lb.classList.add('hidden'); lb.classList.remove('flex'); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') lb.click(); });
+
+/* Tour video controls */
+const tourVideo = ()=> document.querySelector('[data-key="tour-video"] > video.media-el');
+document.getElementById('tourMute').addEventListener('click', e=>{
+  const v = tourVideo(); if(!v) return;
+  v.muted = !v.muted; e.currentTarget.textContent = v.muted ? '🔇' : '🔊';
+});
+document.getElementById('tourFs').addEventListener('click', ()=>{
+  const v = tourVideo(); if(!v) return;
+  (v.requestFullscreen || v.webkitRequestFullscreen || (()=>{})).call(v);
+});
+
+/* ---------- Booking form ---------- */
+const dateInput = document.getElementById('date');
+dateInput.min = new Date().toISOString().split('T')[0];
+document.getElementById('bookingForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name = document.getElementById('name'), phone = document.getElementById('phone'), date = document.getElementById('date');
+  const errs = document.querySelectorAll('#bookingForm .err');
+  let ok = true;
+  const phoneOk = /^[+\d][\d\s-]{7,}$/.test(phone.value.trim());
+  [[name, !!name.value.trim()],[phone, phoneOk],[date, !!date.value]].forEach(([el,valid],i)=>{
+    errs[i].classList.toggle('hidden', valid);
+    el.classList.toggle('border-rose-400', !valid);
+    if(!valid) ok = false;
+  });
+  if(!ok){ toast('Please complete the required fields'); return; }
+  const msg = `Hi ${BIZ_NAME}, I'd like to place an order.\n\n` +
+    `*Name:* ${name.value.trim()}\n*WhatsApp:* ${phone.value.trim()}\n*Deal:* ${document.getElementById('deal').value}\n` +
+    `*Order type:* ${document.getElementById('mode').value}\n*Pax:* ${document.getElementById('pax').value}\n` +
+    `*Date:* ${date.value}\n*Address / notes:* ${document.getElementById('msg').value.trim() || '-'}`;
+  toast('Opening WhatsApp…');
+  window.open(waLink(msg), '_blank', 'noopener');
+});
+
+/* ---------- Testimonials slider ---------- */
+const tWrap = document.getElementById('tSlides'), tDots = document.getElementById('tDots');
+tWrap.innerHTML = testimonials.map((t,i)=>`
+  <div class="t-slide absolute inset-0 transition-all duration-700 ${i===0?'opacity-100':'opacity-0 pointer-events-none translate-x-6'}">
+    <div class="bg-cocoa-900 border border-cocoa-800 rounded-3xl shadow-xl p-10">
+      <div class="text-5xl text-flame-400 leading-none">“</div>
+      <p class="text-lg md:text-xl text-cocoa-100 italic readable">${t.text}</p>
+      <div class="mt-5 text-amber-400 text-xl">${'★'.repeat(t.stars)}</div>
+      <p class="mt-1 font-bold text-white">${t.name}</p>
+    </div>
+  </div>`).join('');
+tDots.innerHTML = testimonials.map((_,i)=>`<button aria-label="Slide ${i+1}" class="t-dot h-3 rounded-full transition-all ${i===0?'w-8 bg-flame-500':'w-3 bg-cocoa-700 hover:bg-flame-400'}"></button>`).join('');
+let tIdx = 0, tTimer;
+function showT(i){
+  tIdx = (i + testimonials.length) % testimonials.length;
+  document.querySelectorAll('.t-slide').forEach((s,k)=>{
+    s.className = `t-slide absolute inset-0 transition-all duration-700 ${k===tIdx?'opacity-100':'opacity-0 pointer-events-none translate-x-6'}`;
+  });
+  document.querySelectorAll('.t-dot').forEach((d,k)=>{
+    d.className = `t-dot h-3 rounded-full transition-all ${k===tIdx?'w-8 bg-flame-500':'w-3 bg-cocoa-700 hover:bg-flame-400'}`;
+  });
+}
+const autoT = ()=>{ clearInterval(tTimer); tTimer = setInterval(()=>showT(tIdx+1), 5000); };
+document.getElementById('tPrev').onclick = ()=>{ showT(tIdx-1); autoT(); };
+document.getElementById('tNext').onclick = ()=>{ showT(tIdx+1); autoT(); };
+document.querySelectorAll('.t-dot').forEach((d,i)=>d.onclick=()=>{ showT(i); autoT(); });
+autoT();
+
+/* ---------- FAQ accordion ---------- */
+document.getElementById('faqList').innerHTML = faqs.map(f=>`
+  <div class="faq reveal bg-cocoa-900 border border-cocoa-800 rounded-2xl shadow-sm hover:border-flame-500/40 transition">
+    <button class="faq-btn w-full flex justify-between items-center gap-4 text-left px-6 py-5 font-semibold text-white">
+      <span>${f.q}</span><span class="faq-icon shrink-0 w-8 h-8 rounded-full bg-flame-500/15 text-flame-400 grid place-items-center text-xl transition-transform duration-300">+</span>
+    </button>
+    <div class="faq-content px-6"><p class="pb-5 text-cocoa-300 text-sm readable">${f.a}</p></div>
+  </div>`).join('');
+document.querySelectorAll('.faq-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  const item = btn.parentElement, content = item.querySelector('.faq-content'), icon = item.querySelector('.faq-icon');
+  const open = content.style.maxHeight && content.style.maxHeight !== '0px';
+  document.querySelectorAll('.faq').forEach(o=>{ o.querySelector('.faq-content').style.maxHeight='0px'; o.querySelector('.faq-icon').style.transform='rotate(0)'; });
+  if(!open){ content.style.maxHeight = content.scrollHeight+'px'; icon.style.transform='rotate(45deg)'; }
+}));
+
+/* ---------- Countdown ---------- */
+(function(){
+  const el = document.getElementById('countdown');
+  const end = new Date(); end.setDate(end.getDate()+2); end.setHours(23,59,59,999);
+  function tick(){
+    const diff = end - new Date();
+    if(diff <= 0){ el.textContent = '00:00:00'; return; }
+    const h = String(Math.floor(diff%86400000/3600000)).padStart(2,'0');
+    const m = String(Math.floor(diff%3600000/60000)).padStart(2,'0');
+    const s = String(Math.floor(diff%60000/1000)).padStart(2,'0');
+    el.textContent = `${h}:${m}:${s}`;
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+/* ---------- Counters ---------- */
+const cObs = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(!en.isIntersecting) return;
+    const el = en.target, target = +el.dataset.target; let cur = 0;
+    const step = Math.max(1, Math.ceil(target/80));
+    const iv = setInterval(()=>{ cur += step; if(cur>=target){ cur=target; clearInterval(iv);} el.textContent = cur.toLocaleString(); }, 20);
+    cObs.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('.counter').forEach(c=>cObs.observe(c));
+
+/* ---------- Reveal on scroll ---------- */
+const rObs = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); rObs.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+
+/* ---------- Mobile menu ---------- */
+const mm = document.getElementById('mobileMenu');
+document.getElementById('menuBtn').onclick = ()=> mm.classList.toggle('hidden');
+document.querySelectorAll('.mnav').forEach(a=>a.onclick=()=>mm.classList.add('hidden'));
+
+/* ---------- Scroll effects ---------- */
+const prog = document.getElementById('progress'), toTop = document.getElementById('toTop'), nav = document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  const h = document.documentElement;
+  prog.style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  const show = h.scrollTop > 500;
+  toTop.classList.toggle('opacity-0',!show); toTop.classList.toggle('pointer-events-none',!show);
+  nav.classList.toggle('shadow-lg', h.scrollTop>20);
+});
+toTop.onclick = ()=> window.scrollTo({top:0,behavior:'smooth'});
+
+/* ---------- Active nav link ---------- */
+const secs = [...document.querySelectorAll('section[id]')], links = [...document.querySelectorAll('.nav-link')];
+window.addEventListener('scroll',()=>{
+  let cur = 'home';
+  secs.forEach(s=>{ if(window.scrollY >= s.offsetTop-140) cur = s.id; });
+  links.forEach(l=>l.classList.toggle('text-flame-400', l.getAttribute('href')==='#'+cur));
+});
+
+/* ---------- Open/closed badge ---------- */
+(function(){
+  const now = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kuala_Lumpur'}));
+  const d = now.getDay(), hr = now.getHours()+now.getMinutes()/60;
+  const open = hr >= 11 && hr < 22;
+  const b = document.getElementById('openStatus');
+  b.textContent = open?'Open now':'Closed now';
+  b.className = 'ml-2 text-xs px-2 py-1 rounded-full '+(open?'bg-herb-500/20 text-herb-400':'bg-rose-500/20 text-rose-400');
+})();
+
+/* ---------- Newsletter ---------- */
+document.getElementById('newsForm').addEventListener('submit',e=>{ e.preventDefault(); document.getElementById('newsMsg').classList.remove('hidden'); e.target.reset(); });
+
+/* ---------- Toast ---------- */
+let toastT;
+function toast(msg){
+  const t = document.getElementById('toast'); t.textContent = msg;
+  t.style.transform = 'translate(-50%, 0)'; clearTimeout(toastT);
+  toastT = setTimeout(()=> t.style.transform = 'translate(-50%, -6rem)', 2500);
+}
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
+```
