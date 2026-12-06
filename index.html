@@ -448,6 +448,17 @@
             <input id="date" name="date" required type="date" aria-describedby="dateErr" class="w-full rounded-xl bg-ink-900 border border-ink-700 text-white px-4 py-3 focus:ring-2 focus:ring-brand-400 hover:border-brand-500 transition" />
             <p id="dateErr" class="err hidden text-xs text-rose-400 mt-1" role="alert"></p>
           </div>
+          <div>
+          <label class="block text-sm font-semibold text-ink-200 mb-1" for="style">Preferred look</label>
+          <select id="style" name="style" class="w-full rounded-xl bg-ink-900 border border-ink-700 text-white px-4 py-3 focus:ring-2 focus:ring-brand-400 hover:border-brand-500 transition">
+            <option>Not sure, recommend for me</option>
+            <option>Theme 1</option>
+            <option>Theme 2</option>
+            <option>Theme 3</option>
+            <option>Theme 4</option>
+            <option>Theme 5</option>
+          </select>
+        </div>
         </div>
         <div>
           <div class="flex justify-between"><label class="block text-sm font-semibold text-ink-200 mb-1" for="msg">What are you promoting? (optional)</label><span id="msgCount" class="text-xs text-ink-500">0/500</span></div>
@@ -704,14 +715,14 @@ const faqs = [
   { q:'What if I need changes after launch?', a:'Launch includes 1 revision round, Convert includes 2, and Scale includes 30 days of post-launch support for tweaks and fixes.' },
 ];
 const galleryItems = [
-  { e:'🦷', t:'Dental Clinic',     c:'from-brand-600 to-cyan-600',    href:'demo/car.html' },
-  { e:'💇', t:'Salon Booking',     c:'from-pink-600 to-rose-600',     href:'demo/cli.html' },
-  { e:'🍜', t:'F&B Promo',         c:'from-amber-500 to-orange-600',  href:'demo/fnb.html' },
-  { e:'🏠', t:'Property Lead Gen', c:'from-emerald-600 to-teal-600',  href:'demo/hom.html' },
-  { e:'📚', t:'Tuition Centre',    c:'from-sky-500 to-indigo-600',    href:'demo/car.html' },
-  { e:'🔧', t:'Workshop Booking',  c:'from-violet-500 to-purple-700', href:'demo/car.html' },
-  { e:'🛍️', t:'E-com Offer',       c:'from-lime-600 to-emerald-700',  href:'demo/car.html' },
-  { e:'💪', t:'Gym Trial',         c:'from-fuchsia-500 to-rose-600',  href:'demo/car.html' },
+  { e:'🦷', t:'Dental Clinic', s:'Theme 1', c:'from-brand-600 to-cyan-600', href:'demo/car.html' }, 
+  { e:'💇', t:'Salon Booking', s:'Theme 2',     c:'from-pink-600 to-rose-600',     href:'demo/cli.html' },
+  { e:'🍜', t:'F&B Promo', s:'Theme 3',         c:'from-amber-500 to-orange-600',  href:'demo/fnb.html' },
+  { e:'🏠', t:'Property Lead Gen', s:'Theme 4', c:'from-emerald-600 to-teal-600',  href:'demo/hom.html' },
+  { e:'📚', t:'Tuition Centre', s:'Theme 5',    c:'from-sky-500 to-indigo-600',    href:'demo/car.html' },
+  { e:'🔧', t:'Workshop Booking', s:'Theme 6',  c:'from-violet-500 to-purple-700', href:'demo/car.html' },
+  { e:'🛍️', t:'E-com Offer', s:'Theme 7',       c:'from-lime-600 to-emerald-700',  href:'demo/car.html' },
+  { e:'💪', t:'Gym Trial',, s:'Theme 8',         c:'from-fuchsia-500 to-rose-600',  href:'demo/car.html' },
 ];
 
 /* ---------- render: packages select, process, FAQ, gallery ---------- */
@@ -728,8 +739,7 @@ $('#processGrid').innerHTML = steps.map(s=>`
 
 $('#galleryGrid').innerHTML = galleryItems.map((g,i)=>`
   <div class="gallery-item group relative aspect-square rounded-3xl overflow-hidden bg-gradient-to-br ${g.c} grid place-items-center hover:scale-[1.03] hover:shadow-2xl transition duration-300" data-media="gallery" data-index="${i}" data-type="image" data-alt="${esc(g.t)} sample landing page">
-    <div class="text-center text-white relative z-0"><div class="text-5xl" aria-hidden="true">${g.e}</div><p class="mt-2 font-semibold">${g.t}</p></div>
-    <span class="absolute top-3 left-3 z-20 bg-black/60 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">Sample build</span>
+<div class="text-center text-white relative z-0"><div class="text-5xl" aria-hidden="true">${g.e}</div><p class="mt-2 font-semibold">${g.t}</p>${g.s ? `<p class="text-xs text-white/80 mt-1">${esc(g.s)}</p>` : ''}</div>    <span class="absolute top-3 left-3 z-20 bg-black/60 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">Sample build</span>
     ${g.href ? `<a href="${esc(g.href)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="absolute bottom-3 left-3 right-3 z-20 bg-white text-ink-950 text-xs font-bold text-center py-2 rounded-full hover:bg-brand-300 transition">View live demo →</a>` : ''}
   </div>`).join('');
 
