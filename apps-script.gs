@@ -39,7 +39,7 @@ function doPost(e) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(kickoff)) return out_({ ok: false, error: 'date' });
     if (d.consent !== true) return out_({ ok: false, error: 'consent' });
     if (ALLOWED_PACKAGES.indexOf(String(d.package)) === -1) return out_({ ok: false, error: 'package' });
-
+    const style = ALLOWED_STYLES.indexOf(String(d.style)) === -1 ? '' : String(d.style);
     const sheet = getSheet_();
     sheet.appendRow([
       new Date(),
@@ -57,6 +57,10 @@ function doPost(e) {
       str_(d.utm_medium, 60),
       str_(d.utm_campaign, 80),
       'New'
+      str_(d.utm_campaign, 80),
+      'New',
+      style
+    ]);
     ]);
 
     if (NOTIFY_EMAIL) {
