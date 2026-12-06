@@ -613,12 +613,12 @@ const CONFIG = {
 };
 /* Real files go in an assets/ folder next to this HTML. Leave "" to show the built-in placeholder. */
 const MEDIA = {
-  heroVideo: "assets/tour.mp4",        // e.g. "assets/hero.mp4"   (MP4/H.264, under ~5 MB, no sound needed)
-  heroImage: "assets/dental.webp",        // e.g. "assets/hero.webp"  (WebP/JPG, under ~300 KB)
-  tourVideo: "assets/tour.mp4",        // e.g. "assets/tour.mp4"   (section stays hidden until set)
-  tourPoster: "assets/dental.webp",       // e.g. "assets/tour-poster.webp"
+  heroVideo: "",        // e.g. "assets/hero.mp4"   (MP4/H.264, under ~5 MB, no sound needed)
+  heroImage: "",        // e.g. "assets/hero.webp"  (WebP/JPG, under ~300 KB)
+  tourVideo: "",        // e.g. "assets/tour.mp4"   (section stays hidden until set)
+  tourPoster: "",       // e.g. "assets/tour-poster.webp"
   gallery: [
-    "assets/dental.webp",
+    "assets/ob-image.webp",
   ]           // up to 8 images in order: ["assets/dental.webp", ...]
 };
 /* Add REAL testimonials only (with permission). While empty, the Reviews section is removed. */
@@ -701,14 +701,14 @@ const faqs = [
   { q:'What if I need changes after launch?', a:'Launch includes 1 revision round, Convert includes 2, and Scale includes 30 days of post-launch support for tweaks and fixes.' },
 ];
 const galleryItems = [
-  { e:'🦷', t:'Dental Clinic', c:'from-brand-600 to-cyan-600' },
-  { e:'💇', t:'Salon Booking', c:'from-pink-600 to-rose-600' },
-  { e:'🍜', t:'F&B Promo', c:'from-amber-500 to-orange-600' },
-  { e:'🏠', t:'Property Lead Gen', c:'from-emerald-600 to-teal-600' },
-  { e:'📚', t:'Tuition Centre', c:'from-sky-500 to-indigo-600' },
-  { e:'🔧', t:'Workshop Booking', c:'from-violet-500 to-purple-700' },
-  { e:'🛍️', t:'E-com Offer', c:'from-lime-600 to-emerald-700' },
-  { e:'💪', t:'Gym Trial', c:'from-fuchsia-500 to-rose-600' },
+  { e:'🦷', t:'Dental Clinic',     c:'from-brand-600 to-cyan-600',    href:'demo/car.html' },
+  { e:'💇', t:'Salon Booking',     c:'from-pink-600 to-rose-600',     href:'demo/cli.html' },
+  { e:'🍜', t:'F&B Promo',         c:'from-amber-500 to-orange-600',  href:'demo/fnb.html' },
+  { e:'🏠', t:'Property Lead Gen', c:'from-emerald-600 to-teal-600',  href:'demo/hom.html' },
+  { e:'📚', t:'Tuition Centre',    c:'from-sky-500 to-indigo-600',    href:'demo/car.html' },
+  { e:'🔧', t:'Workshop Booking',  c:'from-violet-500 to-purple-700', href:'demo/car.html' },
+  { e:'🛍️', t:'E-com Offer',       c:'from-lime-600 to-emerald-700',  href:'demo/car.html' },
+  { e:'💪', t:'Gym Trial',         c:'from-fuchsia-500 to-rose-600',  href:'demo/car.html' },
 ];
 
 /* ---------- render: packages select, process, FAQ, gallery ---------- */
@@ -727,6 +727,7 @@ $('#galleryGrid').innerHTML = galleryItems.map((g,i)=>`
   <div class="gallery-item group relative aspect-square rounded-3xl overflow-hidden bg-gradient-to-br ${g.c} grid place-items-center hover:scale-[1.03] hover:shadow-2xl transition duration-300" data-media="gallery" data-index="${i}" data-type="image" data-alt="${esc(g.t)} sample landing page">
     <div class="text-center text-white relative z-0"><div class="text-5xl" aria-hidden="true">${g.e}</div><p class="mt-2 font-semibold">${g.t}</p></div>
     <span class="absolute top-3 left-3 z-20 bg-black/60 text-white text-[11px] font-bold px-2.5 py-1 rounded-full">Sample build</span>
+    ${g.href ? `<a href="${esc(g.href)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="absolute bottom-3 left-3 right-3 z-20 bg-white text-ink-950 text-xs font-bold text-center py-2 rounded-full hover:bg-brand-300 transition">View live demo →</a>` : ''}
   </div>`).join('');
 
 $('#faqList').innerHTML = faqs.map((f,i)=>`
