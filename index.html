@@ -448,8 +448,8 @@
             <p id="dateErr" class="err hidden text-xs text-rose-400 mt-1" role="alert"></p>
           </div>
           <div>
-          <label class="block text-sm font-semibold text-ink-200 mb-1" for="style">Preferred look</label>
-          <select id="style" name="style" class="w-full rounded-xl bg-ink-900 border border-ink-700 text-white px-4 py-3 focus:ring-2 focus:ring-brand-400 hover:border-brand-500 transition">
+          <label class="block text-sm font-semibold text-ink-200 mb-1" for="theme">Preferred look</label>
+          <select id="theme" name="theme" class="w-full rounded-xl bg-ink-900 border border-ink-700 text-white px-4 py-3 focus:ring-2 focus:ring-brand-400 hover:border-brand-500 transition">
             <option>Not sure, recommend for me</option>
             <option>Theme 1</option>
             <option>Theme 2</option>
@@ -941,7 +941,7 @@ form.addEventListener('submit', async e=>{
     name: $('#name').value.trim(), phone,
     business: $('#business').value, package: pkg.title+' — '+pkg.price, platform: $('#platform').value,
     kickoff: dateInput.value, message: $('#msg').value.trim(), consent: true,
-    style: $('#style').value,
+    theme: $('#theme').value,
     page: location.origin + location.pathname,
     utm_source: qs.get('utm_source')||'', utm_medium: qs.get('utm_medium')||'', utm_campaign: qs.get('utm_campaign')||'',
     website: ''
@@ -951,7 +951,7 @@ form.addEventListener('submit', async e=>{
 
   const msg = `Hi ${CONFIG.BIZ_NAME}, I'd like to book a landing page build.\n\n` +
     `*Ref:* ${ref}\n*Name:* ${payload.name}\n*WhatsApp:* ${payload.phone}\n*Business:* ${payload.business}\n` +
-`*Package:* ${payload.package}\n*Ad platform:* ${payload.platform}\n*Preferred look:* ${payload.style}\n*Kickoff date:* ${payload.kickoff}\n*Promo details:* ${payload.message || '-'}`;  const url = waLink(msg);
+`*Package:* ${payload.package}\n*Ad platform:* ${payload.platform}\n*Preferred look:* ${payload.theme}\n*Kickoff date:* ${payload.kickoff}\n*Promo details:* ${payload.message || '-'}`;  const url = waLink(msg);
   if(waTab){ try{ waTab.opener = null; waTab.location.href = url; }catch(_){ } }
 
   sessionStorage.setItem('lf_last', JSON.stringify({phone, t:Date.now(), ref, url}));
