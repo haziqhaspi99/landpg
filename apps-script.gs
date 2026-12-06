@@ -11,11 +11,11 @@
 const SHEET_NAME   = 'Bookings';   // tab name; created automatically if missing
 const NOTIFY_EMAIL = '';           // optional: an email to alert on every new booking ('' = off)
 const ALLOWED_PACKAGES = ['Launch — RM 1,200', 'Convert — RM 2,400', 'Scale — RM 4,800'];
-const ALLOWED_STYLES = ['Not sure, recommend for me', 'Theme 1', 'Theme 2', 'Theme 3', 'Theme 4', 'Theme 5', 'Theme 6'];
+const ALLOWED_THEMES = ['Not sure, recommend for me', 'Theme 1', 'Theme 2', 'Theme 3', 'Theme 4', 'Theme 5', 'Theme 6'];
 
 const HEADERS = [
   'Received', 'Ref', 'Name', 'WhatsApp', 'Business', 'Package', 'Ad platform',
-  'Kickoff', 'Message', 'Consent', 'Page', 'utm_source', 'utm_medium', 'utm_campaign', 'Status', 'Preferred look'
+  'Kickoff', 'Message', 'Consent', 'Page', 'utm_source', 'utm_medium', 'utm_campaign', 'Status', 'Theme'
 ];
 
 function doPost(e) {
@@ -34,12 +34,12 @@ function doPost(e) {
     const name = str_(d.name, 60);
     const phone = String(d.phone || '').replace(/\D/g, '');
     const kickoff = String(d.kickoff || '');
+    const theme = ALLOWED_THEMES.indexOf(String(d.theme)) === -1 ? '' : String(d.theme);
     if (name.length < 2) return out_({ ok: false, error: 'name' });
     if (!/^601\d{8,9}$/.test(phone)) return out_({ ok: false, error: 'phone' });
     if (!/^\d{4}-\d{2}-\d{2}$/.test(kickoff)) return out_({ ok: false, error: 'date' });
     if (d.consent !== true) return out_({ ok: false, error: 'consent' });
     if (ALLOWED_PACKAGES.indexOf(String(d.package)) === -1) return out_({ ok: false, error: 'package' });
-    const style = ALLOWED_STYLES.indexOf(String(d.style)) === -1 ? '' : String(d.style); 
 
     const sheet = getSheet_();
     sheet.appendRow([
@@ -58,7 +58,7 @@ function doPost(e) {
       str_(d.utm_medium, 60),
       str_(d.utm_campaign, 80),
       'New',
-      style
+      theme
     ]);
 
  
@@ -68,7 +68,7 @@ function doPost(e) {
         'New booking request: ' + name,
         'Ref: ' + str_(d.id, 30) + '\nName: ' + name + '\nWhatsApp: ' + phone +
         '\nPackage: ' + str_(d.package, 40) + '\nKickoff: ' + kickoff +
-        '\nPreferred look: ' + style
+        '\nTheme: ' + theme
 
       );
     }
