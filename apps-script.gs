@@ -39,7 +39,7 @@ function doPost(e) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(kickoff)) return out_({ ok: false, error: 'date' });
     if (d.consent !== true) return out_({ ok: false, error: 'consent' });
     if (ALLOWED_PACKAGES.indexOf(String(d.package)) === -1) return out_({ ok: false, error: 'package' });
-    const style = ALLOWED_STYLES.indexOf(String(d.style)) === -1 ? '' : String(d.style);
+    const style = ALLOWED_STYLES.indexOf(String(d.style)) === -1 ? '' : String(d.style); 
 
     const sheet = getSheet_();
     sheet.appendRow([
@@ -61,16 +61,7 @@ function doPost(e) {
       style
     ]);
 
-    if (NOTIFY_EMAIL) {
-      MailApp.sendEmail(
-        NOTIFY_EMAIL,
-        'New booking request: ' + name,
-        'Ref: ' + str_(d.id, 30) + '\nName: ' + name + '\nWhatsApp: ' + phone +
-        '\nPackage: ' + str_(d.package, 40) + '\nKickoff: ' + kickoff +
-        '\nPreferred look: ' + style
-      );
-    }
-
+ 
     if (NOTIFY_EMAIL) {
       MailApp.sendEmail(
         NOTIFY_EMAIL,
