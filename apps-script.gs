@@ -11,10 +11,11 @@
 const SHEET_NAME   = 'Bookings';   // tab name; created automatically if missing
 const NOTIFY_EMAIL = '';           // optional: an email to alert on every new booking ('' = off)
 const ALLOWED_PACKAGES = ['Launch — RM 1,200', 'Convert — RM 2,400', 'Scale — RM 4,800'];
+const ALLOWED_STYLES = ['Not sure, recommend for me', 'Theme 1', 'Theme 2', 'Theme 3', 'Theme 4', 'Theme 5', 'Theme 6'];
 
 const HEADERS = [
   'Received', 'Ref', 'Name', 'WhatsApp', 'Business', 'Package', 'Ad platform',
-  'Kickoff', 'Message', 'Consent', 'Page', 'utm_source', 'utm_medium', 'utm_campaign', 'Status'
+  'Kickoff', 'Message', 'Consent', 'Page', 'utm_source', 'utm_medium', 'utm_campaign', 'Status', 'Preferred look'
 ];
 
 function doPost(e) {
