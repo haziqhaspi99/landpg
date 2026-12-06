@@ -784,13 +784,24 @@ lb.addEventListener('click',closeLb);
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(!lb.classList.contains('hidden')) closeLb(); closeMenu(); } });
 
 /* tour video: native controls, loads only when the visitor presses play */
+/* tour video: autoplays muted, loops, and pauses when scrolled out of view */
 if(MEDIA.tourVideo){
   $('#tour').hidden = false;
   const v = document.createElement('video');
-  v.controls = true; v.preload = 'none'; v.playsInline = true; v.className = 'absolute inset-0 w-full h-full object-cover';
+  v.controls = true; v.loop = true; v.muted = true; v.playsInline = true;
+  v.setAttribute('muted',''); v.setAttribute('playsinline','');
+  v.className = 'absolute inset-0 w-full h-full object-cover';
   if(MEDIA.tourPoster) v.poster = MEDIA.tourPoster;
-  v.src = MEDIA.tourVideo; v.setAttribute('aria-label','Landing page walkthrough video');
+  v.setAttribute('aria-label','Landing page walkthrough video');
+  const auto = !reduceMotion && !saveData;      // respect visitors who opt out of motion or data use
+  v.preload = auto ? 'metadata' : 'none';
+  v.src = MEDIA.tourVideo;
   $('#tourWrap').appendChild(v);
+  if(auto){
+    new IntersectionObserver(([en])=>{
+      if(en.isIntersecting){ v.play().catch(()=>{}); } else { v.pause(); }
+    },{threshold:.4}).observe(v);
+  }
 }
 
 /* ---------- testimonials (only real ones) ---------- */
