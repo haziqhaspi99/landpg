@@ -69,6 +69,7 @@ function doPost(e) {
         'New booking request: ' + name,
         'Ref: ' + str_(d.id, 30) + '\nName: ' + name + '\nWhatsApp: ' + phone +
         '\nPackage: ' + str_(d.package, 40) + '\nKickoff: ' + kickoff
+        '\nPreferred look: ' + style
       );
     }
     return out_({ ok: true, id: str_(d.id, 30) });
