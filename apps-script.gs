@@ -26,7 +26,7 @@ function doPost(e) {
     if (!raw || raw.length > 5000) return out_({ ok: false, error: 'bad_request' });
 
     const d = JSON.parse(raw);
-
+    console.log(JSON.stringify(d));
     // honeypot filled in = bot. Say OK, store nothing.
     if (d.website) return out_({ ok: true });
 
