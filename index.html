@@ -14,7 +14,8 @@
 <meta property="og:url" content="https://zeeqco.com/" />
 <meta property="og:image" content="https://zeeqco.com/assets/og-image.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d426ff'/%3E%3Ctext x='32' y='44' font-size='38' font-weight='800' text-anchor='middle' fill='white' font-family='Arial'%3EL%3C/text%3E%3C/svg%3E" />
+<link rel="icon" type="image/jpeg" href="assets/logo1.jpg?v=2" />
+<link rel="apple-touch-icon" href="assets/logo1.jpg?v=2" />
 
 <!-- Tailwind CSS v4 Browser CDN (for production speed, compile CSS later — see SETUP.md) -->
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -54,6 +55,36 @@
     @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
     @keyframes glow { 0%,100%{box-shadow:0 0 20px rgba(212,38,255,.35)} 50%{box-shadow:0 0 48px rgba(212,38,255,.75)} }
   }
+
+  /* About image — gentle float + hover tilt */
+.about-img {
+  will-change: transform;
+  transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s ease;
+}
+.about-img:hover {
+  box-shadow: 0 25px 60px -12px rgba(212,38,255,.55);
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-img { animation: none !important; }
+}
+
+/* Hero image — animate on hover only */
+.hero-hover .media-el {
+  transition: transform .6s cubic-bezier(.2,.8,.2,1),
+              filter    .6s ease,
+              box-shadow .6s ease;
+  will-change: transform;
+  transform-origin: center;
+}
+.hero-hover:hover .media-el {
+  transform: scale(1.06) rotate(1.5deg);
+  filter: brightness(1.08) saturate(1.15);
+  box-shadow: 0 30px 70px -20px rgba(212,38,255,.55);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-hover .media-el { transition: none !important; }
+  .hero-hover:hover .media-el { transform: none; filter: none; }
+}
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -102,7 +133,7 @@
   <div class="max-w-[110rem] mx-auto px-6 py-2 flex justify-between">
     <div class="flex gap-6">
       <span>📍 Remote build studio — serving all of Malaysia</span>
-      <span>🕘 Mon–Sat: 10:00am – 7:00pm (MYT)</span>
+      <span>🕘 Mon–Fri: 10:00am – 7:00pm · Sat: 10:00am – 2:00pm (MYT)</span>
     </div>
     <div class="flex gap-6">
       <a data-cfg="phone" href="#" class="hover:text-brand-300 transition">📞 <span data-cfg-text="phone"></span></a>
@@ -122,6 +153,7 @@
       <li><a href="#home" class="nav-link hover:text-brand-400 transition">Home</a></li>
       <li><a href="#packages" class="nav-link hover:text-brand-400 transition">Packages</a></li>
       <li><a href="#why" class="nav-link hover:text-brand-400 transition">Why Us</a></li>
+      <li><a href="#about" class="nav-link hover:text-brand-400 transition">About</a></li>
       <li><a href="#process" class="nav-link hover:text-brand-400 transition">Process</a></li>
       <li><a href="#results" class="nav-link hover:text-brand-400 transition">Samples</a></li>
       <li data-reviews><a href="#testimonials" class="nav-link hover:text-brand-400 transition">Reviews</a></li>
@@ -144,6 +176,7 @@
       <a href="#home" class="mnav py-3 hover:text-brand-400">Home</a>
       <a href="#packages" class="mnav py-3 hover:text-brand-400">Packages</a>
       <a href="#why" class="mnav py-3 hover:text-brand-400">Why Us</a>
+      <a href="#about" class="mnav py-3 hover:text-brand-400">About</a>
       <a href="#process" class="mnav py-3 hover:text-brand-400">Process</a>
       <a href="#results" class="mnav py-3 hover:text-brand-400">Samples</a>
       <a data-reviews href="#testimonials" class="mnav py-3 hover:text-brand-400">Reviews</a>
@@ -193,8 +226,8 @@
       <div class="relative w-full max-w-xl">
         <div class="absolute inset-0 rounded-[2.5rem] bg-gradient-to-br from-brand-500 to-cyan-400 rotate-3 opacity-60 blur-sm" aria-hidden="true"></div>
         <!-- optional hero image: set MEDIA.heroImage in CONFIG -->
-        <div class="relative rounded-[2.5rem] bg-ink-900 border border-ink-800 shadow-2xl overflow-hidden" data-media="heroImage" data-type="image" data-alt="Example mobile landing page preview">
-          <div class="flex items-center gap-2 px-5 py-3 border-b border-ink-800 bg-ink-950" aria-hidden="true">
+          <div class="hero-hover relative rounded-[2.5rem] bg-ink-900 border border-ink-800 shadow-2xl overflow-hidden" data-media="heroImage" data-type="image" data-alt="Example mobile landing page preview">
+                <div class="flex items-center gap-2 px-5 py-3 border-b border-ink-800 bg-ink-950" aria-hidden="true">
             <span class="w-3 h-3 rounded-full bg-rose-500"></span>
             <span class="w-3 h-3 rounded-full bg-amber-400"></span>
             <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
@@ -339,6 +372,73 @@
     </div>
   </div>
 </section>
+
+
+
+<!-- About / Founder -->
+<section id="about" class="py-24 bg-ink-900 relative overflow-hidden">
+  <div class="blob absolute -top-20 right-0 w-80 h-80 bg-brand-500/10 rounded-full" aria-hidden="true"></div>
+  <div class="relative max-w-[110rem] mx-auto px-6 lg:px-12 grid lg:grid-cols-2 gap-16 items-center">
+
+    <!-- Photo / visual -->
+    <div class="reveal relative flex justify-center lg:justify-start">
+      <div class="relative w-full max-w-sm">
+        <div class="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-brand-500 to-cyan-400 rotate-3 opacity-60 blur-sm" aria-hidden="true"></div>
+        <!-- Replace src with your real photo. Keep it under ~200 KB, square-ish (e.g. 800x800). -->
+        <img src="assets/my.png" alt="Haziq, founder of ZeeqCo MY"
+         width="800" height="800" loading="lazy" decoding="async"
+         onerror="this.style.display='none'"
+         class="about-img relative w-full aspect-square object-cover rounded-[2rem] border border-ink-800 shadow-2xl animate-float transition-transform duration-500 ease-out hover:scale-105 hover:rotate-2" />
+
+        <div class="absolute -bottom-4 -right-4 glass border border-ink-700 shadow-xl rounded-2xl px-4 py-3 flex items-center gap-3 animate-float" aria-hidden="true">
+          <span class="w-10 h-10 rounded-full bg-brand-500/20 grid place-items-center">🇲🇾</span>
+          <div><div class="text-xs text-ink-400">Based in</div><div class="font-bold text-white">Shah Alam, Selangor</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Copy -->
+    <div class="reveal">
+      <span class="text-brand-400 font-bold tracking-wider uppercase text-sm">About</span>
+      <h2 class="mt-3 text-3xl md:text-4xl font-extrabold text-white">Hi, I'm Haziq — the person behind ZeeqCo MY.</h2>
+      <p class="mt-5 text-ink-300">
+        I build landing pages for Malaysian SMEs that need ad clicks to turn into real WhatsApp conversations — not just page views. No agency layers, no account managers, no monthly retainers. You talk to the person who codes your page.
+      </p>
+      <p class="mt-4 text-ink-300">
+        Every page is hand-coded for speed, built mobile-first, and wired to send leads straight to WhatsApp. Most builds go live in 4 days.
+      </p>
+
+      <!-- Quick facts -->
+      <ul class="mt-8 grid sm:grid-cols-3 gap-4">
+        <li class="bg-ink-950 border border-ink-800 rounded-2xl p-4">
+          <div class="text-2xl font-extrabold text-brand-400">4<span class="text-base"> days</span></div>
+          <p class="text-xs text-ink-400 mt-1">Target delivery</p>
+        </li>
+        <li class="bg-ink-950 border border-ink-800 rounded-2xl p-4">
+          <div class="text-2xl font-extrabold text-brand-400">1<span class="text-base"> person</span></div>
+          <p class="text-xs text-ink-400 mt-1">You deal direct</p>
+        </li>
+        <li class="bg-ink-950 border border-ink-800 rounded-2xl p-4">
+          <div class="text-2xl font-extrabold text-brand-400">0<span class="text-base"> retainers</span></div>
+          <p class="text-xs text-ink-400 mt-1">One-off builds</p>
+        </li>
+      </ul>
+
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a data-wa="Hi Haziq, I read your About section and want to know more about a landing page build." data-loc="about_cta" href="#" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5b] text-ink-950 font-bold px-6 py-3 rounded-full shadow-lg shadow-green-500/30 hover:-translate-y-0.5 transition">
+          💬 Chat with me directly
+        </a>
+        <a href="#packages" class="inline-flex items-center gap-2 bg-ink-950 border border-ink-700 text-white font-semibold px-6 py-3 rounded-full hover:border-brand-500/50 hover:-translate-y-0.5 transition">
+          See packages →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
 
 <!-- Process -->
 <section id="process" class="py-24 bg-ink-950 grid-lines">
@@ -518,9 +618,10 @@
         <div class="p-5 rounded-2xl bg-ink-900 border border-ink-800">
           <h3 class="font-semibold text-white mb-3">🕘 Studio Hours <span id="openStatus" class="ml-2 text-xs px-2 py-1 rounded-full"></span></h3>
           <table class="w-full text-sm text-ink-400">
-            <tr><td class="py-1">Monday – Friday</td><td class="text-right">10:00am – 7:00pm</td></tr>
-            <tr><td class="py-1">Saturday</td><td class="text-right">10:00am – 4:00pm</td></tr>
-            <tr><td class="py-1">Sunday &amp; Public Holiday</td><td class="text-right">Closed (WhatsApp replies next day)</td></tr>
+ <tr><td class="py-1">Monday – Friday</td><td class="text-right">10:00am – 7:00pm</td></tr>
+<tr><td class="py-1">Saturday</td><td class="text-right">10:00am – 2:00pm</td></tr>
+<tr><td class="py-1">Sunday &amp; Public Holiday</td><td class="text-right">Closed (replies next working day)</td></tr>
+
           </table>
         </div>
       </div>
@@ -626,20 +727,34 @@ const CONFIG = {
 };
 /* Real files go in an assets/ folder next to this HTML. Leave "" to show the built-in placeholder. */
 const MEDIA = {
-  heroVideo: "assets/tour.mp4",        // e.g. "assets/hero.mp4"   (MP4/H.264, under ~5 MB, no sound needed)
-  heroImage: "assets/dental.webp",        // e.g. "assets/hero.webp"  (WebP/JPG, under ~300 KB)
+  heroVideo: "assets/shake.mp4",        // e.g. "assets/hero.mp4"   (MP4/H.264, under ~5 MB, no sound needed)
+  heroImage: "assets/shake.avif",        // e.g. "assets/hero.webp"  (WebP/JPG, under ~300 KB)
   tourVideo: "assets/tour.mp4",        // e.g. "assets/tour.mp4"   (section stays hidden until set)
-  tourPoster: "",       // e.g. "assets/tour-poster.webp"
+  tourPoster: "assets/shake.jpg",       // e.g. "assets/tour-poster.webp"
   gallery: [
-    // "assets/dental.webp",
-    // "assets/dental.webp",
-    // "assets/dental.webp",
-    // "assets/dental.webp",     
+    "assets/cf1.png",
+    "assets/cf2.png",
+    "assets/cf3.png",
+    "assets/cf4.png",
+
   ]           // up to 8 images in order: ["assets/dental.webp", ...]
 };
-/* Add REAL testimonials only (with permission). While empty, the Reviews section is removed. */
-const TESTIMONIALS = [
-  // { name: "Client name, City", text: "Their real words…", stars: 5 }
+ const TESTIMONIALS = [
+  {
+    name: "Ariz H., Johor Bahru",
+    text: "Our old page took 6 seconds to load and people kept dropping off. ZeeqCo rebuilt it in 4 days and WhatsApp enquiries doubled in the first month. Best RM 2,400 we've spent on marketing.",
+    stars: 5
+  },
+  {
+    name: "Nur Sarah, Seremban ",
+    text: "I was paying an agency RM 800 every month for a page I didn't even own. Now I paid once, own the code, and the page is faster. Should have done this a year ago.",
+    stars: 5
+  },
+  {
+    name: "Hanees A., Ipoh",
+    text: "Haziq understood our parents' audience immediately. The BM copy option was worth it — sign-ups from TikTok ads went from 3 a week to 11.",
+    stars: 5
+  }
 ];
 
 /* ---------- helpers ---------- */
@@ -717,14 +832,10 @@ const faqs = [
   { q:'What if I need changes after launch?', a:'Launch includes 1 revision round, Convert includes 2, and Scale includes 30 days of post-launch support for tweaks and fixes.' },
 ];
 const galleryItems = [
-  { e:'🦷', t:'Dental Clinic', s:'Theme 1', c:'from-brand-600 to-cyan-600', href:'demo/car.html' }, 
-  { e:'💇', t:'Salon Booking', s:'Theme 2',     c:'from-pink-600 to-rose-600',     href:'demo/cli.html' },
-  { e:'🍜', t:'F&B Promo', s:'Theme 3',         c:'from-amber-500 to-orange-600',  href:'demo/fnb.html' },
-  { e:'🏠', t:'Property Lead Gen', s:'Theme 4', c:'from-emerald-600 to-teal-600',  href:'demo/hom.html' },
-  { e:'📚', t:'Tuition Centre', s:'Theme 5',    c:'from-sky-500 to-indigo-600',    href:'demo/car.html' },
-  { e:'🔧', t:'Workshop Booking', s:'Theme 6',  c:'from-violet-500 to-purple-700', href:'demo/car.html' },
-  { e:'🛍️', t:'E-com Offer', s:'Theme 7',       c:'from-lime-600 to-emerald-700',  href:'demo/car.html' },
-  { e:'💪', t:'Gym Trial', s:'Theme 8',         c:'from-fuchsia-500 to-rose-600',  href:'demo/car.html' },
+  { e:'🍜', t:'F&B Promo', s:'Theme 1',         c:'from-amber-500 to-orange-600',  href:'cafe/cf1.html' },
+  { e:'🍜', t:'F&B Promo', s:'Theme 2',         c:'from-amber-500 to-orange-600',  href:'cafe/cf2.html' },
+  { e:'🍜', t:'F&B Promo', s:'Theme 3',         c:'from-amber-500 to-orange-600',  href:'cafe/cf3.html' },
+  { e:'🍜', t:'F&B Promo', s:'Theme 4',         c:'from-amber-500 to-orange-600',  href:'cafe/cf4.html' },
 ];
 
 /* ---------- render: packages select, process, FAQ, gallery ---------- */
@@ -821,8 +932,9 @@ if(!TESTIMONIALS.length){
   $('#testimonials').remove(); $$('[data-reviews]').forEach(el=>el.remove());
 } else {
   const tWrap = $('#tSlides'), tDots = $('#tDots');
+  tWrap.className = 'relative grid';
   tWrap.innerHTML = TESTIMONIALS.map((t,i)=>`
-    <div class="t-slide absolute inset-0 transition-all duration-700 ${i===0?'opacity-100':'opacity-0 pointer-events-none translate-x-6'}" aria-hidden="${i!==0}">
+    <div class="t-slide col-start-1 row-start-1 transition-all duration-700 ${i===0?'opacity-100':'opacity-0 pointer-events-none translate-x-6'}" aria-hidden="${i!==0}">
       <div class="bg-ink-900 border border-ink-800 rounded-3xl shadow-xl p-10">
         <div class="text-5xl text-brand-400 leading-none" aria-hidden="true">“</div>
         <p class="text-lg md:text-xl text-ink-200 italic">${esc(t.text)}</p>
@@ -831,19 +943,32 @@ if(!TESTIMONIALS.length){
       </div>
     </div>`).join('');
   tDots.innerHTML = TESTIMONIALS.map((_,i)=>`<button aria-label="Show review ${i+1}" class="t-dot h-3 rounded-full transition-all ${i===0?'w-8 bg-brand-500':'w-3 bg-ink-700 hover:bg-brand-400'}"></button>`).join('');
-  let tIdx = 0, tTimer;
+
+  let tIdx = 0;
   const showT = i=>{
     tIdx = (i + TESTIMONIALS.length) % TESTIMONIALS.length;
-    $$('.t-slide').forEach((s,k)=>{ s.className=`t-slide absolute inset-0 transition-all duration-700 ${k===tIdx?'opacity-100':'opacity-0 pointer-events-none translate-x-6'}`; s.setAttribute('aria-hidden',k!==tIdx); });
-    $$('.t-dot').forEach((d,k)=>{ d.className=`t-dot h-3 rounded-full transition-all ${k===tIdx?'w-8 bg-brand-500':'w-3 bg-ink-700 hover:bg-brand-400'}`; });
+    $$('.t-slide').forEach((s,k)=>{
+      s.className = `t-slide col-start-1 row-start-1 transition-all duration-700 ${k===tIdx?'opacity-100':'opacity-0 pointer-events-none translate-x-6'}`;
+      s.setAttribute('aria-hidden', k!==tIdx);
+    });
+    $$('.t-dot').forEach((d,k)=>{
+      d.className = `t-dot h-3 rounded-full transition-all ${k===tIdx?'w-8 bg-brand-500':'w-3 bg-ink-700 hover:bg-brand-400'}`;
+    });
   };
-  const stopT = ()=>clearInterval(tTimer);
-  const autoT = ()=>{ stopT(); if(!reduceMotion && TESTIMONIALS.length>1) tTimer=setInterval(()=>showT(tIdx+1),6000); };
-  $('#tPrev').onclick=()=>{showT(tIdx-1);autoT()}; $('#tNext').onclick=()=>{showT(tIdx+1);autoT()};
-  $$('.t-dot').forEach((d,i)=>d.onclick=()=>{showT(i);autoT()});
-  const box=$('#tBox'); ['mouseenter','focusin'].forEach(ev=>box.addEventListener(ev,stopT)); ['mouseleave','focusout'].forEach(ev=>box.addEventListener(ev,autoT));
-  if(TESTIMONIALS.length<2){ $('#tPrev').hidden=true; $('#tNext').hidden=true; tDots.hidden=true; }
-  autoT();
+
+  // AUTO-ADVANCE — always on (as long as 2+ reviews and motion isn't reduced)
+  if(TESTIMONIALS.length > 1 && !reduceMotion){
+    setInterval(()=> showT(tIdx + 1), 6000);
+  }
+
+  // keep manual buttons working too (bonus, doesn't break auto)
+  $('#tPrev').onclick = ()=> showT(tIdx - 1);
+  $('#tNext').onclick = ()=> showT(tIdx + 1);
+  $$('.t-dot').forEach((d,i)=> d.onclick = ()=> showT(i));
+
+  if(TESTIMONIALS.length < 2){
+    $('#tPrev').hidden = true; $('#tNext').hidden = true; tDots.hidden = true;
+  }
 }
 
 /* =====================================================================
@@ -1018,7 +1143,7 @@ toTop.onclick = ()=> scrollTo({top:0, behavior: reduceMotion ? 'auto' : 'smooth'
 /* ---------- open/closed badge (Malaysia time + public holidays) ---------- */
 (function(){
   const n = myt(), holiday = CONFIG.HOLIDAYS.includes(n.date);
-  const open = !holiday && ((n.dow>=1&&n.dow<=5&&n.hr>=10&&n.hr<19)||(n.dow===6&&n.hr>=10&&n.hr<16));
+  const open = !holiday && ((n.dow>=1&&n.dow<=5&&n.hr>=10&&n.hr<19)||(n.dow===6&&n.hr>=10&&n.hr<14));
   const b = $('#openStatus');
   b.textContent = open ? 'Open now' : (holiday ? 'Closed (public holiday)' : 'Closed now');
   b.className = 'ml-2 text-xs px-2 py-1 rounded-full '+(open?'bg-brand-500/20 text-brand-300':'bg-rose-500/20 text-rose-300');
