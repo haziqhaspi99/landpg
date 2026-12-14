@@ -1,0 +1,440 @@
+<title>Ember Roast</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: 'var(--bg)', surface: 'var(--surface)', surface2: 'var(--surface2)',
+          fg: 'var(--fg)', muted: 'var(--muted)', accent: 'var(--accent)',
+          onaccent: 'var(--onaccent)', line: 'var(--line)'
+        },
+        fontFamily: {
+          display: ['"Bricolage Grotesque"', 'Georgia', 'serif'],
+          sans: ['"DM Sans"', 'system-ui', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  /* Layout: full-bleed dark bands, each with a centered 72rem wrapper. One committed look (espresso dark), so no light variant. */
+  :root {
+    --bg: #17110d;
+    --surface: #211812;
+    --surface2: #2c2118;
+    --fg: #f3ebe1;
+    --muted: #b8a897;
+    --accent: #e3a55c;
+    --onaccent: #1a110a;
+    --line: #3b2d22;
+    color-scheme: dark;
+  }
+  body { background: var(--bg); color: var(--fg); font-family: 'DM Sans', system-ui, sans-serif; }
+  html { scroll-behavior: smooth; }
+  .wrap {
+    width: 100%; max-width: 72rem; margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2, h3 { font-family: 'Bricolage Grotesque', Georgia, serif; text-wrap: balance; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 9999px; padding: .8rem 1.6rem; font-weight: 700; transition: transform .15s ease, background .15s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-solid { background: var(--accent); color: var(--onaccent); }
+  .btn-line { border: 1.5px solid var(--accent); color: var(--accent); }
+  .btn-line:hover { background: var(--accent); color: var(--onaccent); }
+  .steam { animation: rise 3.2s ease-in-out infinite; transform-origin: center bottom; }
+  .steam:nth-of-type(2) { animation-delay: .8s; }
+  .steam:nth-of-type(3) { animation-delay: 1.6s; }
+  @keyframes rise { 0%,100% { opacity: .35; transform: translateY(0); } 50% { opacity: .9; transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) { .steam { animation: none; } html { scroll-behavior: auto; } .btn { transition: none; } }
+
+  /* ---- Motion ---- */
+  .site-header { background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: box-shadow .3s ease; }
+  .site-header.scrolled { box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  #progress { position: fixed; top: 0; left: 0; width: 100%; height: 3px; background: var(--accent); transform-origin: left; transform: scaleX(0); z-index: 60; }
+  .site-header nav[aria-label="Main"] a { position: relative; transition: color .2s ease; }
+  .site-header nav[aria-label="Main"] a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+  .site-header nav[aria-label="Main"] a:hover::after { transform: scaleX(1); }
+
+  .btn { position: relative; overflow: hidden; }
+  .btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%); transform: translateX(-120%); transition: transform .7s ease; pointer-events: none; }
+  .btn:hover::after { transform: translateX(120%); }
+
+  .hero-in > * { opacity: 0; animation: fadeUp .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  .hero-in > *:nth-child(1) { animation-delay: .05s; }
+  .hero-in > *:nth-child(2) { animation-delay: .2s; }
+  .hero-in > *:nth-child(3) { animation-delay: .35s; }
+  .hero-in > *:nth-child(4) { animation-delay: .5s; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  .float-y { animation: floatY 6s ease-in-out infinite; }
+  @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+  .zoom { isolation: isolate; }
+  .zoom .zoom-img { transition: transform .9s cubic-bezier(.2,.7,.2,1); will-change: transform; }
+  .zoom:hover .zoom-img { transform: scale(1.12); }
+
+  #explore article, #reviews figure { transition: transform .35s ease, box-shadow .35s ease, background .35s ease; }
+  #explore article:hover, #reviews figure:hover { transform: translateY(-8px); box-shadow: 0 20px 44px rgba(0,0,0,.4); background: var(--surface2); }
+  #explore article a { align-self: flex-start; }
+  #explore article a::after { content: " \2192"; display: inline-block; transition: transform .25s ease; }
+  #explore article a:hover::after { transform: translateX(6px); }
+
+  #menu li { transition: transform .3s ease; }
+  #menu li:hover { transform: translateX(6px); }
+  #menu li > div:first-child { transition: transform .4s ease, background .3s ease, color .3s ease; }
+  #menu li:hover > div:first-child { transform: rotate(-12deg) scale(1.12); background: var(--accent); color: var(--onaccent); }
+  #menu li h3, #menu li .text-accent { transition: color .3s ease; }
+  #menu li:hover h3 { color: var(--accent); }
+
+  main div.text-center > .h-20 { transition: transform .4s ease, background .3s ease, color .3s ease; }
+  main div.text-center:hover > .h-20 { transform: translateY(-8px) rotate(8deg); background: var(--accent); color: var(--onaccent); }
+
+  #reviews figcaption > span:first-child { transition: transform .4s ease; }
+  #reviews figure:hover figcaption > span:first-child { transform: scale(1.15) rotate(-8deg); }
+  #visit dl > div { transition: padding .25s ease, color .25s ease; }
+  #visit dl > div:hover { padding-left: .6rem; color: var(--accent); }
+
+  .marquee { overflow: hidden; border-block: 1px solid var(--line); background: var(--surface); }
+  .marquee-track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee-set { display: flex; align-items: center; gap: 2.5rem; padding: 1.1rem 1.25rem; white-space: nowrap; font-family: 'Bricolage Grotesque', Georgia, serif; font-size: 1.15rem; font-weight: 700; letter-spacing: .02em; }
+  .marquee-set i { display: block; width: .5rem; height: .5rem; border-radius: 9999px; background: var(--accent); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  .js .reveal { opacity: 0; transform: translateY(32px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-in > * { opacity: 1; animation: none; }
+    .float-y, .marquee-track { animation: none; }
+    .zoom .zoom-img, .btn::after, #explore article, #menu li, #menu li > div:first-child { transition: none; }
+  }
+</style>
+<script>
+  (function () {
+    var ok = 'IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (ok) document.documentElement.classList.add('js');
+  })();
+</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-cup" viewBox="0 0 48 48"><path d="M8 18h26v10a12 12 0 0 1-12 12h-2A12 12 0 0 1 8 28V18Z" fill="currentColor"/><path d="M34 21h3a5 5 0 0 1 0 10h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M15 6c-2 3 2 4 0 8M22 6c-2 3 2 4 0 8M29 6c-2 3 2 4 0 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-bean" viewBox="0 0 48 48"><ellipse cx="24" cy="24" rx="12" ry="18" transform="rotate(35 24 24)" fill="currentColor"/><path d="M14 12c8 6 4 14 12 24" transform="rotate(0 24 24)" fill="none" stroke="var(--surface2)" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 48 48"><path d="M12 12h24l3 28H9l3-28Z" fill="currentColor"/><path d="M12 12l2-6h20l2 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="26" r="6" fill="var(--surface2)"/></symbol>
+    <symbol id="i-cake" viewBox="0 0 48 48"><path d="M6 36V22l36-8v22H6Z" fill="currentColor"/><path d="M6 28l36-8" stroke="var(--surface2)" stroke-width="3"/><circle cx="36" cy="10" r="4" fill="currentColor"/></symbol>
+    <symbol id="i-croissant" viewBox="0 0 48 48"><path d="M4 32c2-12 12-20 20-20s18 8 20 20c-4-2-8-2-10 2-3-4-7-5-10-5s-7 1-10 5c-2-4-6-4-10-2Z" fill="currentColor"/><path d="M16 18l4 12M24 14v14M32 18l-4 12" stroke="var(--surface2)" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-note" viewBox="0 0 48 48"><path d="M18 34V10l22-4v24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><circle cx="13" cy="35" r="6" fill="currentColor"/><circle cx="35" cy="31" r="6" fill="currentColor"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h3l2.4 11h10.2l2-8H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.6" fill="currentColor"/><circle cx="17" cy="20" r="1.6" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<!-- Header -->
+<div id="progress" aria-hidden="true"></div>
+<header class="site-header sticky top-0 z-40 border-b border-line">
+  <div class="wrap flex items-center justify-between gap-4 py-5">
+    <a href="#top" class="flex items-center gap-2 font-display text-2xl font-extrabold tracking-tight" id="top">
+      <svg class="h-8 w-8 text-accent" aria-hidden="true"><use href="#i-cup"/></svg>
+      Ember Roast
+    </a>
+    <nav class="hidden items-center gap-8 text-sm font-medium text-muted md:flex" aria-label="Main">
+      <a class="hover:text-fg" href="#about">About</a>
+      <a class="hover:text-fg" href="#explore">Shop</a>
+      <a class="hover:text-fg" href="#menu">Menu</a>
+      <a class="hover:text-fg" href="#reviews">Reviews</a>
+      <a class="hover:text-fg" href="#visit">Visit</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="#explore" class="relative rounded-full p-2 text-fg hover:text-accent" aria-label="Basket">
+        <svg class="h-6 w-6" aria-hidden="true"><use href="#i-cart"/></svg>
+      </a>
+      <a href="#explore" class="btn btn-solid hidden !py-2.5 sm:inline-flex">Buy now</a>
+      <button id="menuBtn" class="rounded-lg border border-line p-2 md:hidden" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobileNav" class="wrap hidden flex-col gap-1 pb-4 text-base font-medium md:hidden" aria-label="Mobile">
+    <a class="rounded-lg px-2 py-2.5 hover:bg-surface" href="#about">About</a>
+    <a class="rounded-lg px-2 py-2.5 hover:bg-surface" href="#explore">Shop</a>
+    <a class="rounded-lg px-2 py-2.5 hover:bg-surface" href="#menu">Menu</a>
+    <a class="rounded-lg px-2 py-2.5 hover:bg-surface" href="#reviews">Reviews</a>
+    <a class="rounded-lg px-2 py-2.5 hover:bg-surface" href="#visit">Visit</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="overflow-hidden">
+    <div class="wrap grid items-center gap-10 py-14 md:grid-cols-2 md:py-20">
+      <div class="min-w-0 hero-in">
+        <p class="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-accent">Coffee shop &amp; bakery</p>
+        <h1 class="text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">Relax and enjoy your coffee</h1>
+        <p class="mt-6 max-w-md text-lg leading-relaxed text-muted">Some people can't start the day without a freshly brewed cup. We roast small batches every morning so yours is always worth the wait.</p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href="#visit" class="btn btn-solid">Order now</a>
+          <a href="#menu" class="btn btn-line">See the menu</a>
+        </div>
+      </div>
+      <div class="float-y relative mx-auto w-full max-w-md"><div class="absolute -inset-3 rounded-[2rem] bg-surface2"></div><div class="zoom overflow-hidden relative aspect-[4/5] w-full rounded-[2rem] bg-surface2"><img src="https://images.unsplash.com/photo-1660229496744-1c772fabc06a?auto=format&fit=crop&q=70&w=900" alt="A cup of coffee on a table" width="900" height="1125" class="zoom-img absolute inset-0 h-full w-full object-cover"></div></div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee"><div class="marquee-track"><div class="marquee-set"><span>Roasted fresh every morning</span><i></i><span>Single-origin Ethiopian beans</span><i></i><span>Baked in the shop</span><i></i><span>Happy hours 3 to 5 p.m.</span><i></i><span>Pour-over and espresso</span><i></i><span>Whole bean and ground</span><i></i></div><div class="marquee-set" aria-hidden="true"><span>Roasted fresh every morning</span><i></i><span>Single-origin Ethiopian beans</span><i></i><span>Baked in the shop</span><i></i><span>Happy hours 3 to 5 p.m.</span><i></i><span>Pour-over and espresso</span><i></i><span>Whole bean and ground</span><i></i></div></div></div>
+
+  <!-- About / beans -->
+  <section id="about" class="bg-surface py-16 md:py-24">
+    <div class="wrap grid items-center gap-12 md:grid-cols-2">
+      <div class="order-2 min-w-0 md:order-1">
+        <h2 class="text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">We only use the best single-origin beans</h2>
+        <p class="mt-6 max-w-xl leading-relaxed text-muted">Every bag we roast comes from one Ethiopian highland farm. The cup tastes of ripe fruit and wild honey, with a bright acidity that stays soft instead of sharp. Light roasting keeps those flavors intact.</p>
+        <a href="#explore" class="btn btn-line mt-8">Learn more</a>
+      </div>
+      <div class="zoom overflow-hidden relative order-1 aspect-[4/3] w-full rounded-3xl bg-surface2 md:order-2"><img src="https://images.unsplash.com/photo-1743356629215-abb470447e71?auto=format&fit=crop&q=70&w=1000" alt="Roasted coffee beans in a small bowl" loading="lazy" class="zoom-img absolute inset-0 h-full w-full object-cover"></div>
+    </div>
+  </section>
+
+  <!-- Explore -->
+  <section id="explore" class="py-16 md:py-24">
+    <div class="wrap">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="text-3xl font-bold sm:text-4xl lg:text-5xl">Explore our coffee shop</h2>
+        <p class="mt-4 text-muted">Order online for pickup, or find a bag of our beans at a shop near you.</p>
+      </div>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <article class="flex flex-col rounded-3xl bg-surface p-6">
+          <div class="zoom overflow-hidden relative aspect-[4/3] w-full rounded-2xl bg-surface2"><img src="https://images.unsplash.com/photo-1640735099606-8181a8c8f5a7?auto=format&fit=crop&q=70&w=600" alt="Brewed coffee on a wooden table" loading="lazy" class="zoom-img absolute inset-0 h-full w-full object-cover"></div>
+          <h3 class="mt-6 text-xl font-bold">Brewed coffee</h3>
+          <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">Filter, pour-over and espresso drinks made to order at the bar.</p>
+          <a href="#menu" class="mt-6 font-bold text-accent hover:underline">Explore</a>
+        </article>
+        <article class="flex flex-col rounded-3xl bg-surface p-6">
+          <div class="zoom overflow-hidden relative aspect-[4/3] w-full rounded-2xl bg-surface2"><img src="https://images.unsplash.com/photo-1743356629215-abb470447e71?auto=format&fit=crop&q=70&w=600" alt="Roasted coffee beans" loading="lazy" class="zoom-img absolute inset-0 h-full w-full object-cover"></div>
+          <h3 class="mt-6 text-xl font-bold">Coffee beans</h3>
+          <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">Whole beans roasted this week, in 250 g and 1 kg bags.</p>
+          <a href="#menu" class="mt-6 font-bold text-accent hover:underline">Explore</a>
+        </article>
+        <article class="flex flex-col rounded-3xl bg-surface p-6">
+          <div class="zoom overflow-hidden relative aspect-[4/3] w-full rounded-2xl bg-surface2"><img src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&q=70&w=600" alt="A latte in a cup" loading="lazy" class="zoom-img absolute inset-0 h-full w-full object-cover"></div>
+          <h3 class="mt-6 text-xl font-bold">Ground coffee</h3>
+          <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">Ground for your brewer: French press, drip, moka or espresso.</p>
+          <a href="#menu" class="mt-6 font-bold text-accent hover:underline">Explore</a>
+        </article>
+        <article class="flex flex-col rounded-3xl bg-surface p-6">
+          <div class="zoom overflow-hidden relative aspect-[4/3] w-full rounded-2xl bg-surface2"><img src="https://images.unsplash.com/photo-1762032313029-7d799c618eae?auto=format&fit=crop&q=70&w=600" alt="Fresh pastries" loading="lazy" class="zoom-img absolute inset-0 h-full w-full object-cover"></div>
+          <h3 class="mt-6 text-xl font-bold">Desserts</h3>
+          <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">Cakes, buns and pastries baked in the shop every morning.</p>
+          <a href="#menu" class="mt-6 font-bold text-accent hover:underline">Explore</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu" class="bg-surface py-16 md:py-24">
+    <div class="wrap">
+      <h2 class="text-center text-3xl font-bold sm:text-4xl lg:text-5xl">Our menu</h2>
+      <ul class="mt-12 grid gap-x-12 gap-y-8 md:grid-cols-2">
+        <li class="flex gap-4"><div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-surface2 text-accent"><svg class="h-8 w-8" aria-hidden="true"><use href="#i-croissant"/></svg></div><div class="min-w-0 flex-1"><div class="flex items-baseline gap-3"><h3 class="text-lg font-bold">Butter croissant</h3><span class="mb-1 flex-1 border-b border-dashed border-line"></span><span class="font-bold text-accent">$5.30</span></div><p class="mt-1 text-sm text-muted">Flaky laminated pastry, baked golden and served warm.</p></div></li>
+        <li class="flex gap-4"><div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-surface2 text-accent"><svg class="h-8 w-8" aria-hidden="true"><use href="#i-cake"/></svg></div><div class="min-w-0 flex-1"><div class="flex items-baseline gap-3"><h3 class="text-lg font-bold">Cheesecake</h3><span class="mb-1 flex-1 border-b border-dashed border-line"></span><span class="font-bold text-accent">$4.50</span></div><p class="mt-1 text-sm text-muted">Creamy baked cheesecake on a biscuit base with berry sauce.</p></div></li>
+        <li class="flex gap-4"><div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-surface2 text-accent"><svg class="h-8 w-8" aria-hidden="true"><use href="#i-cake"/></svg></div><div class="min-w-0 flex-1"><div class="flex items-baseline gap-3"><h3 class="text-lg font-bold">Chocolate brownie</h3><span class="mb-1 flex-1 border-b border-dashed border-line"></span><span class="font-bold text-accent">$6.20</span></div><p class="mt-1 text-sm text-muted">Dense and fudgy, made with dark chocolate and toasted walnuts.</p></div></li>
+        <li class="flex gap-4"><div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-surface2 text-accent"><svg class="h-8 w-8" aria-hidden="true"><use href="#i-croissant"/></svg></div><div class="min-w-0 flex-1"><div class="flex items-baseline gap-3"><h3 class="text-lg font-bold">Ensaimada</h3><span class="mb-1 flex-1 border-b border-dashed border-line"></span><span class="font-bold text-accent">$7.10</span></div><p class="mt-1 text-sm text-muted">Soft spiral bun dusted with powdered sugar.</p></div></li>
+        <li class="flex gap-4"><div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-surface2 text-accent"><svg class="h-8 w-8" aria-hidden="true"><use href="#i-croissant"/></svg></div><div class="min-w-0 flex-1"><div class="flex items-baseline gap-3"><h3 class="text-lg font-bold">Puff bun</h3><span class="mb-1 flex-1 border-b border-dashed border-line"></span><span class="font-bold text-accent">$2.50</span></div><p class="mt-1 text-sm text-muted">Light choux bun filled with vanilla cream.</p></div></li>
+        <li class="flex gap-4"><div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-surface2 text-accent"><svg class="h-8 w-8" aria-hidden="true"><use href="#i-cake"/></svg></div><div class="min-w-0 flex-1"><div class="flex items-baseline gap-3"><h3 class="text-lg font-bold">Banana cake</h3><span class="mb-1 flex-1 border-b border-dashed border-line"></span><span class="font-bold text-accent">$7.50</span></div><p class="mt-1 text-sm text-muted">Moist loaf cake with ripe banana and a cream cheese glaze.</p></div></li>
+        <li class="flex gap-4"><div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-surface2 text-accent"><svg class="h-8 w-8" aria-hidden="true"><use href="#i-cake"/></svg></div><div class="min-w-0 flex-1"><div class="flex items-baseline gap-3"><h3 class="text-lg font-bold">Cream cupcake</h3><span class="mb-1 flex-1 border-b border-dashed border-line"></span><span class="font-bold text-accent">$6.20</span></div><p class="mt-1 text-sm text-muted">Vanilla sponge topped with whipped buttercream.</p></div></li>
+        <li class="flex gap-4"><div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-surface2 text-accent"><svg class="h-8 w-8" aria-hidden="true"><use href="#i-croissant"/></svg></div><div class="min-w-0 flex-1"><div class="flex items-baseline gap-3"><h3 class="text-lg font-bold">Cinnamon bun</h3><span class="mb-1 flex-1 border-b border-dashed border-line"></span><span class="font-bold text-accent">$7.10</span></div><p class="mt-1 text-sm text-muted">Rolled with brown sugar and cinnamon, finished with icing.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Atmosphere -->
+  <section class="py-16 md:py-24">
+    <div class="wrap">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="text-3xl font-bold sm:text-4xl lg:text-5xl">Enjoy the unique atmosphere</h2>
+        <p class="mt-4 text-muted">Pull up a seat by the window. There's no rush here.</p>
+      </div>
+      <div class="zoom overflow-hidden relative mt-12 aspect-[16/7] w-full rounded-3xl bg-surface2"><img src="https://images.unsplash.com/photo-1741265805852-32186a6d0dd3?auto=format&fit=crop&q=70&w=1600" alt="Inside a cozy cafe with tables and a bar" loading="lazy" class="zoom-img absolute inset-0 h-full w-full object-cover"></div>
+      <div class="mt-12 grid gap-8 md:grid-cols-3">
+        <div class="text-center"><div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-line text-accent"><svg class="h-10 w-10" aria-hidden="true"><use href="#i-cup"/></svg></div><h3 class="mt-5 text-xl font-bold">Flavorful coffee</h3><p class="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-muted">Beans roasted in house and dialed in daily by our baristas.</p></div>
+        <div class="text-center"><div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-line text-accent"><svg class="h-10 w-10" aria-hidden="true"><use href="#i-note"/></svg></div><h3 class="mt-5 text-xl font-bold">Good music</h3><p class="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-muted">A mellow vinyl playlist, low enough to talk over.</p></div>
+        <div class="text-center"><div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-line text-accent"><svg class="h-10 w-10" aria-hidden="true"><use href="#i-croissant"/></svg></div><h3 class="mt-5 text-xl font-bold">Fresh bakery</h3><p class="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-muted">Pastries come out of the oven from 7 a.m., all day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specials -->
+  <section class="bg-surface py-16 md:py-24">
+    <div class="wrap grid items-center gap-12 md:grid-cols-2">
+      <div class="zoom overflow-hidden relative aspect-[4/3] w-full rounded-3xl bg-surface2"><img src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&q=70&w=1000" alt="Latte served in a cup" loading="lazy" class="zoom-img absolute inset-0 h-full w-full object-cover"></div>
+      <div class="min-w-0">
+        <h2 class="text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">Try our coffee specials</h2>
+        <p class="mt-6 max-w-xl leading-relaxed text-muted">Our bar rotates a short list of seasonal drinks built around that month's Ethiopian lot. Expect honey, stone fruit and a clean finish. Ask which one is pouring today.</p>
+        <a href="#explore" class="btn btn-solid mt-8">Go to shop</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Happy hours -->
+  <section class="bg-accent text-onaccent">
+    <div class="wrap flex flex-col items-start justify-between gap-6 py-14 md:flex-row md:items-center">
+      <div class="min-w-0">
+        <h2 class="text-3xl font-extrabold sm:text-4xl lg:text-5xl">Happy hours: 25% off</h2>
+        <p class="mt-3 max-w-xl text-lg opacity-80">Every weekday from 3 p.m. to 5 p.m. on all drinks and pastries.</p>
+      </div>
+      <a href="#visit" class="inline-flex shrink-0 items-center justify-center rounded-full px-8 py-3.5 font-bold" style="background: var(--onaccent); color: var(--accent);">Order now</a>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="py-16 md:py-24">
+    <div class="wrap">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="text-3xl font-bold sm:text-4xl lg:text-5xl">What our regulars say</h2>
+        <p class="mt-4 text-muted">Sample reviews. Replace these with real ones from your customers.</p>
+      </div>
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        <figure class="flex flex-col rounded-3xl bg-surface p-7">
+          <blockquote class="flex-1 leading-relaxed">Best flat white in the neighborhood. I stop in on the way to work and the barista already knows my order.</blockquote>
+          <figcaption class="mt-6 flex items-center gap-3"><span class="flex h-11 w-11 items-center justify-center rounded-full bg-accent font-bold text-onaccent">AR</span><span><span class="block font-bold">Aiman R.</span><span class="text-sm text-muted">Graphic designer</span></span></figcaption>
+        </figure>
+        <figure class="flex flex-col rounded-3xl bg-surface p-7">
+          <blockquote class="flex-1 leading-relaxed">The cinnamon bun is the reason I come back. Warm, sticky, and not too sweet. The space is quiet enough to get real work done.</blockquote>
+          <figcaption class="mt-6 flex items-center gap-3"><span class="flex h-11 w-11 items-center justify-center rounded-full bg-accent font-bold text-onaccent">MD</span><span><span class="block font-bold">Mark D.</span><span class="text-sm text-muted">Freelance writer</span></span></figcaption>
+        </figure>
+        <figure class="flex flex-col rounded-3xl bg-surface p-7">
+          <blockquote class="flex-1 leading-relaxed">I buy a bag of their Ethiopian beans every month. Fresh roast date on the label, and the fruity notes really come through.</blockquote>
+          <figcaption class="mt-6 flex items-center gap-3"><span class="flex h-11 w-11 items-center justify-center rounded-full bg-accent font-bold text-onaccent">SL</span><span><span class="block font-bold">Siti L.</span><span class="text-sm text-muted">Home brewer</span></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section id="visit" class="bg-surface py-16 md:py-24">
+    <div class="wrap grid gap-10 md:grid-cols-2">
+      <div class="min-w-0">
+        <h2 class="text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">Visit our coffee shop</h2>
+        <p class="mt-6 max-w-md leading-relaxed text-muted">Walk-ins are always welcome. Drop in for a cup, grab a bag of beans, or stay for the afternoon.</p>
+        <p class="mt-6 font-medium">123 Roastery Lane, Your City</p>
+        <a class="btn btn-line mt-6" href="https://www.google.com/maps/search/?api=1&amp;query=coffee+shop" target="_blank" rel="noopener">Get directions</a>
+      </div>
+      <div class="rounded-3xl bg-surface2 p-7 sm:p-9">
+        <h3 class="text-xl font-bold">Working hours</h3>
+        <dl class="mt-5 divide-y divide-line">
+          <div class="flex justify-between py-3"><dt>Monday</dt><dd class="text-muted tabular-nums">10:00 AM – 7:00 PM</dd></div>
+          <div class="flex justify-between py-3"><dt>Tuesday</dt><dd class="text-muted tabular-nums">10:00 AM – 7:00 PM</dd></div>
+          <div class="flex justify-between py-3"><dt>Wednesday</dt><dd class="text-muted tabular-nums">10:00 AM – 7:00 PM</dd></div>
+          <div class="flex justify-between py-3"><dt>Thursday</dt><dd class="text-muted tabular-nums">10:00 AM – 7:00 PM</dd></div>
+          <div class="flex justify-between py-3"><dt>Friday</dt><dd class="text-muted tabular-nums">10:00 AM – 7:00 PM</dd></div>
+          <div class="flex justify-between py-3"><dt>Saturday</dt><dd class="text-muted tabular-nums">10:00 AM – 7:00 PM</dd></div>
+          <div class="flex justify-between py-3"><dt>Sunday</dt><dd class="font-bold text-accent">Closed</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="border-t border-line">
+  <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="min-w-0">
+      <p class="flex items-center gap-2 font-display text-2xl font-extrabold"><svg class="h-8 w-8 text-accent" aria-hidden="true"><use href="#i-cup"/></svg>Ember Roast</p>
+      <p class="mt-4 max-w-xs text-sm leading-relaxed text-muted">Small-batch roasting and a daily bakery. Slow mornings, good coffee.</p>
+    </div>
+    <div class="min-w-0">
+      <h3 class="text-lg font-bold">Contact us</h3>
+      <p class="mt-4 text-sm text-muted">123 Roastery Lane, Your City</p>
+      <p class="mt-2 text-sm text-muted">Call us: <a class="font-bold text-fg hover:text-accent" href="tel:+601117807851">+60 11-1780 7851</a></p>
+      <p class="mt-2 text-sm text-muted">WhatsApp: <a class="font-bold text-fg hover:text-accent" href="https://wa.me/601117807851" target="_blank" rel="noopener">+60 11-1780 7851</a></p>
+      <p class="mt-2 break-all text-sm text-muted"><a class="hover:text-accent" href="mailto:haziqhaspi99@gmail.com">haziqhaspi99@gmail.com</a></p>
+    </div>
+    <div class="min-w-0 sm:col-span-2 lg:col-span-1">
+      <h3 class="text-lg font-bold">Subscribe to our newsletter</h3>
+      <p class="mt-4 text-sm text-muted">Get news and seasonal specials in your inbox.</p>
+      <form id="newsletter" class="mt-4 flex flex-col gap-3 sm:flex-row" novalidate>
+        <label for="email" class="sr-only">Email address</label>
+        <input id="email" type="email" required placeholder="you@example.com" class="min-w-0 flex-1 rounded-full border border-line bg-surface px-5 py-3 text-fg placeholder:text-muted">
+        <button type="submit" class="btn btn-solid !py-3">Subscribe</button>
+      </form>
+      <p id="newsletterMsg" class="mt-3 min-h-[1.25rem] text-sm text-accent" role="status"></p>
+    </div>
+  </div>
+  <div class="border-t border-line py-6 text-center text-sm text-muted">
+    <div class="wrap"><p>&copy; 2026 Ember Roast. All rights reserved.</p><p class="mt-2 text-xs">Photos on <a class="underline hover:text-fg" href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> by Hannah Reid, Hannah Busing, Vladimir Visotsky, Jeremy Yap, Anastasiya Badun and Karl H&ouml;rnfeldt.</p></div>
+  </div>
+</footer>
+
+<script>
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('mobileNav');
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('hidden') === false;
+    nav.classList.toggle('flex', open);
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { nav.classList.add('hidden'); nav.classList.remove('flex'); btn.setAttribute('aria-expanded', 'false'); }
+  });
+  document.getElementById('newsletter').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var input = document.getElementById('email');
+    var msg = document.getElementById('newsletterMsg');
+    if (!input.value || input.validity.typeMismatch) { msg.textContent = 'Enter a valid email address.'; return; }
+    msg.textContent = 'Thanks for subscribing.';
+    input.value = '';
+  });
+
+  (function () {
+    var header = document.querySelector('.site-header');
+    var bar = document.getElementById('progress');
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ')';
+        header.classList.toggle('scrolled', window.scrollY > 8);
+        ticking = false;
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    if (!document.documentElement.classList.contains('js')) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        io.unobserve(el);
+        el.classList.add('in');
+        var d = parseInt(el.style.getPropertyValue('--d'), 10) || 0;
+        setTimeout(function () { el.classList.remove('reveal', 'in'); el.style.removeProperty('--d'); }, 1000 + d);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    function add(el, i) {
+      el.classList.add('reveal');
+      el.style.setProperty('--d', (Math.min(i, 5) * 100) + 'ms');
+      io.observe(el);
+    }
+    function group(container) {
+      if (container.matches('.grid, ul, dl')) {
+        Array.prototype.forEach.call(container.children, add);
+      } else {
+        add(container, 0);
+      }
+    }
+    document.querySelectorAll('main > section:not(:first-child) .wrap, footer .wrap').forEach(function (w) {
+      if (w.matches('.grid')) { group(w); return; }
+      Array.prototype.forEach.call(w.children, function (k, i) {
+        if (k.matches('.grid, ul') && k.children.length > 1) group(k); else add(k, i);
+      });
+    });
+  })();
+</script>

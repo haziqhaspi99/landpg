@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Linden Table</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: 'var(--bg)', surface: 'var(--surface)', surface2: 'var(--surface2)',
+          fg: 'var(--fg)', muted: 'var(--muted)', accent: 'var(--accent)',
+          onaccent: 'var(--onaccent)', line: 'var(--line)'
+        },
+        fontFamily: {
+          display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          sans: ['Jost', 'system-ui', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  /* Layout: full-width dark bands, centered 72rem wrapper. Single committed look: deep green-black with brass accent. */
+  :root {
+    --bg: #0f1512;
+    --surface: #161e19;
+    --surface2: #202b25;
+    --fg: #f1ece2;
+    --muted: #a9b3aa;
+    --accent: #c8a35a;
+    --onaccent: #16120a;
+    --line: #2c382f;
+    color-scheme: dark;
+  }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: Jost, system-ui, sans-serif; line-height: 1.6; }
+  img { max-width: 100%; display: block; }
+  h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; text-wrap: balance; line-height: 1.08; }
+  .wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .eyebrow { font-size: .8rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
+  .h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 600; }
+
+  .btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .85rem 1.8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: .82rem; border-radius: 2px; transition: transform .2s ease, background .2s ease, color .2s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-solid { background: var(--accent); color: var(--onaccent); }
+  .btn-line { border: 1.5px solid var(--accent); color: var(--accent); }
+  .btn-line:hover { background: var(--accent); color: var(--onaccent); }
+  .btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.3) 50%, transparent 60%); transform: translateX(-120%); transition: transform .7s ease; pointer-events: none; }
+  .btn:hover::after { transform: translateX(120%); }
+
+  /* header */
+  .site-header { background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: box-shadow .3s ease; }
+  .site-header.scrolled { box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  #progress { position: fixed; top: 0; left: 0; width: 100%; height: 3px; background: var(--accent); transform-origin: left; transform: scaleX(0); z-index: 60; }
+  .navlink { position: relative; transition: color .2s ease; }
+  .navlink::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+  .navlink:hover { color: var(--fg); }
+  .navlink:hover::after { transform: scaleX(1); }
+
+  /* hero slider */
+  .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 1s; }
+  .slide.is-active { opacity: 1; visibility: visible; z-index: 1; }
+  .slide > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
+  .slide.is-active > img { animation: kb 9s ease-out forwards; }
+  @keyframes kb { from { transform: scale(1.12); } to { transform: scale(1); } }
+  .slide .s-in > * { opacity: 0; }
+  .slide.is-active .s-in > * { animation: fadeUp .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  .slide.is-active .s-in > *:nth-child(1) { animation-delay: .2s; }
+  .slide.is-active .s-in > *:nth-child(2) { animation-delay: .4s; }
+  .slide.is-active .s-in > *:nth-child(3) { animation-delay: .6s; }
+  .slide.is-active .s-in > *:nth-child(4) { animation-delay: .8s; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  .dot { width: .75rem; height: .75rem; border-radius: 9999px; border: 1.5px solid var(--fg); background: transparent; transition: background .3s ease, transform .3s ease; }
+  .dot[aria-current="true"] { background: var(--accent); border-color: var(--accent); transform: scale(1.25); }
+  .arrow { display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: 1.5px solid var(--fg); border-radius: 9999px; transition: background .25s ease, color .25s ease, border-color .25s ease; }
+  .arrow:hover { background: var(--accent); border-color: var(--accent); color: var(--onaccent); }
+
+  /* image zoom */
+  .zoom { position: relative; overflow: hidden; isolation: isolate; background: var(--surface2); }
+  .zoom img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.2,.7,.2,1); will-change: transform; }
+  .zoom:hover img { transform: scale(1.12); }
+
+  /* marquee */
+  .marquee { overflow: hidden; border-block: 1px solid var(--line); background: var(--surface); }
+  .marquee-track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee-set { display: flex; align-items: center; gap: 2.5rem; padding: 1.1rem 1.25rem; white-space: nowrap; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.4rem; font-weight: 600; font-style: italic; }
+  .marquee-set i { display: block; width: .45rem; height: .45rem; transform: rotate(45deg); background: var(--accent); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* menu */
+  .tab { padding: .6rem 1.4rem; border: 1.5px solid var(--line); border-radius: 9999px; font-weight: 500; letter-spacing: .04em; color: var(--muted); transition: all .25s ease; }
+  .tab:hover { color: var(--fg); border-color: var(--accent); }
+  .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--onaccent); }
+  .dish { width: 100%; background: var(--surface); border: 1px solid var(--line); transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+  @media (min-width: 640px) { .dish { width: calc(50% - .75rem); } }
+  @media (min-width: 1024px) { .dish { width: calc(25% - 1.125rem); } }
+  .dish:hover { transform: translateY(-8px); box-shadow: 0 22px 44px rgba(0,0,0,.45); border-color: var(--accent); }
+  .dish.pop { animation: pop .6s cubic-bezier(.2,.7,.2,1) backwards; }
+  @keyframes pop { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+
+  /* cards, rows */
+  .lift { transition: transform .35s ease, box-shadow .35s ease; }
+  .lift:hover { transform: translateY(-8px); box-shadow: 0 22px 44px rgba(0,0,0,.45); }
+  .value { transition: transform .4s ease, background .3s ease, color .3s ease; }
+  .valuebox:hover .value { transform: translateY(-8px) rotate(45deg); background: var(--accent); color: var(--onaccent); }
+  .valuebox:hover .value svg { transform: rotate(-45deg); }
+  .value svg { transition: transform .4s ease; }
+  .hours > div { transition: padding .25s ease, color .25s ease; }
+  .hours > div:hover { padding-left: .6rem; color: var(--accent); }
+  .more::after { content: " \2192"; display: inline-block; transition: transform .25s ease; }
+  .more:hover::after { transform: translateX(6px); }
+  .scroller { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .scroller::-webkit-scrollbar { display: none; }
+  .scroller > * { scroll-snap-align: start; flex: 0 0 88%; min-width: 0; }
+  @media (min-width: 768px) { .scroller > * { flex-basis: calc(50% - .625rem); } }
+  @media (min-width: 1024px) { .scroller > * { flex-basis: calc(33.333% - .85rem); } }
+  .field { width: 100%; min-width: 0; background: var(--bg); border: 1px solid var(--line); color: var(--fg); padding: .8rem 1rem; border-radius: 2px; font: inherit; transition: border-color .2s ease; }
+  .field:focus { border-color: var(--accent); outline: none; }
+  .label { display: block; margin-bottom: .35rem; font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+  /* scroll reveal (only when JS runs and motion is allowed) */
+  .js .reveal { opacity: 0; transform: translateY(32px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .marquee-track { animation: none; }
+    .slide > img, .slide.is-active > img { animation: none; transform: none; }
+    .slide .s-in > *, .slide.is-active .s-in > * { opacity: 1; animation: none; }
+    .zoom img, .btn, .btn::after, .dish, .lift, .value { transition: none; }
+  }
+</style>
+<script>
+  (function () {
+    var ok = 'IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (ok) document.documentElement.classList.add('js');
+  })();
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-flame" viewBox="0 0 48 48"><path d="M24 4c2 8 12 12 12 24a12 12 0 0 1-24 0c0-6 4-8 5-14 3 2 5 4 5 8 3-4 4-10 2-18Z" fill="currentColor"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 48 48"><path d="M40 8C16 8 8 20 8 30c0 4 2 8 4 10 2-12 10-18 22-22-10 6-16 12-18 22 20 2 24-18 24-32Z" fill="currentColor"/></symbol>
+    <symbol id="i-pot" viewBox="0 0 48 48"><path d="M6 20h36v8a14 14 0 0 1-14 14h-8A14 14 0 0 1 6 28v-8Z" fill="currentColor"/><path d="M12 14c0-4 4-4 4-8M24 14c0-4 4-4 4-8M36 14c0-4 4-4 4-8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-glass" viewBox="0 0 48 48"><path d="M12 6h24c0 12-4 20-12 20S12 18 12 6Z" fill="currentColor"/><path d="M24 26v14M16 42h16" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div id="progress" aria-hidden="true"></div>
+
+<!-- Header -->
+<header class="site-header sticky top-0 z-40 border-b border-line">
+  <div class="wrap flex items-center justify-between gap-4 py-4">
+    <a href="#top" id="top" class="flex items-baseline gap-2 font-display text-3xl font-bold tracking-tight">
+      Linden Table
+    </a>
+    <nav class="hidden items-center gap-8 text-sm font-medium tracking-wide text-muted lg:flex" aria-label="Main">
+      <a class="navlink" href="#welcome">About</a>
+      <a class="navlink" href="#menu">Menu</a>
+      <a class="navlink" href="#events">Events</a>
+      <a class="navlink" href="#guestbook">Guestbook</a>
+      <a class="navlink" href="#news">News</a>
+      <a class="navlink" href="#reserve">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="#reserve" class="btn btn-solid hidden !py-3 sm:inline-flex">Reservation</a>
+      <button id="menuBtn" class="rounded border border-line p-2 lg:hidden" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobileNav" class="wrap hidden flex-col gap-1 pb-4 lg:hidden" aria-label="Mobile">
+    <a class="rounded px-2 py-2.5 hover:bg-surface" href="#welcome">About</a>
+    <a class="rounded px-2 py-2.5 hover:bg-surface" href="#menu">Menu</a>
+    <a class="rounded px-2 py-2.5 hover:bg-surface" href="#events">Events</a>
+    <a class="rounded px-2 py-2.5 hover:bg-surface" href="#guestbook">Guestbook</a>
+    <a class="rounded px-2 py-2.5 hover:bg-surface" href="#news">News</a>
+    <a class="rounded px-2 py-2.5 hover:bg-surface" href="#reserve">Reservation</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero slider -->
+  <section id="hero" aria-roledescription="carousel" aria-label="Featured">
+    <div class="relative min-h-[34rem] overflow-hidden bg-surface md:min-h-[42rem]">
+      <div class="slide is-active" data-slide aria-label="Slide 1 of 2">
+        <img src="https://images.unsplash.com/photo-1667388969250-1c7220bf3f37?auto=format&fit=crop&q=70&w=1800" alt="Dining room with set tables" width="1800" height="1200">
+        <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(10,14,12,.88), rgba(10,14,12,.35));"></div>
+        <div class="wrap relative flex h-full min-h-[34rem] items-center py-24 md:min-h-[42rem]">
+          <div class="s-in max-w-2xl">
+            <p class="eyebrow">Wood-fired kitchen &amp; wine bar</p>
+            <h1 class="mt-5 text-5xl font-semibold sm:text-6xl lg:text-7xl">Fresh ingredients, honest cooking, true flavour</h1>
+            <p class="mt-6 max-w-lg text-lg text-fg opacity-80">A neighborhood restaurant with an open kitchen, a short seasonal menu and a table waiting for you.</p>
+            <div class="mt-9 flex flex-wrap gap-3"><a href="#reserve" class="btn btn-solid">Book a table</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide" data-slide aria-label="Slide 2 of 2">
+        <img src="https://images.unsplash.com/photo-1695641738244-25e5355e9a42?auto=format&fit=crop&q=70&w=1800" alt="A candlelit table" width="1800" height="1200">
+        <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(10,14,12,.88), rgba(10,14,12,.35));"></div>
+        <div class="wrap relative flex h-full min-h-[34rem] items-center py-24 md:min-h-[42rem]">
+          <div class="s-in max-w-2xl">
+            <p class="eyebrow">Cooked to order</p>
+            <h2 class="mt-5 text-5xl font-semibold sm:text-6xl lg:text-7xl">Recipes from a kitchen that loves its work</h2>
+            <p class="mt-6 max-w-lg text-lg text-fg opacity-80">Every plate is made from scratch by a small team, from the bread to the last spoon of sauce.</p>
+            <div class="mt-9 flex flex-wrap gap-3"><a href="#reserve" class="btn btn-solid">Book a table</a><a href="#menu" class="btn btn-line">Discover our menu</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="absolute inset-x-0 bottom-6 z-10">
+        <div class="wrap flex items-center justify-between">
+          <div class="flex items-center gap-3" role="group" aria-label="Choose slide">
+            <button class="dot" aria-label="Show slide 1" aria-current="true" data-dot="0"></button>
+            <button class="dot" aria-label="Show slide 2" data-dot="1"></button>
+          </div>
+          <div class="flex gap-2">
+            <button class="arrow" id="prevSlide" aria-label="Previous slide"><svg class="h-5 w-5" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+            <button class="arrow" id="nextSlide" aria-label="Next slide"><svg class="h-5 w-5" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Welcome -->
+  <section id="welcome" class="py-20 md:py-28">
+    <div class="wrap grid items-center gap-14 md:grid-cols-2">
+      <div class="min-w-0">
+        <p class="eyebrow">Hello, neighbor</p>
+        <h2 class="h2 mt-4">Welcome to Linden Table</h2>
+        <p class="mt-6 max-w-xl leading-relaxed text-muted">We opened Linden Table to give the neighborhood a place that cooks over real fire. The room is warm and unhurried, the kitchen is open so you can watch the grill, and the bar pours wines from small growers we know by name.</p>
+        <p class="mt-4 max-w-xl leading-relaxed text-muted">The menu is short and changes with the market. Come for a long dinner, a quick lunch, or just a glass and dessert.</p>
+        <a href="#menu" class="btn btn-line mt-8">See the menu</a>
+      </div>
+      <div class="relative pb-16 pr-10 sm:pr-16">
+        <div class="zoom aspect-[4/5] w-full rounded-sm"><img src="https://images.unsplash.com/photo-1694685367640-05d6624e57f1?auto=format&fit=crop&q=70&w=900" alt="Seafood rice in a wide pan" loading="lazy"></div>
+        <div class="zoom absolute bottom-0 right-0 aspect-[4/3] w-3/5 rounded-sm border-4 border-bg"><img src="https://images.unsplash.com/photo-1660380775592-5647075c8ea0?auto=format&fit=crop&q=70&w=700" alt="A plated dish with a glass of wine" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promise marquee -->
+  <div class="marquee" aria-label="What we stand for">
+    <div class="marquee-track">
+      <div class="marquee-set"><span>Cooked over live fire</span><i></i><span>Local farms first</span><i></i><span>Bread baked every morning</span><i></i><span>Small-grower wines</span><i></i><span>Seasonal menu</span><i></i><span>Made from scratch</span><i></i></div>
+      <div class="marquee-set" aria-hidden="true"><span>Cooked over live fire</span><i></i><span>Local farms first</span><i></i><span>Bread baked every morning</span><i></i><span>Small-grower wines</span><i></i><span>Seasonal menu</span><i></i><span>Made from scratch</span><i></i></div>
+    </div>
+  </div>
+
+  <!-- Values -->
+  <section class="py-20 md:py-24">
+    <div class="wrap">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="eyebrow">How we cook</p>
+        <h2 class="h2 mt-4">Four things we won't skip</h2>
+      </div>
+      <div class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="valuebox text-center"><div class="value mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-line text-accent"><svg class="h-9 w-9" aria-hidden="true"><use href="#i-flame"/></svg></div><h3 class="mt-6 text-2xl font-semibold">Live fire</h3><p class="mx-auto mt-2 max-w-[16rem] text-sm leading-relaxed text-muted">Oak and charcoal on every grill station, no shortcuts.</p></div>
+        <div class="valuebox text-center"><div class="value mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-line text-accent"><svg class="h-9 w-9" aria-hidden="true"><use href="#i-leaf"/></svg></div><h3 class="mt-6 text-2xl font-semibold">Fresh produce</h3><p class="mx-auto mt-2 max-w-[16rem] text-sm leading-relaxed text-muted">Vegetables and herbs from growers within an hour of us.</p></div>
+        <div class="valuebox text-center"><div class="value mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-line text-accent"><svg class="h-9 w-9" aria-hidden="true"><use href="#i-pot"/></svg></div><h3 class="mt-6 text-2xl font-semibold">From scratch</h3><p class="mx-auto mt-2 max-w-[16rem] text-sm leading-relaxed text-muted">Stocks, sauces, bread and desserts are all made in-house.</p></div>
+        <div class="valuebox text-center"><div class="value mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-line text-accent"><svg class="h-9 w-9" aria-hidden="true"><use href="#i-glass"/></svg></div><h3 class="mt-6 text-2xl font-semibold">Good wine</h3><p class="mx-auto mt-2 max-w-[16rem] text-sm leading-relaxed text-muted">A short list of bottles chosen to go with the food.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu" class="bg-surface py-20 md:py-28">
+    <div class="wrap">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="eyebrow">Our favourites</p>
+        <h2 class="h2 mt-4">Discover our menu</h2>
+      </div>
+      <div class="mt-10 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Menu categories">
+        <button class="tab" role="tab" aria-selected="true" data-tab="dinner">Dinner</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="lunch">Lunch</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="dessert">Dessert</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="drinks">Drinks</button>
+      </div>
+      <div id="dishes" class="mt-12 flex flex-wrap justify-center gap-6" data-stagger>
+        <article class="dish" data-cat="dinner"><div class="zoom aspect-[4/3]"><img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&q=70&w=700" alt="Grilled sirloin on a white plate" loading="lazy"></div><div class="p-5"><div class="flex items-baseline justify-between gap-3"><h3 class="text-2xl font-semibold">Grilled sirloin</h3><span class="font-semibold text-accent">$31.95</span></div><p class="mt-2 text-sm text-muted">Oak-grilled, with charred onion and a red wine jus.</p></div></article>
+        <article class="dish" data-cat="dinner"><div class="zoom aspect-[4/3]"><img src="https://images.unsplash.com/photo-1694685367640-05d6624e57f1?auto=format&fit=crop&q=70&w=700" alt="Seafood rice in a wide pan" loading="lazy"></div><div class="p-5"><div class="flex items-baseline justify-between gap-3"><h3 class="text-2xl font-semibold">Seafood rice</h3><span class="font-semibold text-accent">$39.95</span></div><p class="mt-2 text-sm text-muted">Saffron rice with prawns, squid and mussels, cooked to share.</p></div></article>
+        <article class="dish" data-cat="dinner"><div class="zoom aspect-[4/3]"><span class="absolute left-3 top-3 z-10 bg-accent px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-onaccent">Recommended</span><img src="https://images.unsplash.com/photo-1580959375944-abd7e991f971?auto=format&fit=crop&q=70&w=700" alt="Fish fillet on a white plate" loading="lazy"></div><div class="p-5"><div class="flex items-baseline justify-between gap-3"><h3 class="text-2xl font-semibold">Pan-roasted fish</h3><span class="font-semibold text-accent">$36.95</span></div><p class="mt-2 text-sm text-muted">Catch of the day with lemon butter and market greens.</p></div></article>
+        <article class="dish" data-cat="dinner"><div class="zoom aspect-[4/3]"><img src="https://images.unsplash.com/photo-1660380775592-5647075c8ea0?auto=format&fit=crop&q=70&w=700" alt="A plated dish next to a glass of wine" loading="lazy"></div><div class="p-5"><div class="flex items-baseline justify-between gap-3"><h3 class="text-2xl font-semibold">Chef's plate</h3><span class="font-semibold text-accent">$28.95</span></div><p class="mt-2 text-sm text-muted">The kitchen's seasonal pick, served with a glass of house wine.</p></div></article>
+        <article class="dish" data-cat="lunch" hidden><div class="zoom aspect-[4/3]"><img src="https://images.unsplash.com/photo-1660380775592-5647075c8ea0?auto=format&fit=crop&q=70&w=700" alt="A plated lunch dish" loading="lazy"></div><div class="p-5"><div class="flex items-baseline justify-between gap-3"><h3 class="text-2xl font-semibold">Plate of the day</h3><span class="font-semibold text-accent">$14.95</span></div><p class="mt-2 text-sm text-muted">One main, one side and fresh bread. Ask what is on today.</p></div></article>
+        <article class="dish" data-cat="lunch" hidden><div class="zoom aspect-[4/3]"><img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&q=70&w=700" alt="Sliced grilled meat" loading="lazy"></div><div class="p-5"><div class="flex items-baseline justify-between gap-3"><h3 class="text-2xl font-semibold">Grilled steak lunch</h3><span class="font-semibold text-accent">$18.95</span></div><p class="mt-2 text-sm text-muted">A smaller cut of our sirloin with salad and warm potatoes.</p></div></article>
+        <article class="dish" data-cat="lunch" hidden><div class="zoom aspect-[4/3]"><img src="https://images.unsplash.com/photo-1580959375944-abd7e991f971?auto=format&fit=crop&q=70&w=700" alt="Fish fillet on a plate" loading="lazy"></div><div class="p-5"><div class="flex items-baseline justify-between gap-3"><h3 class="text-2xl font-semibold">Fish of the day</h3><span class="font-semibold text-accent">$17.95</span></div><p class="mt-2 text-sm text-muted">Light lunch portion with herbs and lemon.</p></div></article>
+        <article class="dish" data-cat="dessert" hidden><div class="zoom aspect-[4/3]"><img src="https://images.unsplash.com/photo-1608108132933-741a71c144ef?auto=format&fit=crop&q=70&w=700" alt="Chocolate cake on a plate" loading="lazy"></div><div class="p-5"><div class="flex items-baseline justify-between gap-3"><h3 class="text-2xl font-semibold">Chocolate cake</h3><span class="font-semibold text-accent">$8.50</span></div><p class="mt-2 text-sm text-muted">Dark, moist and served with lightly whipped cream.</p></div></article>
+        <article class="dish" data-cat="dessert" hidden><div class="zoom aspect-[4/3]"><img src="https://images.unsplash.com/photo-1762032313029-7d799c618eae?auto=format&fit=crop&q=70&w=700" alt="Assorted fresh pastries" loading="lazy"></div><div class="p-5"><div class="flex items-baseline justify-between gap-3"><h3 class="text-2xl font-semibold">Pastry plate</h3><span class="font-semibold text-accent">$9.50</span></div><p class="mt-2 text-sm text-muted">A selection of small pastries baked this morning.</p></div></article>
+        <article class="dish" data-cat="drinks" hidden><div class="zoom aspect-[4/3]"><img src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&q=70&w=700" alt="A latte in a cup" loading="lazy"></div><div class="p-5"><div class="flex items-baseline justify-between gap-3"><h3 class="text-2xl font-semibold">Latte</h3><span class="font-semibold text-accent">$4.50</span></div><p class="mt-2 text-sm text-muted">Double espresso with silky steamed milk.</p></div></article>
+        <article class="dish" data-cat="drinks" hidden><div class="zoom aspect-[4/3]"><img src="https://images.unsplash.com/photo-1660229496744-1c772fabc06a?auto=format&fit=crop&q=70&w=700" alt="A cup of coffee" loading="lazy"></div><div class="p-5"><div class="flex items-baseline justify-between gap-3"><h3 class="text-2xl font-semibold">Filter coffee</h3><span class="font-semibold text-accent">$3.75</span></div><p class="mt-2 text-sm text-muted">Freshly brewed, with free refills at the table.</p></div></article>
+      </div>
+      <div class="mt-12 text-center"><a href="#reserve" class="btn btn-solid">Full menu</a></div>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section id="events" class="py-20 md:py-28">
+    <div class="wrap">
+      <div class="grid items-center gap-12 md:grid-cols-2">
+        <div class="min-w-0">
+          <p class="eyebrow">A warm, charming atmosphere</p>
+          <h2 class="h2 mt-4">Private dining &amp; events</h2>
+          <p class="mt-6 max-w-xl leading-relaxed text-muted">Birthdays, team dinners, rehearsal meals or a quiet table for twenty. We shape the menu, the room and the evening around your guests, and handle catering for events of any size.</p>
+          <div class="mt-8 flex flex-wrap gap-3"><a href="#reserve" class="btn btn-solid">Explore events</a><a href="#reserve" class="btn btn-line">Reservation</a></div>
+        </div>
+        <div class="zoom aspect-[4/3] w-full rounded-sm"><img src="https://images.unsplash.com/photo-1784294460195-1a45ed54970c?auto=format&fit=crop&q=70&w=1100" alt="A rustic room with tables set for an event" loading="lazy"></div>
+      </div>
+      <div class="mt-14 grid grid-cols-2 gap-3 md:grid-cols-4">
+        <div class="zoom aspect-square rounded-sm"><img src="https://images.unsplash.com/photo-1667388969250-1c7220bf3f37?auto=format&fit=crop&q=70&w=600" alt="Dining room" loading="lazy"></div>
+        <div class="zoom aspect-square rounded-sm"><img src="https://images.unsplash.com/photo-1695641738244-25e5355e9a42?auto=format&fit=crop&q=70&w=600" alt="Candlelit table" loading="lazy"></div>
+        <div class="zoom aspect-square rounded-sm"><img src="https://images.unsplash.com/photo-1646426956091-28c8c85ec1f7?auto=format&fit=crop&q=70&w=600" alt="Guests at wooden tables" loading="lazy"></div>
+        <div class="zoom aspect-square rounded-sm"><img src="https://images.unsplash.com/photo-1694685367640-05d6624e57f1?auto=format&fit=crop&q=70&w=600" alt="Seafood rice" loading="lazy"></div>
+        <div class="zoom aspect-square rounded-sm"><img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&q=70&w=600" alt="Grilled meat" loading="lazy"></div>
+        <div class="zoom aspect-square rounded-sm"><img src="https://images.unsplash.com/photo-1580959375944-abd7e991f971?auto=format&fit=crop&q=70&w=600" alt="Fish dish" loading="lazy"></div>
+        <div class="zoom aspect-square rounded-sm"><img src="https://images.unsplash.com/photo-1608108132933-741a71c144ef?auto=format&fit=crop&q=70&w=600" alt="Chocolate cake" loading="lazy"></div>
+        <div class="zoom aspect-square rounded-sm"><img src="https://images.unsplash.com/photo-1660380775592-5647075c8ea0?auto=format&fit=crop&q=70&w=600" alt="Plated dish and wine" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guestbook -->
+  <section id="guestbook" class="bg-surface py-20 md:py-28">
+    <div class="wrap">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p class="eyebrow">Guestbook</p>
+          <h2 class="h2 mt-4">People say about us</h2>
+          <p class="mt-3 text-sm text-muted">Sample reviews. Replace them with real ones from your guests.</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="arrow" id="prevReview" aria-label="Previous reviews"><svg class="h-5 w-5" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+          <button class="arrow" id="nextReview" aria-label="Next reviews"><svg class="h-5 w-5" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+        </div>
+      </div>
+      <div class="scroller mt-12" id="reviews" tabindex="0" aria-label="Guest reviews">
+        <figure class="lift flex flex-col border border-line bg-bg p-8"><blockquote class="flex-1 text-lg leading-relaxed">We booked for a family birthday and everything felt easy. The grilled fish was the best thing I ate all month, and the staff never rushed us.</blockquote><figcaption class="mt-6 flex items-center gap-3"><span class="flex h-11 w-11 items-center justify-center rounded-full bg-accent font-semibold text-onaccent">NA</span><span><span class="block font-semibold">Nadia A.</span><span class="text-sm text-muted">Birthday dinner</span></span></figcaption></figure>
+        <figure class="lift flex flex-col border border-line bg-bg p-8"><blockquote class="flex-1 text-lg leading-relaxed">Lovely room and a kitchen you can watch. The wine suggestion was spot on. We came for lunch and stayed for dessert.</blockquote><figcaption class="mt-6 flex items-center gap-3"><span class="flex h-11 w-11 items-center justify-center rounded-full bg-accent font-semibold text-onaccent">DT</span><span><span class="block font-semibold">Daniel T.</span><span class="text-sm text-muted">Weekday lunch</span></span></figcaption></figure>
+        <figure class="lift flex flex-col border border-line bg-bg p-8"><blockquote class="flex-1 text-lg leading-relaxed">Our team dinner in the private room went perfectly. The set menu was generous and the service was warm without being fussy.</blockquote><figcaption class="mt-6 flex items-center gap-3"><span class="flex h-11 w-11 items-center justify-center rounded-full bg-accent font-semibold text-onaccent">LH</span><span><span class="block font-semibold">Lina H.</span><span class="text-sm text-muted">Company event</span></span></figcaption></figure>
+        <figure class="lift flex flex-col border border-line bg-bg p-8"><blockquote class="flex-1 text-lg leading-relaxed">The seafood rice is made for sharing. Crisp bottom, deep flavour. I'm already planning the next visit.</blockquote><figcaption class="mt-6 flex items-center gap-3"><span class="flex h-11 w-11 items-center justify-center rounded-full bg-accent font-semibold text-onaccent">OK</span><span><span class="block font-semibold">Omar K.</span><span class="text-sm text-muted">Dinner for four</span></span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation -->
+  <section id="reserve" class="py-20 md:py-28">
+    <div class="wrap">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="eyebrow">Check availability</p>
+        <h2 class="h2 mt-4">Make a reservation</h2>
+      </div>
+      <div class="mt-14 grid gap-8 lg:grid-cols-5">
+        <div class="min-w-0 border border-line bg-surface p-8 lg:col-span-2">
+          <h3 class="text-3xl font-semibold">Opening times</h3>
+          <dl class="hours mt-6 divide-y divide-line">
+            <div class="flex justify-between gap-4 py-3"><dt>Monday to Thursday</dt><dd class="text-muted tabular-nums">11:00 – 22:00</dd></div>
+            <div class="flex justify-between gap-4 py-3"><dt>Friday and Saturday</dt><dd class="text-muted tabular-nums">11:00 – 23:30</dd></div>
+            <div class="flex justify-between gap-4 py-3"><dt>Sunday brunch</dt><dd class="text-muted tabular-nums">10:00 – 21:00</dd></div>
+          </dl>
+          <p class="mt-8 text-sm uppercase tracking-widest text-muted">Call us now</p>
+          <p class="mt-1 font-display text-3xl font-semibold text-accent"><a href="tel:+601117807851">+60 11-1780 7851</a></p>
+          <a href="https://wa.me/601117807851" target="_blank" rel="noopener" class="btn btn-line mt-5">WhatsApp us</a>
+        </div>
+        <form id="bookForm" class="min-w-0 border border-line bg-surface p-8 lg:col-span-3" novalidate>
+          <h3 class="text-3xl font-semibold">Book a table</h3>
+          <div class="mt-6 grid gap-5 sm:grid-cols-2">
+            <div class="sm:col-span-2"><label class="label" for="bName">Name</label><input class="field" id="bName" type="text" autocomplete="name" placeholder="Your name" required></div>
+            <div><label class="label" for="bParty">Party size</label><select class="field" id="bParty"></select></div>
+            <div><label class="label" for="bDate">Date</label><input class="field" id="bDate" type="date" required></div>
+            <div class="sm:col-span-2"><label class="label" for="bTime">Time</label><select class="field" id="bTime"></select></div>
+          </div>
+          <button class="btn btn-solid mt-8" type="submit">Book a table</button>
+          <p id="bookMsg" class="mt-4 min-h-[1.5rem] text-sm text-accent" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section id="news" class="bg-surface py-20 md:py-28">
+    <div class="wrap">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="eyebrow">From the kitchen</p>
+        <h2 class="h2 mt-4">Our news &amp; events</h2>
+        <p class="mt-3 text-sm text-muted">Sample posts. Replace with your own.</p>
+      </div>
+      <div class="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <article class="lift flex flex-col border border-line bg-bg"><div class="zoom aspect-[16/10]"><img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&q=70&w=800" alt="Grilled meat on a plate" loading="lazy"></div><div class="flex flex-1 flex-col p-6"><p class="text-xs font-semibold uppercase tracking-widest text-accent">3 Dec 2026 &middot; Grill</p><h3 class="mt-3 text-2xl font-semibold">Why we cook over oak</h3><p class="mt-3 flex-1 text-sm text-muted">A short look at how live fire changes the flavour of everything on our menu.</p><a href="#news" class="more mt-5 text-sm font-semibold uppercase tracking-widest text-accent">Read more</a></div></article>
+        <article class="lift flex flex-col border border-line bg-bg"><div class="zoom aspect-[16/10]"><img src="https://images.unsplash.com/photo-1694685367640-05d6624e57f1?auto=format&fit=crop&q=70&w=800" alt="Seafood rice" loading="lazy"></div><div class="flex flex-1 flex-col p-6"><p class="text-xs font-semibold uppercase tracking-widest text-accent">26 Nov 2026 &middot; Seafood</p><h3 class="mt-3 text-2xl font-semibold">Seafood rice for the table</h3><p class="mt-3 flex-1 text-sm text-muted">How we get the crisp golden crust at the bottom of the pan.</p><a href="#news" class="more mt-5 text-sm font-semibold uppercase tracking-widest text-accent">Read more</a></div></article>
+        <article class="lift flex flex-col border border-line bg-bg"><div class="zoom aspect-[16/10]"><img src="https://images.unsplash.com/photo-1646426956091-28c8c85ec1f7?auto=format&fit=crop&q=70&w=800" alt="Guests at wooden tables" loading="lazy"></div><div class="flex flex-1 flex-col p-6"><p class="text-xs font-semibold uppercase tracking-widest text-accent">18 Nov 2026 &middot; Events</p><h3 class="mt-3 text-2xl font-semibold">Hosting your year-end party</h3><p class="mt-3 flex-1 text-sm text-muted">Set menus, room layouts and dates still open for the holiday season.</p><a href="#news" class="more mt-5 text-sm font-semibold uppercase tracking-widest text-accent">Read more</a></div></article>
+        <article class="lift flex flex-col border border-line bg-bg"><div class="zoom aspect-[16/10]"><img src="https://images.unsplash.com/photo-1608108132933-741a71c144ef?auto=format&fit=crop&q=70&w=800" alt="Chocolate cake" loading="lazy"></div><div class="flex flex-1 flex-col p-6"><p class="text-xs font-semibold uppercase tracking-widest text-accent">9 Nov 2026 &middot; Dessert</p><h3 class="mt-3 text-2xl font-semibold">The chocolate cake recipe story</h3><p class="mt-3 flex-1 text-sm text-muted">Our pastry cook explains the three ingredients that matter most.</p><a href="#news" class="more mt-5 text-sm font-semibold uppercase tracking-widest text-accent">Read more</a></div></article>
+        <article class="lift flex flex-col border border-line bg-bg"><div class="zoom aspect-[16/10]"><img src="https://images.unsplash.com/photo-1580959375944-abd7e991f971?auto=format&fit=crop&q=70&w=800" alt="Fish dish" loading="lazy"></div><div class="flex flex-1 flex-col p-6"><p class="text-xs font-semibold uppercase tracking-widest text-accent">1 Nov 2026 &middot; Market</p><h3 class="mt-3 text-2xl font-semibold">Fish of the day, explained</h3><p class="mt-3 flex-1 text-sm text-muted">How we choose each morning's catch and plan the plate around it.</p><a href="#news" class="more mt-5 text-sm font-semibold uppercase tracking-widest text-accent">Read more</a></div></article>
+        <article class="lift flex flex-col border border-line bg-bg"><div class="zoom aspect-[16/10]"><img src="https://images.unsplash.com/photo-1695641738244-25e5355e9a42?auto=format&fit=crop&q=70&w=800" alt="Candlelit table" loading="lazy"></div><div class="flex flex-1 flex-col p-6"><p class="text-xs font-semibold uppercase tracking-widest text-accent">24 Oct 2026 &middot; Wine</p><h3 class="mt-3 text-2xl font-semibold">Wine evenings are back</h3><p class="mt-3 flex-1 text-sm text-muted">One grower, four glasses and a short tasting menu, every second Thursday.</p><a href="#news" class="more mt-5 text-sm font-semibold uppercase tracking-widest text-accent">Read more</a></div></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="border-t border-line">
+  <div class="wrap grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="min-w-0">
+      <p class="font-display text-3xl font-bold">Linden Table</p>
+      <p class="mt-4 max-w-xs text-sm leading-relaxed text-muted">A wood-fired kitchen and wine bar. Short menu, long evenings.</p>
+    </div>
+    <div class="min-w-0">
+      <h3 class="text-2xl font-semibold">Find us</h3>
+      <p class="mt-4 text-sm text-muted">123 Linden Street, Your City</p>
+      <p class="mt-2 text-sm text-muted">Call: <a class="font-semibold text-fg hover:text-accent" href="tel:+601117807851">+60 11-1780 7851</a></p>
+      <p class="mt-2 text-sm text-muted">WhatsApp: <a class="font-semibold text-fg hover:text-accent" href="https://wa.me/601117807851" target="_blank" rel="noopener">+60 11-1780 7851</a></p>
+    </div>
+    <div class="min-w-0">
+      <h3 class="text-2xl font-semibold">Opening hours</h3>
+      <p class="mt-4 text-sm text-muted">Mon–Thu: 11:00 – 22:00</p>
+      <p class="mt-2 text-sm text-muted">Fri–Sat: 11:00 – 23:30</p>
+      <p class="mt-2 text-sm text-muted">Sun: 10:00 – 21:00</p>
+    </div>
+    <div class="min-w-0">
+      <h3 class="text-2xl font-semibold">Private dining</h3>
+      <p class="mt-4 break-all text-sm text-muted"><a class="hover:text-accent" href="mailto:haziqhaspi99@gmail.com">haziqhaspi99@gmail.com</a></p>
+      <a href="#reserve" class="btn btn-solid mt-6">Book your table now</a>
+    </div>
+  </div>
+  <div class="border-t border-line py-6 text-center text-sm text-muted">
+    <div class="wrap">
+      <p>&copy; 2026 Linden Table. All rights reserved.</p>
+      <p class="mt-2 text-xs">Photos from <a class="underline hover:text-fg" href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> by Rook of Arts, Jennifer Burk, John Fornander, Glenov Brankovic, Benjamin Brunner, Tim Toomey, Dwi Agus Prasetiyo, Jules Cadusseau, Margo Evardson, Jeremy Yap, Hannah Reid and Anastasiya Badun.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    /* mobile nav */
+    var btn = document.getElementById('menuBtn');
+    var nav = document.getElementById('mobileNav');
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('hidden') === false;
+      nav.classList.toggle('flex', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') { nav.classList.add('hidden'); nav.classList.remove('flex'); btn.setAttribute('aria-expanded', 'false'); }
+    });
+
+    /* header shadow + progress bar */
+    var header = document.querySelector('.site-header');
+    var bar = document.getElementById('progress');
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ')';
+        header.classList.toggle('scrolled', window.scrollY > 8);
+        ticking = false;
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* hero slider */
+    var slides = Array.prototype.slice.call(document.querySelectorAll('[data-slide]'));
+    var dots = Array.prototype.slice.call(document.querySelectorAll('[data-dot]'));
+    var current = 0, timer = null;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(i) {
+      current = (i + slides.length) % slides.length;
+      slides.forEach(function (s, n) { s.classList.toggle('is-active', n === current); });
+      dots.forEach(function (d, n) { d.setAttribute('aria-current', String(n === current)); });
+    }
+    function start() { if (reduce || timer) return; timer = setInterval(function () { show(current + 1); }, 6500); }
+    function stop() { clearInterval(timer); timer = null; }
+    document.getElementById('prevSlide').addEventListener('click', function () { show(current - 1); stop(); start(); });
+    document.getElementById('nextSlide').addEventListener('click', function () { show(current + 1); stop(); start(); });
+    dots.forEach(function (d) { d.addEventListener('click', function () { show(parseInt(d.getAttribute('data-dot'), 10)); stop(); start(); }); });
+    var hero = document.getElementById('hero');
+    hero.addEventListener('mouseenter', stop);
+    hero.addEventListener('mouseleave', start);
+    hero.addEventListener('focusin', stop);
+    hero.addEventListener('focusout', start);
+    start();
+
+    /* menu tabs */
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    var dishes = Array.prototype.slice.call(document.querySelectorAll('.dish'));
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        var cat = t.getAttribute('data-tab');
+        tabs.forEach(function (o) { o.setAttribute('aria-selected', String(o === t)); });
+        var n = 0;
+        dishes.forEach(function (d) {
+          var match = d.getAttribute('data-cat') === cat;
+          d.classList.remove('reveal', 'in', 'pop');
+          d.style.removeProperty('--d');
+          d.hidden = !match;
+          if (match) { d.style.animationDelay = (n++ * 80) + 'ms'; void d.offsetWidth; d.classList.add('pop'); }
+        });
+      });
+    });
+
+    /* reviews scroller */
+    var rv = document.getElementById('reviews');
+    document.getElementById('prevReview').addEventListener('click', function () { rv.scrollBy({ left: -rv.clientWidth * 0.8, behavior: 'smooth' }); });
+    document.getElementById('nextReview').addEventListener('click', function () { rv.scrollBy({ left: rv.clientWidth * 0.8, behavior: 'smooth' }); });
+    rv.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') rv.scrollBy({ left: rv.clientWidth * 0.8, behavior: 'smooth' });
+      if (e.key === 'ArrowLeft') rv.scrollBy({ left: -rv.clientWidth * 0.8, behavior: 'smooth' });
+    });
+
+    /* booking form */
+    var party = document.getElementById('bParty'), time = document.getElementById('bTime'), date = document.getElementById('bDate');
+    for (var p = 1; p <= 20; p++) { var o = document.createElement('option'); o.value = p; o.textContent = p === 1 ? '1 person' : p + ' people'; if (p === 2) o.selected = true; party.appendChild(o); }
+    for (var h = 11; h <= 22; h++) { ['00', '30'].forEach(function (m) { if (h === 22 && m === '30') return; var o2 = document.createElement('option'); var label = (h > 12 ? h - 12 : h) + ':' + m + (h >= 12 ? ' PM' : ' AM'); o2.value = label; o2.textContent = label; if (label === '7:00 PM') o2.selected = true; time.appendChild(o2); }); }
+    var today = new Date(); date.min = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+    document.getElementById('bookForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('bName').value.trim();
+      var msg = document.getElementById('bookMsg');
+      if (!name || !date.value) { msg.textContent = 'Please enter your name and choose a date.'; return; }
+      msg.textContent = 'Thanks, ' + name + '. This demo form does not send bookings yet. Connect it to your reservation system.';
+    });
+
+    /* scroll reveal */
+    if (!document.documentElement.classList.contains('js')) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        io.unobserve(el);
+        if (!el.classList.contains('reveal')) return;
+        el.classList.add('in');
+        var d = parseInt(el.style.getPropertyValue('--d'), 10) || 0;
+        setTimeout(function () { el.classList.remove('reveal', 'in'); el.style.removeProperty('--d'); }, 1000 + d);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    function add(el, i) { el.classList.add('reveal'); el.style.setProperty('--d', (Math.min(i, 5) * 100) + 'ms'); io.observe(el); }
+    function group(c) { Array.prototype.forEach.call(c.children, add); }
+    var STAG = '.grid, ul, dl, [data-stagger], .scroller';
+    document.querySelectorAll('main > section:not(#hero) .wrap, main > section:not(#hero) .wrap > *, footer .wrap').forEach(function (w) {
+      if (w.matches('.wrap')) {
+        if (w.matches('.grid')) { group(w); return; }
+        Array.prototype.forEach.call(w.children, function (k, i) {
+          if (k.matches(STAG) && k.children.length > 1) group(k); else if (!k.matches('.grid, .flex')) add(k, i); else if (k.matches('.flex')) add(k, i);
+        });
+      }
+    });
+  })();
+</script>
+</body>
+</html>

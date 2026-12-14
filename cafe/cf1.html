@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Copper Cup Coffee</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          bg: 'var(--bg)', surface: 'var(--surface)', surface2: 'var(--surface2)',
+          fg: 'var(--fg)', muted: 'var(--muted)', accent: 'var(--accent)',
+          onaccent: 'var(--onaccent)', line: 'var(--line)',
+          dbg: 'var(--dbg)', dfg: 'var(--dfg)', dmuted: 'var(--dmuted)', dline: 'var(--dline)'
+        },
+        fontFamily: {
+          display: ['"Playfair Display"', 'Georgia', 'serif'],
+          sans: ['Poppins', 'system-ui', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  /* Layout: light page with a dark coffee-brown hero, testimonial band and footer. Single committed look, no dark mode switch. */
+  :root {
+    --bg: #fbfaf7;
+    --surface: #ffffff;
+    --surface2: #f0eae1;
+    --fg: #241812;
+    --muted: #6a5a4f;
+    --accent: #b4550e;
+    --onaccent: #ffffff;
+    --line: #e3d9cc;
+    --dbg: #1f1510;
+    --dfg: #f6eee4;
+    --dmuted: #b9a999;
+    --dline: #3a2b21;
+    color-scheme: light;
+  }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: Poppins, system-ui, sans-serif; line-height: 1.65; }
+  img { max-width: 100%; display: block; }
+  h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; text-wrap: balance; line-height: 1.12; }
+  .wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .eyebrow { font-size: .78rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+  .h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); font-weight: 700; }
+
+  .btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .85rem 1.9rem; font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; border-radius: 9999px; transition: transform .2s ease, background .2s ease, color .2s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-solid { background: var(--accent); color: var(--onaccent); }
+  .btn-light { border: 1.5px solid #fff; color: #fff; }
+  .btn-light:hover { background: #fff; color: var(--dbg); }
+  .btn-line { border: 1.5px solid var(--accent); color: var(--accent); }
+  .btn-line:hover { background: var(--accent); color: var(--onaccent); }
+  .btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%); transform: translateX(-120%); transition: transform .7s ease; pointer-events: none; }
+  .btn:hover::after { transform: translateX(120%); }
+
+  .site-header { background: color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: box-shadow .3s ease; }
+  .site-header.scrolled { box-shadow: 0 10px 30px rgba(36,24,18,.12); }
+  #progress { position: fixed; top: 0; left: 0; width: 100%; height: 3px; background: var(--accent); transform-origin: left; transform: scaleX(0); z-index: 60; }
+  .navlink { position: relative; transition: color .2s ease; }
+  .navlink::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+  .navlink:hover { color: var(--accent); }
+  .navlink:hover::after { transform: scaleX(1); }
+
+  /* hero slider */
+  .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 1s; }
+  .slide.is-active { opacity: 1; visibility: visible; z-index: 1; }
+  .slide > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
+  .slide.is-active > img { animation: kb 9s ease-out forwards; }
+  @keyframes kb { from { transform: scale(1.12); } to { transform: scale(1); } }
+  .slide .s-in > * { opacity: 0; }
+  .slide.is-active .s-in > * { animation: fadeUp .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  .slide.is-active .s-in > *:nth-child(1) { animation-delay: .2s; }
+  .slide.is-active .s-in > *:nth-child(2) { animation-delay: .4s; }
+  .slide.is-active .s-in > *:nth-child(3) { animation-delay: .6s; }
+  .slide.is-active .s-in > *:nth-child(4) { animation-delay: .8s; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+  .dot { width: .75rem; height: .75rem; border-radius: 9999px; border: 1.5px solid #fff; background: transparent; transition: background .3s ease, transform .3s ease; }
+  .dot[aria-current="true"] { background: #fff; transform: scale(1.25); }
+  .arrow { display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: 1.5px solid currentColor; border-radius: 9999px; transition: background .25s ease, color .25s ease, border-color .25s ease; }
+  .arrow:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* image zoom */
+  .zoom { position: relative; overflow: hidden; isolation: isolate; background: var(--surface2); }
+  .zoom img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.2,.7,.2,1); will-change: transform; }
+  .zoom:hover img { transform: scale(1.12); }
+
+  .lift { transition: transform .35s ease, box-shadow .35s ease; }
+  .lift:hover { transform: translateY(-8px); box-shadow: 0 22px 44px rgba(36,24,18,.18); }
+  .more { font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .more::after { content: " \2192"; display: inline-block; transition: transform .25s ease; }
+  .more:hover::after { transform: translateX(6px); }
+  .scroller { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .scroller::-webkit-scrollbar { display: none; }
+  .scroller > * { scroll-snap-align: start; flex: 0 0 90%; min-width: 0; }
+  @media (min-width: 768px) { .scroller > * { flex-basis: calc(50% - .625rem); } }
+  .field { width: 100%; min-width: 0; background: var(--surface); border: 1px solid var(--line); color: var(--fg); padding: .85rem 1rem; border-radius: .5rem; font: inherit; transition: border-color .2s ease, box-shadow .2s ease; }
+  .field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); outline: none; }
+  .label { display: block; margin-bottom: .35rem; font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .social { display: inline-flex; align-items: center; padding: .5rem 1.1rem; border: 1px solid var(--line); border-radius: 9999px; font-size: .85rem; font-weight: 500; transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease; }
+  .social:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateY(-3px); }
+  .contact-row { transition: transform .25s ease; }
+  .contact-row:hover { transform: translateX(6px); }
+
+  .js .reveal { opacity: 0; transform: translateY(32px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  .float-y { animation: floatY 6s ease-in-out infinite; }
+  @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .float-y { animation: none; }
+    .slide > img, .slide.is-active > img { animation: none; transform: none; }
+    .slide .s-in > *, .slide.is-active .s-in > * { opacity: 1; animation: none; }
+    .zoom img, .btn, .btn::after, .lift, .social, .contact-row { transition: none; }
+  }
+</style>
+<script>
+  (function () {
+    var ok = 'IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (ok) document.documentElement.classList.add('js');
+  })();
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-cup" viewBox="0 0 48 48"><path d="M8 18h26v10a12 12 0 0 1-12 12h-2A12 12 0 0 1 8 28V18Z" fill="currentColor"/><path d="M34 21h3a5 5 0 0 1 0 10h-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M15 6c-2 3 2 4 0 8M22 6c-2 3 2 4 0 8M29 6c-2 3 2 4 0 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div id="progress" aria-hidden="true"></div>
+
+<!-- Header -->
+<header class="site-header sticky top-0 z-40 border-b border-line">
+  <div class="wrap flex items-center justify-between gap-4 py-4">
+    <a href="#top" id="top" class="flex items-center gap-2 font-display text-2xl font-extrabold tracking-tight">
+      <svg class="h-8 w-8 text-accent" aria-hidden="true"><use href="#i-cup"/></svg>
+      Copper Cup
+    </a>
+    <nav class="hidden items-center gap-8 text-sm font-medium lg:flex" aria-label="Main">
+      <a class="navlink" href="#top">Home</a>
+      <a class="navlink" href="#about">About</a>
+      <a class="navlink" href="#coffees">Coffees</a>
+      <a class="navlink" href="#reviews">Reviews</a>
+      <a class="navlink" href="#blog">Blog</a>
+      <a class="navlink" href="#contact">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="#contact" class="btn btn-solid hidden !py-2.5 sm:inline-flex">Order now</a>
+      <button id="menuBtn" class="rounded-lg border border-line p-2 lg:hidden" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav id="mobileNav" class="wrap hidden flex-col gap-1 pb-4 lg:hidden" aria-label="Mobile">
+    <a class="rounded-lg px-2 py-2.5 hover:bg-surface2" href="#top">Home</a>
+    <a class="rounded-lg px-2 py-2.5 hover:bg-surface2" href="#about">About</a>
+    <a class="rounded-lg px-2 py-2.5 hover:bg-surface2" href="#coffees">Coffees</a>
+    <a class="rounded-lg px-2 py-2.5 hover:bg-surface2" href="#reviews">Reviews</a>
+    <a class="rounded-lg px-2 py-2.5 hover:bg-surface2" href="#blog">Blog</a>
+    <a class="rounded-lg px-2 py-2.5 hover:bg-surface2" href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero slider -->
+  <section id="hero" aria-roledescription="carousel" aria-label="Featured">
+    <div class="relative min-h-[34rem] overflow-hidden bg-dbg md:min-h-[40rem]">
+      <div class="slide is-active" data-slide aria-label="Slide 1 of 3">
+        <img src="https://images.unsplash.com/photo-1640735099606-8181a8c8f5a7?auto=format&fit=crop&q=70&w=1800" alt="A cup of coffee on a wooden table" width="1800" height="1200">
+        <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(31,21,16,.88), rgba(31,21,16,.3));"></div>
+        <div class="wrap relative flex h-full min-h-[34rem] items-center py-24 md:min-h-[40rem]">
+          <div class="s-in max-w-2xl text-white">
+            <p class="eyebrow !text-[#f0b27a]">Coffee shop</p>
+            <h1 class="mt-5 text-5xl font-bold sm:text-6xl lg:text-7xl">Coffee, roasted slow and poured with care</h1>
+            <p class="mt-6 max-w-lg text-lg opacity-90">Small batches, honest beans and a warm seat by the window.</p>
+            <div class="mt-9 flex flex-wrap gap-3"><a href="#about" class="btn btn-solid">About us</a><a href="tel:+601117807851" class="btn btn-light">Call now</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide" data-slide aria-label="Slide 2 of 3">
+        <img src="https://images.unsplash.com/photo-1741265805852-32186a6d0dd3?auto=format&fit=crop&q=70&w=1800" alt="Inside a cozy cafe" width="1800" height="1200">
+        <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(31,21,16,.88), rgba(31,21,16,.3));"></div>
+        <div class="wrap relative flex h-full min-h-[34rem] items-center py-24 md:min-h-[40rem]">
+          <div class="s-in max-w-2xl text-white">
+            <p class="eyebrow !text-[#f0b27a]">Come in and stay</p>
+            <h2 class="mt-5 text-5xl font-bold sm:text-6xl lg:text-7xl">A quiet corner for your morning</h2>
+            <p class="mt-6 max-w-lg text-lg opacity-90">Free refills on filter coffee, fast wifi and plenty of power outlets.</p>
+            <div class="mt-9 flex flex-wrap gap-3"><a href="#about" class="btn btn-solid">About us</a><a href="tel:+601117807851" class="btn btn-light">Call now</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide" data-slide aria-label="Slide 3 of 3">
+        <img src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&q=70&w=1800" alt="A latte in a cup" width="1800" height="1200">
+        <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(31,21,16,.88), rgba(31,21,16,.3));"></div>
+        <div class="wrap relative flex h-full min-h-[34rem] items-center py-24 md:min-h-[40rem]">
+          <div class="s-in max-w-2xl text-white">
+            <p class="eyebrow !text-[#f0b27a]">Coffee to go</p>
+            <h2 class="mt-5 text-5xl font-bold sm:text-6xl lg:text-7xl">Order ahead and skip the line</h2>
+            <p class="mt-6 max-w-lg text-lg opacity-90">Tell us what you want and we'll have it hot and waiting at the counter.</p>
+            <div class="mt-9 flex flex-wrap gap-3"><a href="#about" class="btn btn-solid">About us</a><a href="tel:+601117807851" class="btn btn-light">Call now</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="absolute inset-x-0 bottom-6 z-10 text-white">
+        <div class="wrap flex items-center justify-between">
+          <div class="flex items-center gap-3" role="group" aria-label="Choose slide">
+            <button class="dot" aria-label="Show slide 1" aria-current="true" data-dot="0"></button>
+            <button class="dot" aria-label="Show slide 2" data-dot="1"></button>
+            <button class="dot" aria-label="Show slide 3" data-dot="2"></button>
+          </div>
+          <div class="flex gap-2">
+            <button class="arrow" id="prevSlide" aria-label="Previous slide"><svg class="h-5 w-5" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+            <button class="arrow" id="nextSlide" aria-label="Next slide"><svg class="h-5 w-5" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-20 md:py-28">
+    <div class="wrap grid items-center gap-14 md:grid-cols-2">
+      <div class="relative">
+        <div class="absolute -bottom-4 -right-4 h-full w-full rounded-3xl border-2 border-accent" aria-hidden="true"></div>
+        <div class="zoom relative aspect-[4/5] w-full rounded-3xl"><img src="https://images.unsplash.com/photo-1743356629215-abb470447e71?auto=format&fit=crop&q=70&w=900" alt="Roasted coffee beans in a small bowl" loading="lazy"></div>
+      </div>
+      <div class="min-w-0">
+        <p class="eyebrow">Small-batch roasting</p>
+        <h2 class="h2 mt-4">About our shop</h2>
+        <p class="mt-6 max-w-xl leading-relaxed text-muted">Copper Cup began as a single roaster in the back of a bakery. Today we still roast every bag ourselves, taste every batch before it goes on sale, and serve the same beans at our bar that we sell on the shelf.</p>
+        <p class="mt-4 max-w-xl leading-relaxed text-muted">We buy directly from farms where we can, pay fair prices, and keep the menu short so every cup gets full attention.</p>
+        <a href="#coffees" class="btn btn-solid mt-8">Read more</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coffee offer -->
+  <section id="coffees" class="bg-surface2 py-20 md:py-28">
+    <div class="wrap">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="eyebrow">What we serve</p>
+        <h2 class="h2 mt-4">Our coffee offer</h2>
+      </div>
+      <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <article class="lift flex flex-col overflow-hidden rounded-2xl bg-surface"><div class="zoom aspect-[4/3]"><img src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&q=70&w=700" alt="A latte in a cup" loading="lazy"></div><div class="flex flex-1 flex-col p-6"><h3 class="text-xl font-bold">Types of coffee</h3><p class="mt-2 flex-1 text-sm text-muted">Espresso, flat white, cortado and slow-poured filter, all made to order.</p><a href="#contact" class="more mt-5">Read more</a></div></article>
+        <article class="lift flex flex-col overflow-hidden rounded-2xl bg-surface"><div class="zoom aspect-[4/3]"><img src="https://images.unsplash.com/photo-1743356629215-abb470447e71?auto=format&fit=crop&q=70&w=700" alt="Roasted coffee beans" loading="lazy"></div><div class="flex flex-1 flex-col p-6"><h3 class="text-xl font-bold">Bean varieties</h3><p class="mt-2 flex-1 text-sm text-muted">Single-origin lots and a house blend, roasted this week and sold by the bag.</p><a href="#contact" class="more mt-5">Read more</a></div></article>
+        <article class="lift flex flex-col overflow-hidden rounded-2xl bg-surface"><div class="zoom aspect-[4/3]"><img src="https://images.unsplash.com/photo-1762032313029-7d799c618eae?auto=format&fit=crop&q=70&w=700" alt="Fresh pastries" loading="lazy"></div><div class="flex flex-1 flex-col p-6"><h3 class="text-xl font-bold">Coffee &amp; pastry</h3><p class="mt-2 flex-1 text-sm text-muted">Croissants, buns and cakes baked each morning to go with your cup.</p><a href="#contact" class="more mt-5">Read more</a></div></article>
+        <article class="lift flex flex-col overflow-hidden rounded-2xl bg-surface"><div class="zoom aspect-[4/3]"><img src="https://images.unsplash.com/photo-1660229496744-1c772fabc06a?auto=format&fit=crop&q=70&w=700" alt="A cup of coffee" loading="lazy"></div><div class="flex flex-1 flex-col p-6"><h3 class="text-xl font-bold">Coffee to go</h3><p class="mt-2 flex-1 text-sm text-muted">Order ahead, pick up in two minutes. Bring your own cup for a discount.</p><a href="#contact" class="more mt-5">Read more</a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="reviews" class="bg-dbg py-20 text-dfg md:py-28">
+    <div class="wrap">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p class="eyebrow !text-[#f0b27a]">Testimonials</p>
+          <h2 class="h2 mt-4">What our customers say</h2>
+          <p class="mt-3 text-sm text-dmuted">Sample reviews. Replace them with real ones.</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="arrow" id="prevReview" aria-label="Previous reviews"><svg class="h-5 w-5" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+          <button class="arrow" id="nextReview" aria-label="Next reviews"><svg class="h-5 w-5" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+        </div>
+      </div>
+      <div class="scroller mt-12" id="reviewList" tabindex="0" aria-label="Customer reviews">
+        <figure class="flex flex-col rounded-2xl border border-dline p-8 transition-colors hover:border-accent"><blockquote class="flex-1 text-lg leading-relaxed">The best flat white I've had in years. The staff remember my order, and the beans I bought last week are still fantastic at home.</blockquote><figcaption class="mt-6 flex items-center gap-3"><span class="flex h-12 w-12 items-center justify-center rounded-full bg-accent font-semibold text-onaccent">JM</span><span><span class="block font-semibold">Joy M.</span><span class="text-sm text-dmuted">Regular customer</span></span></figcaption></figure>
+        <figure class="flex flex-col rounded-2xl border border-dline p-8 transition-colors hover:border-accent"><blockquote class="flex-1 text-lg leading-relaxed">I work from here two afternoons a week. Quiet enough to focus, and the pastries are a real treat when I finish a task.</blockquote><figcaption class="mt-6 flex items-center gap-3"><span class="flex h-12 w-12 items-center justify-center rounded-full bg-accent font-semibold text-onaccent">AS</span><span><span class="block font-semibold">Arif S.</span><span class="text-sm text-dmuted">Freelancer</span></span></figcaption></figure>
+        <figure class="flex flex-col rounded-2xl border border-dline p-8 transition-colors hover:border-accent"><blockquote class="flex-1 text-lg leading-relaxed">Ordering ahead is a game changer. My coffee is hot on the counter when I walk in, and it's always made right.</blockquote><figcaption class="mt-6 flex items-center gap-3"><span class="flex h-12 w-12 items-center justify-center rounded-full bg-accent font-semibold text-onaccent">MT</span><span><span class="block font-semibold">Mei T.</span><span class="text-sm text-dmuted">Commuter</span></span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section id="blog" class="py-20 md:py-28">
+    <div class="wrap">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="eyebrow">From the roastery</p>
+        <h2 class="h2 mt-4">Our blog</h2>
+        <p class="mt-3 text-sm text-muted">Sample posts. Replace them with your own.</p>
+      </div>
+      <div class="mt-14 grid gap-8 lg:grid-cols-2">
+        <article class="lift grid overflow-hidden rounded-2xl border border-line bg-surface sm:grid-cols-5">
+          <div class="zoom aspect-[4/3] sm:col-span-2 sm:aspect-auto"><span class="absolute left-3 top-3 z-10 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-onaccent">5 Dec</span><img src="https://images.unsplash.com/photo-1743356629215-abb470447e71?auto=format&fit=crop&q=70&w=700" alt="Roasted coffee beans" loading="lazy"></div>
+          <div class="flex min-w-0 flex-col p-6 sm:col-span-3"><h3 class="text-2xl font-bold">Prep techniques for better coffee</h3><p class="mt-3 flex-1 text-sm text-muted">Grind size, water temperature and timing: three small changes that make a big difference to your morning cup.</p><a href="#blog" class="more mt-5">Read more</a></div>
+        </article>
+        <article class="lift grid overflow-hidden rounded-2xl border border-line bg-surface sm:grid-cols-5">
+          <div class="zoom aspect-[4/3] sm:col-span-2 sm:aspect-auto"><span class="absolute left-3 top-3 z-10 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-onaccent">28 Nov</span><img src="https://images.unsplash.com/photo-1640735099606-8181a8c8f5a7?auto=format&fit=crop&q=70&w=700" alt="A cup of coffee on a wooden table" loading="lazy"></div>
+          <div class="flex min-w-0 flex-col p-6 sm:col-span-3"><h3 class="text-2xl font-bold">How to enjoy the best coffee</h3><p class="mt-3 flex-1 text-sm text-muted">Slow down, smell it first, and taste it while it is still warm. A short guide to getting more from every cup.</p><a href="#blog" class="more mt-5">Read more</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="bg-surface2 py-20 md:py-28">
+    <div class="wrap">
+      <div class="mx-auto max-w-2xl text-center">
+        <p class="eyebrow">Say hello</p>
+        <h2 class="h2 mt-4">Get in touch</h2>
+      </div>
+      <div class="mt-14 grid gap-8 lg:grid-cols-5">
+        <form id="contactForm" class="min-w-0 rounded-2xl bg-surface p-8 lg:col-span-3" novalidate>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div><label class="label" for="cName">Name</label><input class="field" id="cName" type="text" autocomplete="name" placeholder="Your name"></div>
+            <div><label class="label" for="cEmail">Email</label><input class="field" id="cEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+            <div class="sm:col-span-2"><label class="label" for="cPhone">Phone</label><input class="field" id="cPhone" type="tel" autocomplete="tel" placeholder="Your phone number"></div>
+            <div class="sm:col-span-2"><label class="label" for="cMsg">Message</label><textarea class="field" id="cMsg" rows="5" placeholder="How can we help?"></textarea></div>
+          </div>
+          <button class="btn btn-solid mt-8" type="submit">Send</button>
+          <p id="contactMsg" class="mt-4 min-h-[1.5rem] text-sm text-accent" role="status"></p>
+        </form>
+        <div class="min-w-0 rounded-2xl bg-dbg p-8 text-dfg lg:col-span-2">
+          <h3 class="text-2xl font-bold">Visit the shop</h3>
+          <ul class="mt-6 space-y-5">
+            <li class="contact-row flex items-start gap-4"><svg class="mt-1 h-6 w-6 shrink-0 text-[#f0b27a]" aria-hidden="true"><use href="#i-pin"/></svg><span class="text-dmuted">123 Roastery Lane,<br>Your City</span></li>
+            <li class="contact-row flex items-start gap-4"><svg class="mt-1 h-6 w-6 shrink-0 text-[#f0b27a]" aria-hidden="true"><use href="#i-phone"/></svg><a class="text-dmuted hover:text-white" href="tel:+601117807851">+60 11-1780 7851</a></li>
+            <li class="contact-row flex items-start gap-4"><svg class="mt-1 h-6 w-6 shrink-0 text-[#f0b27a]" aria-hidden="true"><use href="#i-phone"/></svg><a class="text-dmuted hover:text-white" href="https://wa.me/601117807851" target="_blank" rel="noopener">WhatsApp: +60 11-1780 7851</a></li>
+            <li class="contact-row flex items-start gap-4"><svg class="mt-1 h-6 w-6 shrink-0 text-[#f0b27a]" aria-hidden="true"><use href="#i-mail"/></svg><a class="break-all text-dmuted hover:text-white" href="mailto:haziqhaspi99@gmail.com">haziqhaspi99@gmail.com</a></li>
+          </ul>
+          <p class="mt-8 text-sm text-dmuted">Open daily 7:00 AM – 7:00 PM</p>
+          <div class="mt-8 flex flex-wrap gap-2">
+            <a class="social !border-dline !text-dfg hover:!border-accent" href="#contact">Instagram</a>
+            <a class="social !border-dline !text-dfg hover:!border-accent" href="#contact">Facebook</a>
+            <a class="social !border-dline !text-dfg hover:!border-accent" href="#contact">X</a>
+          </div>
+          <a class="btn btn-light mt-8" href="https://www.google.com/maps/search/?api=1&amp;query=coffee+shop" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="bg-dbg text-dmuted">
+  <div class="wrap py-10 text-center text-sm">
+    <p class="font-display text-2xl font-bold text-dfg">Copper Cup</p>
+    <p class="mt-3">&copy; 2026 Copper Cup Coffee. All rights reserved.</p>
+    <p class="mt-2 text-xs">Photos from <a class="underline hover:text-dfg" href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> by Karl H&ouml;rnfeldt, Vladimir Visotsky, Jeremy Yap, Hannah Busing, Anastasiya Badun and Hannah Reid.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById('menuBtn');
+    var nav = document.getElementById('mobileNav');
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('hidden') === false;
+      nav.classList.toggle('flex', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') { nav.classList.add('hidden'); nav.classList.remove('flex'); btn.setAttribute('aria-expanded', 'false'); }
+    });
+
+    var header = document.querySelector('.site-header');
+    var bar = document.getElementById('progress');
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ')';
+        header.classList.toggle('scrolled', window.scrollY > 8);
+        ticking = false;
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    var slides = Array.prototype.slice.call(document.querySelectorAll('[data-slide]'));
+    var dots = Array.prototype.slice.call(document.querySelectorAll('[data-dot]'));
+    var current = 0, timer = null;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(i) {
+      current = (i + slides.length) % slides.length;
+      slides.forEach(function (s, n) { s.classList.toggle('is-active', n === current); });
+      dots.forEach(function (d, n) { d.setAttribute('aria-current', String(n === current)); });
+    }
+    function start() { if (reduce || timer) return; timer = setInterval(function () { show(current + 1); }, 6500); }
+    function stop() { clearInterval(timer); timer = null; }
+    document.getElementById('prevSlide').addEventListener('click', function () { show(current - 1); stop(); start(); });
+    document.getElementById('nextSlide').addEventListener('click', function () { show(current + 1); stop(); start(); });
+    dots.forEach(function (d) { d.addEventListener('click', function () { show(parseInt(d.getAttribute('data-dot'), 10)); stop(); start(); }); });
+    var hero = document.getElementById('hero');
+    hero.addEventListener('mouseenter', stop);
+    hero.addEventListener('mouseleave', start);
+    hero.addEventListener('focusin', stop);
+    hero.addEventListener('focusout', start);
+    start();
+
+    var rv = document.getElementById('reviewList');
+    function by(dir) { rv.scrollBy({ left: dir * rv.clientWidth * 0.8, behavior: 'smooth' }); }
+    document.getElementById('prevReview').addEventListener('click', function () { by(-1); });
+    document.getElementById('nextReview').addEventListener('click', function () { by(1); });
+    rv.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') by(1); if (e.key === 'ArrowLeft') by(-1); });
+
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('cName').value.trim();
+      var email = document.getElementById('cEmail');
+      var msg = document.getElementById('contactMsg');
+      if (!name || !email.value || email.validity.typeMismatch) { msg.textContent = 'Please enter your name and a valid email address.'; return; }
+      msg.textContent = 'Thanks, ' + name + '. This demo form does not send messages yet. Connect it to your email or form service.';
+    });
+
+    if (!document.documentElement.classList.contains('js')) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        io.unobserve(el);
+        el.classList.add('in');
+        var d = parseInt(el.style.getPropertyValue('--d'), 10) || 0;
+        setTimeout(function () { el.classList.remove('reveal', 'in'); el.style.removeProperty('--d'); }, 1000 + d);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    function add(el, i) { el.classList.add('reveal'); el.style.setProperty('--d', (Math.min(i, 5) * 100) + 'ms'); io.observe(el); }
+    function group(c) { Array.prototype.forEach.call(c.children, add); }
+    document.querySelectorAll('main > section:not(#hero) .wrap, footer .wrap').forEach(function (w) {
+      if (w.matches('.grid')) { group(w); return; }
+      Array.prototype.forEach.call(w.children, function (k, i) {
+        if (k.matches('.grid, .scroller') && k.children.length > 1) group(k); else add(k, i);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
